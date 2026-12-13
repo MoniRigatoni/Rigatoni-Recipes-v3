@@ -14,11 +14,6 @@ eleventyComputed:
 
 <div class="recipe-top">
   <div class="recipe-controls">
-    {% if recipe.difficulty %}
-    <p class="recipe-meta">
-      {% set level = recipe.difficulty %}{% set decorative = true %}{% include "difficulty-bar.njk" %} {{ difficulty[level].de }}
-    </p>
-    {% endif %}
     <div class="recipe-toolbar">
       <div class="stepper" data-stepper hidden role="group" aria-label="Portionen">
         <button type="button" data-minus aria-label="Eine Portion weniger">−</button>
@@ -30,6 +25,11 @@ eleventyComputed:
         <span class="save-label">Speichern</span>
       </button>
     </div>
+    {% if recipe.difficulty %}
+    <p class="recipe-meta">
+      {% set level = recipe.difficulty %}{% set decorative = true %}{% include "difficulty-bar.njk" %} {{ difficulty[level].de }}
+    </p>
+    {% endif %}
     <p class="legend">
       <span class="chip chip--ingredient">Zutat</span>
       <span class="chip chip--spice">Gewürz</span>
