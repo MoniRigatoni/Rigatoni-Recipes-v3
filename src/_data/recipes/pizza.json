@@ -1,7 +1,7 @@
 {
   "id": "pizza",
   "title": { "de": "Pizza" },
-  "servings": 2,
+  "servings": 3,
   "difficulty": 1,
   "time": 45,
   "image": "pizza.jpg",

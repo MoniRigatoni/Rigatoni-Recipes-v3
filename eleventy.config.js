@@ -2,6 +2,7 @@
 module.exports = function (eleventyConfig) {
   // Files Eleventy should copy 1:1 into the finished site:
   eleventyConfig.addPassthroughCopy("src/css");
+  eleventyConfig.addPassthroughCopy("src/js");
 
   // Geologica font: only the two parts we need (Latin = German/English,
   // Latin-Ext = Polish letters like ł). The browser loads Latin-Ext only when needed.

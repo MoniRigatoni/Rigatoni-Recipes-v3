@@ -194,3 +194,29 @@ a { color: var(--color-green-dark); }
 }
 .chip--ingredient { background: var(--color-red-light);    border-color: var(--color-red);    border-radius: 0.4rem; }
 .chip--spice      { background: var(--color-yellow-light); border-color: var(--color-yellow); border-radius: 999px; }
+
+/* Portion stepper: minus, big number, plus */
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: var(--space-3) 0;
+}
+.stepper[hidden] { display: none; }
+.stepper button {
+  width: var(--tap-size);   /* 44px, the minimum tap size */
+  height: var(--tap-size);
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--color-green-dark);
+  color: var(--color-bg);
+  font: inherit;
+  font-size: var(--text-lg);
+  line-height: 1;
+  cursor: pointer;
+}
+.stepper button:hover:not(:disabled) { background: var(--color-green); color: var(--color-ink); }
+.stepper button:disabled { opacity: 0.35; cursor: not-allowed; }
+.stepper button:focus-visible { outline: 3px solid var(--color-yellow); outline-offset: 2px; }
+.stepper-value { min-width: 8rem; text-align: center; }
+.stepper-value output { font-size: var(--text-xl); font-weight: 700; }

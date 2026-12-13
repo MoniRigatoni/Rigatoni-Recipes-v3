@@ -9,12 +9,19 @@ permalink: "/rezepte/{{ recipe.id }}/"
 eleventyComputed:
   title: "{{ recipe.title.de }}"
 ---
+<div data-recipe data-base-servings="{{ recipe.servings }}">
 <p><a href="/rezepte/">← Alle Rezepte</a></p>
 <h1>{{ recipe.title.de }}</h1>
 
 <p class="recipe-meta">
-  {{ difficulty[recipe.difficulty].de }} · {{ recipe.time }} Min. · {{ recipe.servings }} Portionen
+  {{ difficulty[recipe.difficulty].de }} · {{ recipe.time }} Min.
 </p>
+
+<div class="stepper" data-stepper hidden role="group" aria-label="Portionen">
+  <button type="button" data-minus aria-label="Eine Portion weniger">−</button>
+  <span class="stepper-value"><output data-servings-output aria-live="polite">{{ recipe.servings }}</output> Portionen</span>
+  <button type="button" data-plus aria-label="Eine Portion mehr">+</button>
+</div>
 
 <p class="legend">
   <span class="chip chip--ingredient">Zutat</span>
@@ -38,3 +45,5 @@ eleventyComputed:
   </li>
   {% endfor %}
 </ol>
+</div>
+<script src="/js/recipe.js" defer></script>
