@@ -4,7 +4,7 @@
     "de": "Grünkern Burger"
   },
   "servings": 2,
-  "difficulty": null,
+  "difficulty": 3,
   "time": null,
   "image": "burger.jpg",
   "steps": [

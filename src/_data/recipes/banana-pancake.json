@@ -4,7 +4,7 @@
     "de": "Banana Pancakes"
   },
   "servings": 2,
-  "difficulty": null,
+  "difficulty": 1,
   "time": null,
   "image": "banana-pancake.jpg",
   "steps": [

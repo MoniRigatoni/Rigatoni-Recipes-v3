@@ -12,14 +12,13 @@ eleventyComputed:
 <div data-recipe data-base-servings="{{ recipe.servings }}">
 <h1>{{ recipe.title.de }}</h1>
 
-{% if recipe.difficulty %}
-<p class="recipe-meta">
-  {% set level = recipe.difficulty %}{% set decorative = true %}{% include "difficulty-bar.njk" %} {{ difficulty[level].de }}
-</p>
-{% endif %}
-
 <div class="recipe-top">
   <div class="recipe-controls">
+    {% if recipe.difficulty %}
+    <p class="recipe-meta">
+      {% set level = recipe.difficulty %}{% set decorative = true %}{% include "difficulty-bar.njk" %} {{ difficulty[level].de }}
+    </p>
+    {% endif %}
     <div class="recipe-toolbar">
       <div class="stepper" data-stepper hidden role="group" aria-label="Portionen">
         <button type="button" data-minus aria-label="Eine Portion weniger">−</button>
