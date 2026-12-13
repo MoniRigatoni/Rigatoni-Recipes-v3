@@ -37,6 +37,9 @@
   --color-red-light:   #F6D5D1;  /* ingredient chips: background */
   --color-yellow:      #E8B323;  /* spice chips: border and marker */
   --color-yellow-light:#FBEBB5;  /* spice chips: background */
+  --color-star:        #F2B90F;  /* difficulty stars: filled */
+  --color-star-line:   #A67C00;  /* difficulty stars: outline of a filled star */
+  --color-star-off:    #B3ADA4;  /* difficulty stars: outline of an empty star */
 
   /* Type scale: rem = relative to the user's own browser text size (good for accessibility) */
   --font-body: "Geologica", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -57,7 +60,7 @@
   --space-6: 4rem;
 
   --tap-size: 2.75rem;     /* 44px: minimum size for anything you tap */
-  --radius: 0.75rem;
+  --radius: 0.25rem;       /* corner rounding for cards, buttons, photos (4px: only slightly rounded) */
   --page-width: 60rem;
 }
 
@@ -206,7 +209,7 @@ a { color: var(--color-green-dark); }
   border: 2px solid;
   color: var(--color-ink);
 }
-.chip--ingredient { background: var(--color-red-light);    border-color: var(--color-red);    border-radius: 0.4rem; }
+.chip--ingredient { background: var(--color-red-light);    border-color: var(--color-red);    border-radius: var(--radius); }
 .chip--spice      { background: var(--color-yellow-light); border-color: var(--color-yellow); border-radius: 999px; }
 
 /* Portion stepper: minus, big number, plus */
@@ -234,16 +237,10 @@ a { color: var(--color-green-dark); }
 .stepper-value { min-width: 8rem; text-align: center; }
 .stepper-value output { font-size: var(--text-xl); font-weight: 700; }
 
-/* ---------- Skill bar (difficulty): three slanted pips, like a game UI ---------- */
-.skill { display: inline-flex; gap: 4px; vertical-align: middle; }
-.pip {
-  width: 1.1rem;
-  height: 0.6rem;
-  background: var(--color-line);
-  transform: skewX(-20deg);
-  border-radius: 2px;
-}
-.pip.on { background: var(--color-ink); }
+/* ---------- Difficulty: 1 to 3 stars (filled star = reached, empty outline = not reached) ---------- */
+.skill { display: inline-flex; gap: 2px; vertical-align: middle; }
+.star { width: 1.2rem; height: 1.2rem; fill: none; stroke: var(--color-star-off); stroke-width: 1.8; stroke-linejoin: round; }
+.star--on { fill: var(--color-star); stroke: var(--color-star-line); }
 
 /* ---------- Save button (bookmark) ---------- */
 .save-btn {
@@ -317,6 +314,24 @@ a { color: var(--color-green-dark); }
 }
 .segmented button[aria-pressed="true"] { background: var(--color-green-dark); color: var(--color-bg); }
 .segmented button:focus-visible { outline: 3px solid var(--color-yellow); outline-offset: -3px; }
+.filter-group { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.filter-group button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap-size);
+  padding: 0 var(--space-3);
+  border: 2px solid var(--color-green-dark);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-green-dark);
+  font: inherit;
+  font-size: var(--text-base);
+  font-weight: 600;
+  cursor: pointer;
+}
+.filter-group button[aria-pressed="true"] { background: var(--color-green-dark); color: var(--color-bg); }
+.filter-group button:focus-visible { outline: 3px solid var(--color-yellow); outline-offset: 2px; }
 .list-status { color: var(--color-ink-soft); font-size: var(--text-sm); min-height: 1.5em; }
 
 .card-list {

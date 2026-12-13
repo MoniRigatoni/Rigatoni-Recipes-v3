@@ -9,20 +9,12 @@ title: Rezepte
     <button type="button" data-view="all" aria-pressed="true">Alle Rezepte</button>
     <button type="button" data-view="saved" aria-pressed="false">Gespeichert <span data-saved-count></span></button>
   </div>
-  <label>Schwierigkeit
-    <select data-filter-difficulty>
-      <option value="">Alle</option>
-      {% for key, level in difficulty %}<option value="{{ key }}">{{ level.de }}</option>{% endfor %}
-    </select>
-  </label>
-  <label>Zeit
-    <select data-filter-time>
-      <option value="">Alle</option>
-      <option value="30">bis 30 Min.</option>
-      <option value="60">bis 60 Min.</option>
-      <option value="over60">über 60 Min.</option>
-    </select>
-  </label>
+  <div class="filter-group" role="group" aria-label="Schwierigkeit">
+    <button type="button" data-difficulty-filter="" aria-pressed="true">Alle</button>
+    {% for key, entry in difficulty %}
+    <button type="button" data-difficulty-filter="{{ key }}" aria-pressed="false">{% set level = key | int %}{% set decorative = true %}{% include "difficulty-bar.njk" %} {{ entry.de }}</button>
+    {% endfor %}
+  </div>
 </div>
 
 <p class="list-status" data-list-status role="status"></p>
@@ -34,11 +26,8 @@ title: Rezepte
     <div class="card-body">
       <div class="card-main">
         <h2 class="card-title"><a href="/rezepte/{{ r.id }}/">{{ r.title.de }}</a></h2>
-        {% if r.difficulty or r.time %}
-        <p class="card-meta">
-          {% if r.difficulty %}{% set level = r.difficulty %}{% include "difficulty-bar.njk" %}{% endif %}
-          {% if r.time %}<span>{{ r.time }} Min.</span>{% endif %}
-        </p>
+        {% if r.difficulty %}
+        <p class="card-meta">{% set level = r.difficulty %}{% include "difficulty-bar.njk" %}</p>
         {% endif %}
       </div>
       <button type="button" class="save-btn" data-save="{{ r.id }}" aria-pressed="false" aria-label="{{ r.title.de }} speichern" hidden>

@@ -7,12 +7,13 @@
 
   const cards = Array.from(list.querySelectorAll(".card"));
   const viewButtons = controls.querySelectorAll("[data-view]");
-  const difficultySelect = controls.querySelector("[data-filter-difficulty]");
-  const timeSelect = controls.querySelector("[data-filter-time]");
+  const difficultyButtons = controls.querySelectorAll("[data-difficulty-filter]");
+  const timeSelect = controls.querySelector("[data-filter-time]"); // time filter is switched off for now (no <select> in the page)
   const countEl = controls.querySelector("[data-saved-count]");
   const status = document.querySelector("[data-list-status]");
 
   let view = "all";
+  let difficulty = "";
 
   function matchesTime(cardTime, filter) {
     if (!filter) return true;
@@ -27,8 +28,8 @@
     cards.forEach((card) => {
       const show =
         (view === "all" || RigatoniSaved.has(card.dataset.id)) &&
-        (!difficultySelect.value || card.dataset.difficulty === difficultySelect.value) &&
-        matchesTime(card.dataset.time, timeSelect.value);
+        (!difficulty || card.dataset.difficulty === difficulty) &&
+        matchesTime(card.dataset.time, timeSelect ? timeSelect.value : "");
       card.hidden = !show;
       if (show) visible++;
     });
@@ -36,7 +37,7 @@
     countEl.textContent = RigatoniSaved.count() ? "(" + RigatoniSaved.count() + ")" : "";
     if (visible > 0) {
       status.textContent = visible === 1 ? "1 Rezept" : visible + " Rezepte";
-    } else if (view === "saved" && !difficultySelect.value && !timeSelect.value) {
+    } else if (view === "saved" && !difficulty && !(timeSelect && timeSelect.value)) {
       status.textContent = "Noch nichts gespeichert. Tippe bei einem Rezept auf das Lesezeichen.";
     } else {
       status.textContent = "Kein Rezept passt zu diesen Filtern.";
@@ -50,8 +51,14 @@
       apply();
     })
   );
-  difficultySelect.addEventListener("change", apply);
-  timeSelect.addEventListener("change", apply);
+  difficultyButtons.forEach((btn) =>
+    btn.addEventListener("click", () => {
+      difficulty = btn.dataset.difficultyFilter;
+      difficultyButtons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      apply();
+    })
+  );
+  if (timeSelect) timeSelect.addEventListener("change", apply);
   document.addEventListener("saved-changed", apply);
 
   controls.hidden = false; // controls only appear when JavaScript works

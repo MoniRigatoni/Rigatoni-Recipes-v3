@@ -12,9 +12,9 @@ eleventyComputed:
 <div data-recipe data-base-servings="{{ recipe.servings }}">
 <h1>{{ recipe.title.de }}</h1>
 
-{% if recipe.difficulty or recipe.time %}
+{% if recipe.difficulty %}
 <p class="recipe-meta">
-  {% if recipe.difficulty %}{% set level = recipe.difficulty %}{% include "difficulty-bar.njk" %} <span aria-hidden="true">{{ difficulty[level].de }}</span>{% endif %}{% if recipe.difficulty and recipe.time %} · {% endif %}{% if recipe.time %}{{ recipe.time }} Min.{% endif %}
+  {% set level = recipe.difficulty %}{% set decorative = true %}{% include "difficulty-bar.njk" %} {{ difficulty[level].de }}
 </p>
 {% endif %}
 
