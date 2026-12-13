@@ -5,32 +5,43 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ title }} · Rigatoni Rezepte</title>
   <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
 </head>
 <body>
   {% include "icons.njk" %}
 
-  <header class="site-header">
-    <a class="brand" href="/">Rigatoni <span>Rezepte</span></a>
-  </header>
+  <header class="site-top">
+    <a class="brand" href="/" aria-label="Rigatoni Recipes, zur Startseite"><img src="/assets/logo.svg" alt="" width="302" height="125" eleventy:ignore></a>
+    <p class="tagline">Das Kochbuch für unsere Rezepte</p>
 
-  <nav class="main-nav" aria-label="Hauptnavigation">
-    <ul>
-      {% for item in nav %}
-      <li>
-        <a href="{{ item.url }}"{% if item.url == page.url %} aria-current="page"{% elif item.url != "/" and page.url.startsWith(item.url) %} aria-current="true"{% endif %}>
-          <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-{{ item.icon }}"/></svg>
-          {{ item.label }}
-        </a>
-      </li>
-      {% endfor %}
-    </ul>
-  </nav>
+    <nav class="main-nav" aria-label="Hauptnavigation">
+      <ul>
+        {% for item in nav %}
+        <li>
+          <a href="{{ item.url }}"{% if item.url == page.url %} aria-current="page"{% elif item.url != "/" and page.url.startsWith(item.url) %} aria-current="true"{% endif %}>
+            <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-{{ item.icon }}"/></svg>
+            {{ item.label }}
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </nav>
+  </header>
 
   <div class="site-body">
   <main class="page">
     {{ content | safe }}
   </main>
-  <footer class="site-footer">Footer</footer>
+  <footer class="site-footer">
+    <nav aria-label="Rechtliches und Kontakt">
+      <ul class="footer-links">
+        <li><a href="/impressum/">Impressum</a></li>
+        <li><a href="/datenschutz/">Datenschutz</a></li>
+        {% if site.contactEmail %}<li><a href="mailto:{{ site.contactEmail }}">Kontakt</a></li>{% endif %}
+      </ul>
+    </nav>
+    <p>&copy; {{ build.year }} Rigatoni Recipes · Das Kochbuch für unsere Rezepte</p>
+  </footer>
   </div>
 </body>
 </html>

@@ -34,6 +34,11 @@ eleventyComputed:
       <span class="chip chip--ingredient">Zutat</span>
       <span class="chip chip--spice">Gewürz</span>
     </p>
+    <button type="button" class="switch" role="switch" aria-checked="false" data-wakelock hidden>
+      <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+      <span class="switch-label">Bildschirm anlassen</span>
+    </button>
+    <p class="switch-note" data-wakelock-note role="status" hidden>Das ging gerade nicht (vielleicht ist der Energiesparmodus an).</p>
   </div>
   {% if recipe.image %}
   <img class="recipe-photo" src="/images/{{ recipe.image }}" alt="{{ recipe.imageAlt.de if recipe.imageAlt else recipe.title.de }}" sizes="(min-width: 60rem) 400px, (min-width: 48rem) 40vw, 100vw" loading="eager" fetchpriority="high">
@@ -60,3 +65,4 @@ eleventyComputed:
 </div>
 <script src="/js/saved.js" defer></script>
 <script src="/js/recipe.js" defer></script>
+<script src="/js/wakelock.js" defer></script>

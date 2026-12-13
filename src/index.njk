@@ -3,6 +3,7 @@ layout: layouts/base.njk
 title: Start
 ---
 <section class="hero">
+  <div class="hero-text">
   <h1>Willkommen in unserer Küche!</h1>
   <p class="lead">Hier sammeln Moni und Anke ihre Lieblingsrezepte. Moni kocht chaotisch, Anke kocht ordentlich. Am Ende schmeckt es bei beiden.</p>
   <p><a class="button-link" href="/rezepte/">Zu den Rezepten</a></p>
@@ -10,4 +11,9 @@ title: Start
   {% if site.contactEmail %}
   <p class="hero-note">Du hast eine Idee für ein Rezept? Schreib uns eine <a href="mailto:{{ site.contactEmail }}">Mail</a>. Wir schauen, ob es ins Kochbuch passt.</p>
   {% endif %}
+  </div>
+  <figure class="hero-figure">
+    <img src="/assets/moni-und-anke.webp" alt="Anke und Moni als Comic-Köchinnen mit Kochmützen" width="640" height="844" eleventy:ignore>
+    <figcaption>Ankpank &amp; Moni Rigatoni</figcaption>
+  </figure>
 </section>
