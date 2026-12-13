@@ -1,0 +1,103 @@
+{
+  "id": "wraps",
+  "title": {
+    "de": "Wraps"
+  },
+  "servings": 2,
+  "difficulty": null,
+  "time": null,
+  "image": "wraps.jpg",
+  "steps": [
+    {
+      "text": {
+        "de": "Wraps bisschen warm machen und Falaffeln halbieren und für ca. 7 Minuten in den Airfryer tun."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Vollkorn Wrap"
+          },
+          "amount": 2,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Falaffeln"
+          },
+          "amount": 6,
+          "unit": null
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Zuerst die Soße auf den Wrap geben."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Texicana Salsa"
+          },
+          "amount": 2,
+          "unit": "tbsp"
+        },
+        {
+          "name": {
+            "de": "Joghurt"
+          },
+          "amount": 2,
+          "unit": "tbsp"
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Gemüse schnibbeln und reinpacken (was da ist). Nicht zu voll packen, da es sonst problematisch wird mit dem Wickeln."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Paprika"
+          },
+          "amount": 1,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Salatgurke"
+          },
+          "amount": 0.5,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Salat"
+          },
+          "amount": 0.25,
+          "unit": "head"
+        },
+        {
+          "name": {
+            "de": "Pepperoni"
+          },
+          "amount": 2,
+          "unit": "piece"
+        },
+        {
+          "name": {
+            "de": "Feta"
+          },
+          "amount": 50,
+          "unit": "g"
+        },
+        {
+          "name": {
+            "de": "Linsen oder Kichererbsen"
+          },
+          "amount": 2,
+          "unit": "tbsp"
+        }
+      ]
+    }
+  ]
+}

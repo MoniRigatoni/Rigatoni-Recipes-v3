@@ -1,0 +1,165 @@
+{
+  "id": "lasagne",
+  "title": {
+    "de": "Lasagne mit Soja Schnetzeln"
+  },
+  "servings": 2,
+  "difficulty": null,
+  "time": null,
+  "image": "lasagne.jpg",
+  "steps": [
+    {
+      "text": {
+        "de": "Sojageschnetzelts mit kochendem Wasser übergiesen und 15 Minuten quellen lassen. Bisschen Brühe dazu geben."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Sojageschnetzeltes"
+          },
+          "amount": 75,
+          "unit": "g"
+        }
+      ],
+      "spices": [
+        {
+          "name": {
+            "de": "Gemüsebrühe"
+          },
+          "amount": 0.5,
+          "unit": "tsp"
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Gemüse schnibbeln (was der Kühlschrank so zu bieten hat), kurz anbraten und in den Topf geben."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Paprika"
+          },
+          "amount": 1,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Karotten"
+          },
+          "amount": 3,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Zwiebel"
+          },
+          "amount": 1,
+          "unit": null
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Das Sojageschnetzelte zusammen mit Zwiebeln anbraten und mit Tomatenmark ablöschen und kurz weiter braten. Alles in den Topf und gehackte Tomaten dazu. Mit passierten Tomaten auffüllen, damit es nicht zu dickflüssig wird."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Tomatenmark"
+          },
+          "amount": 1,
+          "unit": "can"
+        },
+        {
+          "name": {
+            "de": "Gehackte Tomaten"
+          },
+          "amount": 1,
+          "unit": "can"
+        },
+        {
+          "name": {
+            "de": "Passierte Tomaten"
+          },
+          "amount": 1,
+          "unit": "can"
+        }
+      ],
+      "spices": [
+        {
+          "name": {
+            "de": "Paprika Edelsüß"
+          },
+          "amount": null,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Chili Pulver"
+          },
+          "amount": null,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Salz & Pfeffer"
+          },
+          "amount": null,
+          "unit": null
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Die Fake Bechamel Soße zubereiten und den Ofen schonmal vorheizen. Dazu einfach alles Zutaten zusammen mischen. Etwas Wasser dazu tun, wenn es zu dick wird und bisschen würzen."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Magerquark"
+          },
+          "amount": 250,
+          "unit": "g"
+        },
+        {
+          "name": {
+            "de": "Körniger Frischkäse"
+          },
+          "amount": 200,
+          "unit": "g"
+        }
+      ],
+      "spices": [
+        {
+          "name": {
+            "de": "Salz & Pfeffer"
+          },
+          "amount": null,
+          "unit": null
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Dann zuerst den Gemüsemix schichten, da drauf dann Bechamel-Fake und dann die Lasagne Platten. Oben dann Streukäse drauf. Alles in den Ofen für ca. 40 Minuten - Platten brauchen bisschen um richtig durchzukochen. Nach 25 Minuten den Käse mit Alufolie abdecken, damit der nicht verbrutzelt."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Lasagne Platten"
+          },
+          "amount": null,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Streukäse"
+          },
+          "amount": null,
+          "unit": null
+        }
+      ]
+    }
+  ]
+}

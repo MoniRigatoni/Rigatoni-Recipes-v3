@@ -10,12 +10,13 @@ eleventyComputed:
   title: "{{ recipe.title.de }}"
 ---
 <div data-recipe data-base-servings="{{ recipe.servings }}">
-<p><a href="/rezepte/">← Alle Rezepte</a></p>
 <h1>{{ recipe.title.de }}</h1>
 
+{% if recipe.difficulty or recipe.time %}
 <p class="recipe-meta">
-  {{ difficulty[recipe.difficulty].de }} · {{ recipe.time }} Min.
+  {% if recipe.difficulty %}{{ difficulty[recipe.difficulty].de }}{% endif %}{% if recipe.difficulty and recipe.time %} · {% endif %}{% if recipe.time %}{{ recipe.time }} Min.{% endif %}
 </p>
+{% endif %}
 
 <div class="stepper" data-stepper hidden role="group" aria-label="Portionen">
   <button type="button" data-minus aria-label="Eine Portion weniger">−</button>

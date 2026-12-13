@@ -1,0 +1,89 @@
+{
+  "id": "burger",
+  "title": {
+    "de": "Grünkern Burger"
+  },
+  "servings": 2,
+  "difficulty": null,
+  "time": null,
+  "image": "burger.jpg",
+  "steps": [
+    {
+      "text": {
+        "de": "Pattis vorbereiten wie in Anleitung. Man kann am besten 3 draus machen nicht 4."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Grünkern Burger"
+          },
+          "amount": 1,
+          "unit": "pack"
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Schnibbeln was drauf soll."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Zwiebeln"
+          },
+          "amount": null,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Paprika"
+          },
+          "amount": null,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Tomate"
+          },
+          "amount": null,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Avocado"
+          },
+          "amount": null,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Gürkchen"
+          },
+          "amount": null,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Käse"
+          },
+          "amount": null,
+          "unit": null
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Pattis vorbereiten wie in Anleitung. Man kann am besten 3 draus machen nicht 4."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Dinkelbrötchen"
+          },
+          "amount": null,
+          "unit": null
+        }
+      ]
+    }
+  ]
+}

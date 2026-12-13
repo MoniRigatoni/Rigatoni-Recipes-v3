@@ -1,0 +1,84 @@
+{
+  "id": "muesli",
+  "title": {
+    "de": "Müsli"
+  },
+  "servings": 2,
+  "difficulty": null,
+  "time": null,
+  "image": "muesli.jpg",
+  "steps": [
+    {
+      "text": {
+        "de": "Feine und grobe Haferflocken halb/halb mischen. Kleines bisschen Leinsamen und gefrorene Blaubeeren."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Haferflocken"
+          },
+          "amount": 2,
+          "unit": "tbsp"
+        },
+        {
+          "name": {
+            "de": "Blaubeeren"
+          },
+          "amount": 1,
+          "unit": "tbsp"
+        },
+        {
+          "name": {
+            "de": "Leinsamen"
+          },
+          "amount": 0.5,
+          "unit": "tsp"
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Hafermilch dazu und mind. 15 min einweichen oder über Nacht."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Hafermilch"
+          },
+          "amount": 80,
+          "unit": "ml"
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Skyr dazu für extra Protein, Nüsse und Zimt drauf."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Nüsse"
+          },
+          "amount": 15,
+          "unit": "g"
+        },
+        {
+          "name": {
+            "de": "Skyr"
+          },
+          "amount": 60,
+          "unit": "g"
+        }
+      ],
+      "spices": [
+        {
+          "name": {
+            "de": "Zimt"
+          },
+          "amount": null,
+          "unit": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "id": "kuerbissuppe",
+  "title": {
+    "de": "Kürbissuppe"
+  },
+  "servings": 2,
+  "difficulty": null,
+  "time": null,
+  "image": "wip.jpg",
+  "steps": [
+    {
+      "text": {
+        "de": "Den Kürbis halbieren und das weiche Innere mitsamt den Kernen entfernen. Fruchtfleisch in Stücke schneiden"
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Kürbis"
+          },
+          "amount": 1,
+          "unit": null
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Gemüse schälen und schnibbeln."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Kartoffeln"
+          },
+          "amount": 4,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Karotten"
+          },
+          "amount": 4,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Zwiebeln"
+          },
+          "amount": 2,
+          "unit": null
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Kürbis, Zwiebeln und Karotten mit bisschen Öl bei mittlerer Hitze anbraten und etwas würzen. Kürbis sollte weich aber noch bissfest sein. Dann alles zusammen mit den Kartoffeln in den Topf und mit Brühe auffüllen."
+      },
+      "spices": [
+        {
+          "name": {
+            "de": "Brühe"
+          },
+          "amount": 1,
+          "unit": "tbsp"
+        },
+        {
+          "name": {
+            "de": "Paprikapulver"
+          },
+          "amount": null,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Salz & Pfeffer"
+          },
+          "amount": null,
+          "unit": null
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Alles für ca. 20 Minuten köcheln lassen und dann etwas abkühlen. Am Schluss Schmand dazu geben und alles pürieren."
+      },
+      "spices": [
+        {
+          "name": {
+            "de": "Muskatnuss"
+          },
+          "amount": 1,
+          "unit": null
+        }
+      ]
+    }
+  ]
+}

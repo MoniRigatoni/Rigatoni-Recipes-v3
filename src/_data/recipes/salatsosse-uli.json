@@ -1,0 +1,84 @@
+{
+  "id": "salatsosse-uli",
+  "title": {
+    "de": "Ulis Salatsoße"
+  },
+  "servings": 2,
+  "difficulty": null,
+  "time": null,
+  "image": "wip.jpg",
+  "steps": [
+    {
+      "text": {
+        "de": "Ein bisschen Zwiebel klitzeklein (so wie Anke sie mag) schnibbeln."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Zwiebel"
+          },
+          "amount": 0.25,
+          "unit": null
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "In ein Glas tun und dann mischen mit: Nur einen fingerbreit Salz, 3-4 Spritzern Maggi, 3 großen Schuggern Tafelessing drauf gefolgt von nem klinen Schugger Balsamico."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Tafelessig"
+          },
+          "amount": null,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Weiße Balsamico"
+          },
+          "amount": null,
+          "unit": null
+        }
+      ],
+      "spices": [
+        {
+          "name": {
+            "de": "Salz"
+          },
+          "amount": null,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Maggi"
+          },
+          "amount": null,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Kräutergewürz"
+          },
+          "amount": null,
+          "unit": null
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Einen spritzer Wasser und Schmand dazu geben."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Schmand"
+          },
+          "amount": 1.5,
+          "unit": "tsp"
+        }
+      ]
+    }
+  ]
+}

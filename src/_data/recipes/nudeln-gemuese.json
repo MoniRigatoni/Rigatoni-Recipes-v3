@@ -1,0 +1,112 @@
+{
+  "id": "nudeln-gemuese",
+  "title": {
+    "de": "Nudeln mit Gemüse"
+  },
+  "servings": 2,
+  "difficulty": null,
+  "time": null,
+  "image": "nudeln-gemuese.jpg",
+  "steps": [
+    {
+      "text": {
+        "de": "Gemüse schnibbeln. Was der Kühlschrank so hergibt."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Paprika"
+          },
+          "amount": 1,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Zucchini"
+          },
+          "amount": 1,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Zwiebeln"
+          },
+          "amount": 0.5,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Pilze"
+          },
+          "amount": 6,
+          "unit": null
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Nudeln (Vollkorn oder Dinkel) kochen"
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Nudeln"
+          },
+          "amount": 0.5,
+          "unit": "pack"
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Tomatenfrischkäsesoße in einem extra Topf vorbereiten."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Tomatenmark"
+          },
+          "amount": 2,
+          "unit": "tbsp"
+        },
+        {
+          "name": {
+            "de": "Frischkäse"
+          },
+          "amount": 4,
+          "unit": "tbsp"
+        }
+      ],
+      "spices": [
+        {
+          "name": {
+            "de": "Salz&Pfeffer"
+          },
+          "amount": null,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Gefrobrühe"
+          },
+          "amount": null,
+          "unit": null
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Jetzt das Gemüse anbraten. Dann zuerst die Soße auf die Nudeln und dann das Gemüse drüber. Parmesan dazu."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Parmesan"
+          },
+          "amount": null,
+          "unit": null
+        }
+      ]
+    }
+  ]
+}

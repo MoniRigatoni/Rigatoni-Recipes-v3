@@ -1,0 +1,100 @@
+{
+  "id": "tomatensuppe",
+  "title": {
+    "de": "Tomatensuppe a la Monis Mama"
+  },
+  "servings": 2,
+  "difficulty": null,
+  "time": null,
+  "image": "wip.jpg",
+  "steps": [
+    {
+      "text": {
+        "de": "Suppengrün recht grob schnibbeln und kochen und die Brühe behalten als Suppe. Im Original macht man es aus einer einer echten Hühnerbrühe, aber hier ist eine vegetarische Version. Auch wenn es nur nach Wasser mit Tomatenmark klingt iss es echt lecker!"
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Suppengrün"
+          },
+          "amount": 1,
+          "unit": "sachet"
+        }
+      ],
+      "spices": [
+        {
+          "name": {
+            "de": "Hühnerbrühe"
+          },
+          "amount": null,
+          "unit": null
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Viel Tomatenmark dazu und ein bisschen Mehlspitz für die Konsistenz."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Tomatenmark"
+          },
+          "amount": 5,
+          "unit": "tbsp"
+        },
+        {
+          "name": {
+            "de": "Mehl"
+          },
+          "amount": 1,
+          "unit": "tbsp"
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Suppennudeln dann einfach direkt in der Suppe kochen."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Suppennudeln"
+          },
+          "amount": null,
+          "unit": null
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Wenn es nicht mehr kocht, saure Sahne und Maggi dazu geben und nachwürzen."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Saure Sahne"
+          },
+          "amount": 1,
+          "unit": "tbsp"
+        }
+      ],
+      "spices": [
+        {
+          "name": {
+            "de": "Salz&Pfeffer"
+          },
+          "amount": null,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Maggi"
+          },
+          "amount": null,
+          "unit": null
+        }
+      ]
+    }
+  ]
+}

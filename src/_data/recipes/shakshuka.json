@@ -1,0 +1,135 @@
+{
+  "id": "shakshuka",
+  "title": {
+    "de": "Shakshuka"
+  },
+  "servings": 2,
+  "difficulty": null,
+  "time": null,
+  "image": "shakshuka.jpg",
+  "steps": [
+    {
+      "text": {
+        "de": "Wie immer, zuerst das Gemüse schnibbeln."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Zwiebel"
+          },
+          "amount": 1,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Paprika"
+          },
+          "amount": 1,
+          "unit": null
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Dann etwas Olivenöl in die Pfanne tun und zuerst die Zwiebeln dann die Paprika anschwitzen. Beides schonmal würzen. Wenn da, können auch Kirchererbsen dazu."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Kichererbsen"
+          },
+          "amount": 1,
+          "unit": "can_small"
+        }
+      ],
+      "spices": [
+        {
+          "name": {
+            "de": "Chili Pulver"
+          },
+          "amount": null,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Paprika Edelsüß"
+          },
+          "amount": null,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Kreuzkümmel (bisschen)"
+          },
+          "amount": null,
+          "unit": null
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Das Tomatenmark (1EL oder was mehr) jetzt als <b>erstes</b> rein, vor den gehackten Tomaten. So kann das noch etwas mit anrösten. Dann alles für ca. 10 Minuten auf kleiner Stufe (ohne Deckel) braten lassen damit es etwas eindickt."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Tomatenmark"
+          },
+          "amount": 2,
+          "unit": "tbsp"
+        },
+        {
+          "name": {
+            "de": "Gehackte Tomaten"
+          },
+          "amount": 1,
+          "unit": "can"
+        }
+      ],
+      "spices": [
+        {
+          "name": {
+            "de": "Salz & Pfeffer"
+          },
+          "amount": null,
+          "unit": null
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Kleine Mulden formen in der Tomatenmaße, da kommen die Eier rein. Die Eier klein bisschen mit Salz nachwürzen. Feta drüber streuen."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Eier"
+          },
+          "amount": 4,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Feta"
+          },
+          "amount": 0.5,
+          "unit": null
+        }
+      ],
+      "spices": [
+        {
+          "name": {
+            "de": "Salz"
+          },
+          "amount": null,
+          "unit": null
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Dann so ca. <b>10 Minuten</b> (mit Deckel) ziehen lassen. Eigentlich sollten die Eier dann noch ein wenig weich sein, aber wir mögen sie lieber was härter. Daher packen wir noch paar Minuten obendrauf und pieksen rein um zu schauen ob sie passen."
+      }
+    }
+  ]
+}

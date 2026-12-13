@@ -1,0 +1,98 @@
+{
+  "id": "tomatensosse-uli",
+  "title": {
+    "de": "Ulis Tomatensoße"
+  },
+  "servings": 2,
+  "difficulty": null,
+  "time": null,
+  "image": "tomatensosse-uli.jpg",
+  "steps": [
+    {
+      "text": {
+        "de": "Zu allererst müssen Zwiebeln kleingeschnibbelt werden. Die müssen nicht zu winzig klein sein da sie ja angeschmort werden in Margarine. Davon ca. 1 Esslöffel (oder mal bissle weniger oder bissle mehr) zutun. Schmoren lassen."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Zwiebel"
+          },
+          "amount": 1,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Margarine"
+          },
+          "amount": 1,
+          "unit": "tbsp"
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Geschmorte Zwiebelchen vom Herd nehmen. Und dann mit dem Schneebesen zuerst Mehl und dann ordentlich Tomatenmark reinrühren."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Tomatenmark"
+          },
+          "amount": 3,
+          "unit": "tbsp"
+        },
+        {
+          "name": {
+            "de": "Mehl"
+          },
+          "amount": 1,
+          "unit": "tbsp"
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Dann darf es wieder auf den Herd bei kleiner Hitze. Als nächstes laaaaaangsam Wasser zugeben und mit dem Schneebesen verrühren. Spritzt eventuell, besser keine Sauerrei machen. Ob es zu viel oder zu wenig Wasser ist, erkennt man dann an der Konsistenz. Man hat das Ziel erreicht wenn sie gut klebrig ist und nicht zu flüssig. Ansonsten nochmal Tomatenmark dazu tun."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Wasser"
+          },
+          "amount": null,
+          "unit": null
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Zum Schluss noch etwas würzen. Auch ein spritzer Zitrone zu tun wenn da ist."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Zitrone"
+          },
+          "amount": null,
+          "unit": "splash"
+        }
+      ],
+      "spices": [
+        {
+          "name": {
+            "de": "Salz&Pfeffer"
+          },
+          "amount": null,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Gemüsebrühe"
+          },
+          "amount": null,
+          "unit": null
+        }
+      ]
+    }
+  ]
+}

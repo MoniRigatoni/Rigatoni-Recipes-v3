@@ -1,0 +1,172 @@
+{
+  "id": "linsenchilli",
+  "title": {
+    "de": "Linsenchilli mit Cous Cous"
+  },
+  "servings": 2,
+  "difficulty": null,
+  "time": null,
+  "image": "linsenchilli.jpg",
+  "steps": [
+    {
+      "text": {
+        "de": "Linsen gut waschen und dann mit Zwiebeln und etwas Öl kurz anrösten. Dann in einen Topf rüberschubbeln und eine Dose gehackte Tomaten dazu tun. Das kann schon mal auf niedriger Stufe (ca. 6) köcheln."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Zwiebel"
+          },
+          "amount": 1,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Olivenöl"
+          },
+          "amount": 1,
+          "unit": "tbsp"
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Als nächstes die Karotten in kleine Stückchen schneiden. Die auch in etwas Öl anbraten und würzen."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Karotten"
+          },
+          "amount": 3,
+          "unit": null
+        }
+      ],
+      "spices": [
+        {
+          "name": {
+            "de": "Kurkuma"
+          },
+          "amount": null,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Salz & Pfeffer"
+          },
+          "amount": null,
+          "unit": null
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Danach restliches Gemüse schnibbeln was grade so das ist."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Paprika"
+          },
+          "amount": 1,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Zucchini"
+          },
+          "amount": 1,
+          "unit": null
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Cous Cous zubereiten. Einfach mit heißem Wasser übergießen bis er verdeckt ist und bisschen Brühe dazu."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Cous Cous"
+          },
+          "amount": 100,
+          "unit": "g"
+        }
+      ],
+      "spices": [
+        {
+          "name": {
+            "de": "Brühe"
+          },
+          "amount": null,
+          "unit": null
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Alle Zutaten zuammen in einen Topf und eventuell etwas passierte Tomaten dazu wenn zu trocken. Mais drauf. Insgesamt sollen die Linsen mind. 10 Minuten köcheln. Aber alles nicht zu lange köcheln, damit das Gemüse nicht zu weich wird. köcheln, damit das Gemüse nicht zu weich wird"
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Passiert Tomaten"
+          },
+          "amount": 1,
+          "unit": "can"
+        },
+        {
+          "name": {
+            "de": "Tomatenmark"
+          },
+          "amount": 2,
+          "unit": "tbsp"
+        },
+        {
+          "name": {
+            "de": "Mais"
+          },
+          "amount": 1,
+          "unit": "can_small"
+        }
+      ],
+      "spices": [
+        {
+          "name": {
+            "de": "Paprika Pulver"
+          },
+          "amount": null,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Chili Pulver"
+          },
+          "amount": null,
+          "unit": null
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Avocado dazu. Bisschen Zitrone wenn da."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Avocado"
+          },
+          "amount": 0.5,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Zitrone"
+          },
+          "amount": null,
+          "unit": "splash"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "id": "gemuesepuffer",
+  "title": {
+    "de": "Gemüsepuffer"
+  },
+  "servings": 2,
+  "difficulty": null,
+  "time": null,
+  "image": "gemuesepuffer.jpg",
+  "steps": [
+    {
+      "text": {
+        "de": "Gemüse raspeln und dann in einer Pfanne für ein paar Minuten anschmoren und abkühlen lassen."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Kohlrabi"
+          },
+          "amount": 1,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Karotten"
+          },
+          "amount": 3,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Pastinaken"
+          },
+          "amount": 2,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Olivenöl"
+          },
+          "amount": 1,
+          "unit": "tbsp"
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Brötchen von gestern in kaltem Wasser einweichen."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Altes Brötchen"
+          },
+          "amount": 0.5,
+          "unit": null
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Dann das Gemüse in eine Schüssel geben und das weiche Brötchen auswringen und dazu tun. Zusammen mit den anderen Zutaten alles gut vermischen. Vollkornmehl soviel dazugeben bis die Maße eine klebrige Konsistenz hat."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Vollkornmehl"
+          },
+          "amount": null,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Ei"
+          },
+          "amount": 1,
+          "unit": null
+        }
+      ],
+      "spices": [
+        {
+          "name": {
+            "de": "Salz&Pfeffer"
+          },
+          "amount": null,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Paprikapulver"
+          },
+          "amount": null,
+          "unit": null
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Aus der Maße dann ungefähr 6 Puffer Bällchen formen und die insgesamt für ca. 10 Minuten anbraten. Man kann sie gut bei ca. 160° C in den Backofen legen zum warmhalten."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Olivenöl"
+          },
+          "amount": 1,
+          "unit": "tbsp"
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Dazu passt gut ein Dip aus Frischkäse und Joghurt"
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Frischkäse"
+          },
+          "amount": 2,
+          "unit": "tbsp"
+        },
+        {
+          "name": {
+            "de": "Joghurt"
+          },
+          "amount": 2,
+          "unit": "tbsp"
+        },
+        {
+          "name": {
+            "de": "Paprikakräuter"
+          },
+          "amount": 1,
+          "unit": "tsp"
+        }
+      ]
+    }
+  ]
+}

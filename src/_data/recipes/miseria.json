@@ -1,0 +1,93 @@
+{
+  "id": "miseria",
+  "title": {
+    "de": "Miseria"
+  },
+  "servings": 2,
+  "difficulty": null,
+  "time": null,
+  "image": "wip.jpg",
+  "steps": [
+    {
+      "text": {
+        "de": "Gurke raspeln und ordentlich salzen. Dann für mindestens 10 Minuten stehen lassen."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Gurke"
+          },
+          "amount": 1,
+          "unit": null
+        }
+      ],
+      "spices": [
+        {
+          "name": {
+            "de": "Salz"
+          },
+          "amount": 1,
+          "unit": "tsp"
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Die Buttermilch gut schütteln und drauf tun. Aber nur so viel, dass die Gurke grade bedeckt ist sonst wird es zu flüssig. Dann Gewürze dazu."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Buttermilch"
+          },
+          "amount": 0.5,
+          "unit": "l"
+        }
+      ],
+      "spices": [
+        {
+          "name": {
+            "de": "Pfeffer"
+          },
+          "amount": null,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Zucker"
+          },
+          "amount": 0.5,
+          "unit": "tsp"
+        },
+        {
+          "name": {
+            "de": "Essig"
+          },
+          "amount": 1,
+          "unit": "tsp"
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Dazu am besten Salzkartoffeln und Spiegeleier."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Kartoffeln"
+          },
+          "amount": null,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Spiegeleier"
+          },
+          "amount": null,
+          "unit": null
+        }
+      ]
+    }
+  ]
+}

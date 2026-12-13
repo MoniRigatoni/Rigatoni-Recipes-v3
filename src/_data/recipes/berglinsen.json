@@ -1,0 +1,144 @@
+{
+  "id": "berglinsen",
+  "title": {
+    "de": "Berglinsen Eintopf"
+  },
+  "servings": 2,
+  "difficulty": null,
+  "time": null,
+  "image": "berglinsen.jpg",
+  "steps": [
+    {
+      "text": {
+        "de": "Berglinsen gut waschen und schonmal anfangen zu köcheln. Timer auf 40 Minuten stellen."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Berglinsen"
+          },
+          "amount": 250,
+          "unit": "g"
+        },
+        {
+          "name": {
+            "de": "Wasser"
+          },
+          "amount": 300,
+          "unit": "ml"
+        }
+      ],
+      "spices": [
+        {
+          "name": {
+            "de": "Lorbeerblatt"
+          },
+          "amount": 1,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Gefrobrühe"
+          },
+          "amount": 1,
+          "unit": "tbsp"
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Zuerst die Karotten und Petersilienwurzel schälen und ganz klein schnibbeln. Dann für ein paar Minuten in etwas Öl in der Pfanne anbraten, würzen und dann zu den Linsen geben."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Karotten"
+          },
+          "amount": 3,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Petesilienwurzel"
+          },
+          "amount": 1,
+          "unit": null
+        }
+      ],
+      "spices": [
+        {
+          "name": {
+            "de": "Paprikapulver"
+          },
+          "amount": null,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Salz & Pfeffer"
+          },
+          "amount": null,
+          "unit": null
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Mehr Gemüse! Jetzt den Lauch schhnibbeln und zusammen mit Tomaten anbraten. Auch wieder zu den Linsen geben."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Lauch"
+          },
+          "amount": 1,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Tomaten"
+          },
+          "amount": 2,
+          "unit": null
+        }
+      ],
+      "spices": [
+        {
+          "name": {
+            "de": "Paprikapulver"
+          },
+          "amount": null,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Salz & Pfeffer"
+          },
+          "amount": null,
+          "unit": null
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Nun die passierten Tomaten zufügen. Wenn es zu flüssig ist, noch etwas Tomatenmark zum Verdicken benutzen."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Passierte Tomaten"
+          },
+          "amount": 250,
+          "unit": "ml"
+        },
+        {
+          "name": {
+            "de": "Tomatenmark"
+          },
+          "amount": null,
+          "unit": null
+        }
+      ]
+    }
+  ]
+}

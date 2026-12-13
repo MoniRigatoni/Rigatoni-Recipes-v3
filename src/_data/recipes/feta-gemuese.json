@@ -1,0 +1,105 @@
+{
+  "id": "feta-gemuese",
+  "title": {
+    "de": "Feta mit Gemüse"
+  },
+  "servings": 2,
+  "difficulty": null,
+  "time": null,
+  "image": "feta_gemuese.jpg",
+  "steps": [
+    {
+      "text": {
+        "de": "Gemüse schnibbeln und in eine Schüssel geben."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Paprika"
+          },
+          "amount": 1,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Zucchini"
+          },
+          "amount": 0.5,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Zwiebel"
+          },
+          "amount": 1,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Tomate"
+          },
+          "amount": 1,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Milde Pepperoni"
+          },
+          "amount": null,
+          "unit": null
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Feta dazu und etwas Olivenöl. Umrühren und in Auflaufform geben. Alles bei ca. 200°C Umluft 20 min backen."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Feta"
+          },
+          "amount": 1,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Olivenöl"
+          },
+          "amount": 1,
+          "unit": "tbsp"
+        }
+      ],
+      "spices": [
+        {
+          "name": {
+            "de": "Paprikapulver"
+          },
+          "amount": null,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Pfeffer"
+          },
+          "amount": null,
+          "unit": null
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Am besten Vollkornbaquette dazu."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Vollkornbaquette"
+          },
+          "amount": null,
+          "unit": null
+        }
+      ]
+    }
+  ]
+}

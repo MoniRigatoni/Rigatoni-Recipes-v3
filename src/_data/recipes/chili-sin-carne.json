@@ -1,0 +1,112 @@
+{
+  "id": "chili-sin-carne",
+  "title": {
+    "de": "Chili Sin Carne"
+  },
+  "servings": 2,
+  "difficulty": null,
+  "time": null,
+  "image": "chili_sin_carne.jpg",
+  "steps": [
+    {
+      "text": {
+        "de": "Wasser kochen und Sojageschnetzelts übergiesen und 15 min quellen lassen. Bisschen Brühe dazu."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Sojageschnetzeltes"
+          },
+          "amount": 75,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Gemüse schnibbeln und anbraten und in den Topf tun."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Paprika"
+          },
+          "amount": 1,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Zucchini"
+          },
+          "amount": 1,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Zwiebel"
+          },
+          "amount": 1,
+          "unit": null
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Sojageschnetzeltes zusammen mit Zwiebeln anbraten und mit Tomatenmark ablöschen. In den Topf zum Gemüse."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Tomatenmark"
+          },
+          "amount": null,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Bohnen"
+          },
+          "amount": 1,
+          "unit": "can"
+        },
+        {
+          "name": {
+            "de": "Mais"
+          },
+          "amount": 1,
+          "unit": "can_small"
+        }
+      ],
+      "spices": [
+        {
+          "name": {
+            "de": "Chili Pulver"
+          },
+          "amount": null,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Salz & Pfeffer"
+          },
+          "amount": null,
+          "unit": null
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "In den Topf passierte Tomaten und Gemüsebrühe dazu geben. Aber nur warm machen, nicht kochen, da das Gemüse sonst zu weich wird."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Passierte Tomaten"
+          },
+          "amount": 1,
+          "unit": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "id": "kanapki",
+  "title": {
+    "de": "Kanapki"
+  },
+  "servings": 2,
+  "difficulty": null,
+  "time": null,
+  "image": "kanapki.jpg",
+  "steps": [
+    {
+      "text": {
+        "de": "Am besten Dinkelvollkornbrot nehmen. Dünn mit Butter beschmieren. Eier kochen und in Scheiben schneiden."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Butter"
+          },
+          "amount": null,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Brot"
+          },
+          "amount": null,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Eier"
+          },
+          "amount": null,
+          "unit": null
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Dann Brote belegen - alles draufpacken."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Käse"
+          },
+          "amount": null,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Schinken"
+          },
+          "amount": null,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Tomate"
+          },
+          "amount": null,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Gewürzgurke"
+          },
+          "amount": null,
+          "unit": null
+        }
+      ],
+      "spices": [
+        {
+          "name": {
+            "de": "Salz & Pfeffer"
+          },
+          "amount": null,
+          "unit": null
+        }
+      ]
+    }
+  ]
+}

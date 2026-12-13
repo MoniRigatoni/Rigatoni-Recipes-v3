@@ -1,0 +1,93 @@
+{
+  "id": "kartoffeln",
+  "title": {
+    "de": "Kartoffeln mit Quark"
+  },
+  "servings": 2,
+  "difficulty": null,
+  "time": null,
+  "image": "kartoffeln.jpg",
+  "steps": [
+    {
+      "text": {
+        "de": "Zuerst den Quark machen da der mind. eine halbe Stunde (besser länger) ziehen sollte. Am wichtigesten ist, dass man die Zwiebeln wirklich seehr klein schneidet. Dann einfach alles zusammenmischen"
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Magerquark"
+          },
+          "amount": 250,
+          "unit": "g"
+        },
+        {
+          "name": {
+            "de": "Joghurt"
+          },
+          "amount": 2,
+          "unit": "tbsp"
+        },
+        {
+          "name": {
+            "de": "Zwiebel"
+          },
+          "amount": 0.5,
+          "unit": null
+        }
+      ],
+      "spices": [
+        {
+          "name": {
+            "de": "Salz & Pfeffer"
+          },
+          "amount": null,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Schnittlauch (gefroren oder frisch)"
+          },
+          "amount": null,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Muskatnuss"
+          },
+          "amount": null,
+          "unit": null
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Kartoffeln (oder auch Süßkartoffeln) schnibbeln. Wenn's geht - gleichmäßig. Dann in eine Schüssel tun und würzen, ölen und dann (auch wieder gleichmäßig) auf dem Backblech verteilen. Die müssen für mind. 25 Minuten bei 220°C in den Ofen. Wenn Süßkartoffeln dabei sind, die ein klein wenig später rein tun, da sie sonst verkohlen."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Kartoffeln"
+          },
+          "amount": null,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Süßkartoffeln"
+          },
+          "amount": null,
+          "unit": null
+        }
+      ],
+      "spices": [
+        {
+          "name": {
+            "de": "Paprika Edelsüß"
+          },
+          "amount": null,
+          "unit": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+{%- set u = units[item.unit].de if item.unit else null -%}
 {%- if item.amount %}<span class="amount" data-amount="{{ item.amount }}" data-unit="{{ item.unit }}">{{ item.amount | formatAmount }}</span> {% endif -%}
-{%- if item.unit %}{{ units[item.unit].de }} {% endif -%}
+{%- if u %}<span class="unit" data-one="{{ u.one }}" data-other="{{ u.other }}">{{ u.one if (item.amount == 1 or not item.amount) else u.other }}</span> {% endif -%}
 {{ item.name.de }}

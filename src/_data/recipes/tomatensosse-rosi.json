@@ -1,0 +1,92 @@
+{
+  "id": "tomatensosse-rosi",
+  "title": {
+    "de": "Rosis Tomatensoße"
+  },
+  "servings": 2,
+  "difficulty": null,
+  "time": null,
+  "image": "tomatensosse-rosi.jpg",
+  "steps": [
+    {
+      "text": {
+        "de": "Zu allererst die Tomaten in Stücke schneiden und in einem Topf bei 180°C mit all den anderne Zutaten anbraten. Normal kommt auch Knoblauch rein, aber da Anke den nicht verträgt müssen wir den weglassen. Alles für ca. 90 Minuten köcheln lassen und dann über Nacht abkühlen."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Tomaten"
+          },
+          "amount": 1,
+          "unit": "kg"
+        },
+        {
+          "name": {
+            "de": "Chili"
+          },
+          "amount": 1,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Zwiebel"
+          },
+          "amount": 0.5,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Olivenöl"
+          },
+          "amount": 1,
+          "unit": "tbsp"
+        }
+      ],
+      "spices": [
+        {
+          "name": {
+            "de": "Salz"
+          },
+          "amount": 0.5,
+          "unit": "tsp"
+        },
+        {
+          "name": {
+            "de": "Thymian"
+          },
+          "amount": 0.5,
+          "unit": "sprig"
+        },
+        {
+          "name": {
+            "de": "Rosmarin"
+          },
+          "amount": 0.5,
+          "unit": "sprig"
+        },
+        {
+          "name": {
+            "de": "Basilikum"
+          },
+          "amount": 1,
+          "unit": "sprig"
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Am nächsten Tag alles passieren oder durch ne flotte Lotte drehen wenn verfügbar. Nochmal aufkochen und nachwürzen."
+      }
+    },
+    {
+      "text": {
+        "de": "Jetzt die Gläser vorher (zur Sicherheit) sterilisieren. In einen Topf mit Wasser tun, aufkochen und paar Minuten drinne lassen. Beim rausholen wenn möglich nicht die Finger verbrennen."
+      }
+    },
+    {
+      "text": {
+        "de": "Die kochend heiße Soße nun in die Gläser tun und nicht vergessen den Deckel zuzuschrauben. Die Gläser kommen dann bei 100°C für ca. 75 Minuten in den Backofen. Dort kann man sie auch abkühlen lassen. Wenn alles geklappt hat wölbt sich der Deckel leicht nach innen und sitzt durch das Vakuum bombenfest."
+      }
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "id": "kichererbsencurry",
+  "title": {
+    "de": "Kicherebsen Curry"
+  },
+  "servings": 2,
+  "difficulty": null,
+  "time": null,
+  "image": "kichererbsen-curry.jpg",
+  "steps": [
+    {
+      "text": {
+        "de": "Spinat zuerst auftauen, da das am längsten dauert. Niedrige Stufe im Wok."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Blattspinat"
+          },
+          "amount": null,
+          "unit": null
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Gemüse schnibbeln und kurz im Wok anbraten und würzen."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Paprika"
+          },
+          "amount": 1,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Zucchini"
+          },
+          "amount": 0.5,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Zwiebel"
+          },
+          "amount": 1,
+          "unit": null
+        }
+      ],
+      "spices": [
+        {
+          "name": {
+            "de": "Kurkuma"
+          },
+          "amount": null,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Curry Pulver"
+          },
+          "amount": null,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Curry Paste"
+          },
+          "amount": null,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Salz & Pfeffer"
+          },
+          "amount": null,
+          "unit": null
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Dann restliche Zutaten dazu in den Wok und etwas warm machen. Am besten noch ein Brötchen dazu."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Kichererbsen"
+          },
+          "amount": 1,
+          "unit": "can"
+        },
+        {
+          "name": {
+            "de": "Gehackte Tomaten"
+          },
+          "amount": 1,
+          "unit": "can"
+        }
+      ]
+    }
+  ]
+}

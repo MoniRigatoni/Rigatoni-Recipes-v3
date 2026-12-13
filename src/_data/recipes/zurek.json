@@ -1,0 +1,119 @@
+{
+  "id": "zurek",
+  "title": {
+    "de": "Zurek"
+  },
+  "servings": 2,
+  "difficulty": null,
+  "time": null,
+  "image": "zurek.jpg",
+  "steps": [
+    {
+      "text": {
+        "de": "Kartoffeln in Salzwasser kochen und dann stampfen. Eier hart kochen und schälen."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Eier"
+          },
+          "amount": 1,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Kartoffeln"
+          },
+          "amount": 600,
+          "unit": "g"
+        }
+      ],
+      "spices": [
+        {
+          "name": {
+            "de": "Salz"
+          },
+          "amount": 1,
+          "unit": "tsp"
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Ungefähr 1 Tasse Wasser mit Gemüsebrühe aufkochen (nicht zu viel Brühe nehmen) und die Lorbeerblätter und Wachholderbeeren drinnen köcheln lassen für ca. 5 Minuten."
+      },
+      "spices": [
+        {
+          "name": {
+            "de": "Wachholderbeeren"
+          },
+          "amount": 6,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Lorbeerblätter"
+          },
+          "amount": 2,
+          "unit": null
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Buttermilch gut schütteln und in einen Messbecher tun zum Härten (sonst gibt's Bröckchen). Das heißt, nach und nach ein paar Löffel von der heißen Brühe dazu geben."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Buttermilch"
+          },
+          "amount": 0.5,
+          "unit": "l"
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Dann würzen und Lorbeer und Wachholder rausangeln."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Butter"
+          },
+          "amount": 1,
+          "unit": "tbsp"
+        }
+      ],
+      "spices": [
+        {
+          "name": {
+            "de": "Salz & Pfeffer"
+          },
+          "amount": null,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Muskatnuss"
+          },
+          "amount": null,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Maggi"
+          },
+          "amount": null,
+          "unit": null
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Den Stampf und Eier auf den Teller und mit Zurek übergießen."
+      }
+    }
+  ]
+}

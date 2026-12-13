@@ -1,0 +1,140 @@
+{
+  "id": "linzertorte",
+  "title": {
+    "de": "Linzertorte"
+  },
+  "servings": 2,
+  "difficulty": null,
+  "time": null,
+  "image": "wip.jpg",
+  "steps": [
+    {
+      "text": {
+        "de": "Zuerst die trockenen Zutaten zusammen mischen. Für 2x heißt das:"
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Mehl"
+          },
+          "amount": 400,
+          "unit": "g"
+        },
+        {
+          "name": {
+            "de": "Backpulver"
+          },
+          "amount": 2,
+          "unit": "tsp"
+        },
+        {
+          "name": {
+            "de": "Zucker"
+          },
+          "amount": 250,
+          "unit": "g"
+        },
+        {
+          "name": {
+            "de": "Vanille Zucker"
+          },
+          "amount": 2,
+          "unit": "sachet"
+        },
+        {
+          "name": {
+            "de": "Kakao"
+          },
+          "amount": 2,
+          "unit": "tbsp"
+        },
+        {
+          "name": {
+            "de": "Schnaps"
+          },
+          "amount": 2,
+          "unit": "tbsp"
+        }
+      ],
+      "spices": [
+        {
+          "name": {
+            "de": "Bittermandel"
+          },
+          "amount": 4,
+          "unit": "drop"
+        },
+        {
+          "name": {
+            "de": "Nelken"
+          },
+          "amount": 2,
+          "unit": "knife_tip"
+        },
+        {
+          "name": {
+            "de": "Zimt"
+          },
+          "amount": 2,
+          "unit": "tsp"
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Dann das mit den Eiern."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Eiweiß"
+          },
+          "amount": 2,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Eigelb"
+          },
+          "amount": 1,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Butter"
+          },
+          "amount": 250,
+          "unit": "g"
+        },
+        {
+          "name": {
+            "de": "Haselnüsse"
+          },
+          "amount": 250,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Füllung zubereiten und dann Backen bei 170°C und 30 Minuten."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Zwetschgenmarmelade"
+          },
+          "amount": null,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Das andere Eigelb"
+          },
+          "amount": null,
+          "unit": null
+        }
+      ]
+    }
+  ]
+}

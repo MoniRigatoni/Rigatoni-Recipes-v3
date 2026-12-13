@@ -64,6 +64,12 @@
         shown = roundAmount(base * (servings / baseServings), unit, base);
       }
       el.textContent = format.format(shown);
+
+      // Keep the unit's singular/plural right: 1 Dose, 2 Dosen
+      const unitEl = el.nextElementSibling;
+      if (unitEl && unitEl.classList.contains("unit")) {
+        unitEl.textContent = shown === 1 ? unitEl.dataset.one : unitEl.dataset.other;
+      }
     });
   }
 

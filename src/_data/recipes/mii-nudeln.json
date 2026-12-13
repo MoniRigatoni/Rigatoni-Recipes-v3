@@ -1,0 +1,105 @@
+{
+  "id": "mii-nudeln",
+  "title": {
+    "de": "Mii Nudeln"
+  },
+  "servings": 2,
+  "difficulty": null,
+  "time": null,
+  "image": "mii_nudeln.jpg",
+  "steps": [
+    {
+      "text": {
+        "de": "Wasser kochen für Nudeln. Aber noch nicht reintun."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Mii Nudeln"
+          },
+          "amount": 1,
+          "unit": "portion"
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Gemüse schnibbeln und im Wok anbraten."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Paprika"
+          },
+          "amount": 1,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Zucchini"
+          },
+          "amount": 1,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Zwiebel"
+          },
+          "amount": 1,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Brokkkoli (Tiefkühl)"
+          },
+          "amount": null,
+          "unit": null
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Mit Kokosmilch ablöschen und würzen. Jetzt die Mii-Nudeln ins Wasser tun"
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Tomatenmark"
+          },
+          "amount": 2,
+          "unit": "tbsp"
+        },
+        {
+          "name": {
+            "de": "Kokosmilch"
+          },
+          "amount": 1,
+          "unit": "can"
+        }
+      ],
+      "spices": [
+        {
+          "name": {
+            "de": "Curry Pulver"
+          },
+          "amount": null,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Curry Paste"
+          },
+          "amount": null,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Salz & Pfeffer"
+          },
+          "amount": null,
+          "unit": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "id": "banana-pancake",
+  "title": {
+    "de": "Banana Pancakes"
+  },
+  "servings": 2,
+  "difficulty": null,
+  "time": null,
+  "image": "banana_pancake.jpg",
+  "steps": [
+    {
+      "text": {
+        "de": "Die gut gereiften Bananas in einer Schüssel matschen."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Banana"
+          },
+          "amount": 2,
+          "unit": "piece"
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Mehl abwiegen und dazu tun."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Dinkelmehl"
+          },
+          "amount": 400,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Restlichen Zutaten dazu geben und alles schön mit dem Handrührgerät verrühren. Danach direkt das Rührgerät sauber machen, wenn der Teig mal trocken ist geht der echt schwer ab."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Hafermilch"
+          },
+          "amount": 250,
+          "unit": "ml"
+        },
+        {
+          "name": {
+            "de": "Sprudel"
+          },
+          "amount": 200,
+          "unit": "ml"
+        }
+      ],
+      "spices": [
+        {
+          "name": {
+            "de": "Salz"
+          },
+          "amount": null,
+          "unit": "pinch"
+        },
+        {
+          "name": {
+            "de": "Zimt"
+          },
+          "amount": null,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Backpulver"
+          },
+          "amount": 1,
+          "unit": null
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Öl in Pfanne und ca. 3 Stück pro Pfanne anbraten. Am leckersten mit Frischkäse und Beeren."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Frischkäse"
+          },
+          "amount": null,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Blaubeeren"
+          },
+          "amount": null,
+          "unit": null
+        }
+      ]
+    }
+  ]
+}

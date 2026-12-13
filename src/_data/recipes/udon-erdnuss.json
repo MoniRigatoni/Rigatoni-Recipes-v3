@@ -1,0 +1,142 @@
+{
+  "id": "udon-erdnuss",
+  "title": {
+    "de": "Udon Nudeln mit Erdnusssoße"
+  },
+  "servings": 2,
+  "difficulty": null,
+  "time": null,
+  "image": "udon.jpg",
+  "steps": [
+    {
+      "text": {
+        "de": "Zuerst das Gemüse schnibbeln das drüber soll. Kann alles sein was da ist. Kurz in etwas Öl andünsten und etwas würzen."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Paprika"
+          },
+          "amount": 1,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Zucchini"
+          },
+          "amount": 1,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Karotte"
+          },
+          "amount": 1,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Zwiebel"
+          },
+          "amount": 0.5,
+          "unit": null
+        }
+      ],
+      "spices": [
+        {
+          "name": {
+            "de": "Salz & Pfeffer"
+          },
+          "amount": null,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Kurkuma"
+          },
+          "amount": null,
+          "unit": null
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Udon Nudeln kochen und währenddessen die Soße zubereiten."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Udon Nudeln"
+          },
+          "amount": 2,
+          "unit": "portion"
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Zuerst die Zwiebel ein bisschen im Sesamöl anrösten und dann die restlichen Zutaten dazugeben. Wenn es zu dick flüssig ist, mehr vom Nudelwasser dazu."
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Sesamöl"
+          },
+          "amount": 1,
+          "unit": "tbsp"
+        },
+        {
+          "name": {
+            "de": "Erdnussbutter"
+          },
+          "amount": 2,
+          "unit": "tbsp"
+        },
+        {
+          "name": {
+            "de": "Sojasoße"
+          },
+          "amount": 1,
+          "unit": "tbsp"
+        },
+        {
+          "name": {
+            "de": "Honig"
+          },
+          "amount": 1,
+          "unit": "tsp"
+        }
+      ],
+      "spices": [
+        {
+          "name": {
+            "de": "Chili Pulver"
+          },
+          "amount": null,
+          "unit": null
+        },
+        {
+          "name": {
+            "de": "Salz & Pfeffer"
+          },
+          "amount": null,
+          "unit": null
+        }
+      ]
+    },
+    {
+      "text": {
+        "de": "Dann die Nudeln in die Soße geben, auf einen Teller servieren und das Gemüse obendrauf packen. Unbedingt Sesam dazu!"
+      },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Sesam"
+          },
+          "amount": null,
+          "unit": null
+        }
+      ]
+    }
+  ]
+}
