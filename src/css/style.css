@@ -161,26 +161,38 @@ a { color: var(--color-green-dark); }
 
 .steps { list-style: none; counter-reset: step; margin: 0; padding: 0; }
 .step {
+  --step-col: 4rem;                   /* width of the number column */
+  --step-circle: 2.5rem;
   counter-increment: step;
   position: relative;
   background: var(--color-surface);
   border-radius: var(--radius);
-  padding: var(--space-3) var(--space-3) var(--space-3) 4rem;
+  padding: var(--space-3) var(--space-3) var(--space-3) calc(var(--step-col) + var(--space-3));
   margin-bottom: var(--space-3);
 }
-.step::before {                       /* big step number */
+.step::before {                       /* big step number, centered in its own column */
   content: counter(step);
   position: absolute;
-  left: var(--space-3);
-  top: var(--space-3);
-  width: 2.5rem;
-  height: 2.5rem;
+  left: calc((var(--step-col) - var(--step-circle)) / 2);   /* same space left and right of the circle */
+  top: 50%;
+  transform: translateY(-50%);
+  width: var(--step-circle);
+  height: var(--step-circle);
   display: grid;
   place-items: center;
   border-radius: 50%;
   background: var(--color-green-dark);
   color: var(--color-bg);
   font-weight: 700;
+}
+.step::after {                        /* thin divider: makes the number column look like its own box */
+  content: "";
+  position: absolute;
+  left: var(--step-col);
+  top: var(--space-2);
+  bottom: var(--space-2);
+  width: 2px;
+  background: var(--color-line);
 }
 .step p { margin-bottom: var(--space-2); }
 

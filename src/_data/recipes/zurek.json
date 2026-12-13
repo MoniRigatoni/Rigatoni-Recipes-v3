@@ -40,12 +40,12 @@
     },
     {
       "text": {
-        "de": "Ungefähr 1 Tasse Wasser mit Gemüsebrühe aufkochen (nicht zu viel Brühe nehmen) und die Lorbeerblätter und Wachholderbeeren drinnen köcheln lassen für ca. 5 Minuten."
+        "de": "Ungefähr 1 Tasse Wasser mit Gemüsebrühe aufkochen (nicht zu viel Brühe nehmen) und die Lorbeerblätter und Wacholderbeeren drinnen köcheln lassen für ca. 5 Minuten."
       },
       "spices": [
         {
           "name": {
-            "de": "Wachholderbeeren"
+            "de": "Wacholderbeeren"
           },
           "amount": 6,
           "unit": null
@@ -75,7 +75,7 @@
     },
     {
       "text": {
-        "de": "Dann würzen und Lorbeer und Wachholder rausangeln."
+        "de": "Dann würzen und Lorbeer und Wacholder rausangeln."
       },
       "ingredients": [
         {
