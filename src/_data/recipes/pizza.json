@@ -1,5 +1,6 @@
 {
   "id": "pizza",
+  "category": "daily",
   "title": { "de": "Pizza" },
   "servings": 3,
   "difficulty": 1,

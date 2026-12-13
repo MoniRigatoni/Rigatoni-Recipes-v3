@@ -540,3 +540,9 @@ picture { display: block; }
   .control-value { flex-direction: column; align-items: flex-end; gap: 0; }
   .stepper-control { gap: var(--space-1); }
 }
+
+/* ---------- Recipe list: category sections ---------- */
+.category + .category { margin-top: var(--space-4); }
+.caps, .category-title { text-transform: uppercase; letter-spacing: 0.04em; }
+.category-title { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-lg); margin: 0 0 var(--space-3); padding-bottom: var(--space-1); border-bottom: 1px solid var(--color-divider); }
+.category-icon { width: 2rem; height: 2rem; flex: none; color: var(--color-green-dark); }

@@ -1,4 +1,4 @@
-/* Recipe list: switch between all/saved recipes and filter by difficulty and time. */
+/* Recipe list: switch between all/saved recipes and filter by difficulty and time. Category sections without a visible card are hidden. */
 (function () {
   "use strict";
   const controls = document.querySelector("[data-list-controls]");
@@ -6,6 +6,7 @@
   if (!controls || !list || !window.RigatoniSaved) return;
 
   const cards = Array.from(list.querySelectorAll(".card"));
+  const sections = Array.from(list.querySelectorAll("[data-category]"));
   const viewButtons = controls.querySelectorAll("[data-view]");
   const difficultyButtons = controls.querySelectorAll("[data-difficulty-filter]");
   const timeSelect = controls.querySelector("[data-filter-time]"); // time filter is switched off for now (no <select> in the page)
@@ -34,9 +35,13 @@
       if (show) visible++;
     });
 
+    sections.forEach((sec) => {
+      sec.hidden = !sec.querySelector(".card:not([hidden])");
+    });
+
     countEl.textContent = RigatoniSaved.count() ? "(" + RigatoniSaved.count() + ")" : "";
     if (visible > 0) {
-      status.textContent = visible === 1 ? "1 Rezept" : visible + " Rezepte";
+      status.textContent = ""; // no recipe counter, only messages when nothing is shown
     } else if (view === "saved" && !difficulty && !(timeSelect && timeSelect.value)) {
       status.textContent = "Noch nichts gespeichert. Tippe bei einem Rezept auf das Lesezeichen.";
     } else {

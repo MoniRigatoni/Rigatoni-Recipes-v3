@@ -2,7 +2,7 @@
 layout: layouts/base.njk
 title: Rezepte
 ---
-<h1>Rezepte</h1>
+<h1 class="caps">Rezepte</h1>
 
 <div class="list-controls" data-list-controls hidden>
   <div class="segmented" role="group" aria-label="Anzeige">
@@ -19,13 +19,17 @@ title: Rezepte
 
 <p class="list-status" data-list-status role="status"></p>
 
-<ul class="card-list" data-card-list>
-  {% for r in recipes | recipeList %}
+<div data-card-list>
+{% for catKey, cat in categories %}
+<section class="category" data-category>
+  <h2 class="category-title"><svg class="category-icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-{{ cat.icon }}"/></svg>{{ cat.de }}</h2>
+<ul class="card-list">
+  {% for r in recipes | recipeList %}{% if r.category == catKey %}
   <li class="card" data-id="{{ r.id }}" data-difficulty="{{ r.difficulty }}" data-time="{{ r.time }}">
     {% if r.image %}<img class="card-photo" src="/images/{{ r.image }}" alt="" sizes="(min-width: 60rem) 300px, (min-width: 40rem) 45vw, 100vw">{% endif %}
     <div class="card-body">
       <div class="card-main">
-        <h2 class="card-title"><a href="/rezepte/{{ r.id }}/">{{ r.title.de }}</a></h2>
+        <h3 class="card-title"><a href="/rezepte/{{ r.id }}/">{{ r.title.de }}</a></h3>
         {% if r.difficulty %}
         <p class="card-meta">{% set level = r.difficulty %}{% include "difficulty-bar.njk" %}</p>
         {% endif %}
@@ -35,8 +39,11 @@ title: Rezepte
       </button>
     </div>
   </li>
-  {% endfor %}
+  {% endif %}{% endfor %}
 </ul>
+</section>
+{% endfor %}
+</div>
 
 <script src="/js/saved.js" defer></script>
 <script src="/js/list.js" defer></script>
