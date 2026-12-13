@@ -22,6 +22,11 @@ module.exports = function (eleventyConfig) {
     Object.values(recipes).sort((a, b) => a.title.de.localeCompare(b.title.de, "de"))
   );
 
+  // Sorts collection items (lexicon entries) A to Z by their title.
+  eleventyConfig.addFilter("sortByTitle", (items) =>
+    [...items].sort((a, b) => a.data.title.localeCompare(b.data.title, "de"))
+  );
+
   return {
     dir: { input: "src", output: "_site" },
   };

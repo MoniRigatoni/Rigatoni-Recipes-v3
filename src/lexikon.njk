@@ -3,4 +3,19 @@ layout: layouts/base.njk
 title: Lexikon
 ---
 <h1>Lexikon</h1>
-<p>Hier erscheint bald das Lexikon.</p>
+
+<ul class="lexicon-list">
+  {% for entry in collections.lexicon | sortByTitle %}
+  <li class="lexicon-card">
+    <h2>{{ entry.data.title }}</h2>
+    {{ entry.content | safe }}
+    {% if entry.data.sources %}
+    <p class="sources">Quellen:
+      {% for source in entry.data.sources %}
+      <a href="{{ source.url }}" target="_blank" rel="noopener" title="{{ source.label }}" aria-label="Quelle {{ loop.index }}: {{ source.label }} (öffnet in neuem Tab)">[{{ loop.index }}]</a>
+      {% endfor %}
+    </p>
+    {% endif %}
+  </li>
+  {% endfor %}
+</ul>
