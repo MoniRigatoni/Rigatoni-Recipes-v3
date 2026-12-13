@@ -3,8 +3,48 @@ layout: layouts/base.njk
 title: Rezepte
 ---
 <h1>Rezepte</h1>
-<ul>
-  {% for id, r in recipes %}
-  <li><a href="/rezepte/{{ r.id }}/">{{ r.title.de }}</a></li>
+
+<div class="list-controls" data-list-controls hidden>
+  <div class="segmented" role="group" aria-label="Anzeige">
+    <button type="button" data-view="all" aria-pressed="true">Alle Rezepte</button>
+    <button type="button" data-view="saved" aria-pressed="false">Gespeichert <span data-saved-count></span></button>
+  </div>
+  <label>Schwierigkeit
+    <select data-filter-difficulty>
+      <option value="">Alle</option>
+      {% for key, level in difficulty %}<option value="{{ key }}">{{ level.de }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Zeit
+    <select data-filter-time>
+      <option value="">Alle</option>
+      <option value="30">bis 30 Min.</option>
+      <option value="60">bis 60 Min.</option>
+      <option value="over60">über 60 Min.</option>
+    </select>
+  </label>
+</div>
+
+<p class="list-status" data-list-status role="status"></p>
+
+<ul class="card-list" data-card-list>
+  {% for r in recipes | recipeList %}
+  <li class="card" data-id="{{ r.id }}" data-difficulty="{{ r.difficulty }}" data-time="{{ r.time }}">
+    <div class="card-main">
+      <h2 class="card-title"><a href="/rezepte/{{ r.id }}/">{{ r.title.de }}</a></h2>
+      {% if r.difficulty or r.time %}
+      <p class="card-meta">
+        {% if r.difficulty %}{% set level = r.difficulty %}{% include "difficulty-bar.njk" %}{% endif %}
+        {% if r.time %}<span>{{ r.time }} Min.</span>{% endif %}
+      </p>
+      {% endif %}
+    </div>
+    <button type="button" class="save-btn" data-save="{{ r.id }}" aria-pressed="false" aria-label="{{ r.title.de }} speichern" hidden>
+      <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><use href="#icon-bookmark"/></svg>
+    </button>
+  </li>
   {% endfor %}
 </ul>
+
+<script src="/js/saved.js" defer></script>
+<script src="/js/list.js" defer></script>

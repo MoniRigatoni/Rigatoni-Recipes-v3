@@ -14,14 +14,20 @@ eleventyComputed:
 
 {% if recipe.difficulty or recipe.time %}
 <p class="recipe-meta">
-  {% if recipe.difficulty %}{{ difficulty[recipe.difficulty].de }}{% endif %}{% if recipe.difficulty and recipe.time %} · {% endif %}{% if recipe.time %}{{ recipe.time }} Min.{% endif %}
+  {% if recipe.difficulty %}{% set level = recipe.difficulty %}{% include "difficulty-bar.njk" %} <span aria-hidden="true">{{ difficulty[level].de }}</span>{% endif %}{% if recipe.difficulty and recipe.time %} · {% endif %}{% if recipe.time %}{{ recipe.time }} Min.{% endif %}
 </p>
 {% endif %}
 
+<div class="recipe-toolbar">
 <div class="stepper" data-stepper hidden role="group" aria-label="Portionen">
   <button type="button" data-minus aria-label="Eine Portion weniger">−</button>
   <span class="stepper-value"><output data-servings-output aria-live="polite">{{ recipe.servings }}</output> Portionen</span>
   <button type="button" data-plus aria-label="Eine Portion mehr">+</button>
+</div>
+<button type="button" class="save-btn save-btn--labeled" data-save="{{ recipe.id }}" aria-pressed="false" hidden>
+  <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><use href="#icon-bookmark"/></svg>
+  <span class="save-label">Speichern</span>
+</button>
 </div>
 
 <p class="legend">
@@ -47,4 +53,5 @@ eleventyComputed:
   {% endfor %}
 </ol>
 </div>
+<script src="/js/saved.js" defer></script>
 <script src="/js/recipe.js" defer></script>

@@ -63,6 +63,7 @@
 
 /* ---------- 3. Base styles ---------- */
 *, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
 body {
   margin: 0;
@@ -214,7 +215,6 @@ a { color: var(--color-green-dark); }
   gap: var(--space-3);
   margin: var(--space-3) 0;
 }
-.stepper[hidden] { display: none; }
 .stepper button {
   width: var(--tap-size);   /* 44px, the minimum tap size */
   height: var(--tap-size);
@@ -232,3 +232,118 @@ a { color: var(--color-green-dark); }
 .stepper button:focus-visible { outline: 3px solid var(--color-yellow); outline-offset: 2px; }
 .stepper-value { min-width: 8rem; text-align: center; }
 .stepper-value output { font-size: var(--text-xl); font-weight: 700; }
+
+/* ---------- Skill bar (difficulty): three slanted pips, like a game UI ---------- */
+.skill { display: inline-flex; gap: 4px; vertical-align: middle; }
+.pip {
+  width: 1.1rem;
+  height: 0.6rem;
+  background: var(--color-line);
+  transform: skewX(-20deg);
+  border-radius: 2px;
+}
+.pip.on { background: var(--color-ink); }
+
+/* ---------- Save button (bookmark) ---------- */
+.save-btn {
+  position: relative;
+  z-index: 2;                           /* sits above the clickable card */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: var(--tap-size);
+  min-height: var(--tap-size);
+  padding: 0 var(--space-2);
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-green-dark);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+.save-btn svg { width: 1.5rem; height: 1.5rem; flex: none; }
+.save-btn:hover { border-color: var(--color-green-dark); }
+.save-btn[aria-pressed="true"] { background: var(--color-green-dark); border-color: var(--color-green-dark); color: var(--color-bg); }
+.save-btn[aria-pressed="true"] svg { fill: currentColor; }
+.save-btn:focus-visible { outline: 3px solid var(--color-yellow); outline-offset: 2px; }
+.save-btn--labeled { height: var(--tap-size); margin-left: auto; }   /* same height as the stepper buttons, pushed to the right */
+
+/* Recipe toolbar: portions on the left, save button on the right, same row */
+.recipe-toolbar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin: var(--space-3) 0; }
+.recipe-toolbar .stepper { margin: 0; }
+
+@media (max-width: 29.99rem) {         /* small phones: icon only, so both fit in one row */
+  .save-btn--labeled .save-label {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  .save-btn--labeled { padding: 0; }
+  .stepper-value { min-width: 0; }
+}
+
+/* ---------- Recipe list: controls and cards ---------- */
+.list-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+.list-controls label { display: flex; flex-direction: column; gap: var(--space-1); font-size: var(--text-sm); color: var(--color-ink-soft); }
+.list-controls select {
+  min-height: var(--tap-size);
+  padding: 0 var(--space-2);
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font: inherit;
+  font-size: var(--text-base);
+}
+.segmented { display: inline-flex; border: 2px solid var(--color-green-dark); border-radius: var(--radius); overflow: hidden; }
+.segmented button {
+  min-height: var(--tap-size);
+  padding: 0 var(--space-3);
+  border: 0;
+  background: var(--color-surface);
+  color: var(--color-green-dark);
+  font: inherit;
+  font-size: var(--text-base);
+  font-weight: 600;
+  cursor: pointer;
+}
+.segmented button[aria-pressed="true"] { background: var(--color-green-dark); color: var(--color-bg); }
+.segmented button:focus-visible { outline: 3px solid var(--color-yellow); outline-offset: -3px; }
+.list-status { color: var(--color-ink-soft); font-size: var(--text-sm); min-height: 1.5em; }
+
+.card-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: 1fr;
+}
+@media (min-width: 40rem) { .card-list { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 60rem) { .card-list { grid-template-columns: repeat(3, 1fr); } }
+
+.card {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  background: var(--color-surface);
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+}
+.card:hover { border-color: var(--color-green); }
+.card:has(a:focus-visible) { outline: 3px solid var(--color-yellow); outline-offset: 2px; }
+.card-title { margin: 0 0 var(--space-2); font-size: var(--text-lg); }
+.card-title a { color: var(--color-ink); text-decoration: none; }
+.card-title a:focus-visible { outline: none; }
+.card-title a::after { content: ""; position: absolute; inset: 0; }   /* the whole card is clickable */
+.card-meta { display: flex; align-items: center; gap: var(--space-2); margin: 0; font-size: var(--text-sm); color: var(--color-ink-soft); }

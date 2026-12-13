@@ -1,0 +1,2 @@
+{# Skill bar: 3 slanted pips, filled up to the level. Needs the variable "level" (1 to 3). #}
+<span class="skill" role="img" aria-label="Schwierigkeit: {{ difficulty[level].de }}">{% for i in [1, 2, 3] %}<span class="pip{% if i <= level %} on{% endif %}"></span>{% endfor %}</span>

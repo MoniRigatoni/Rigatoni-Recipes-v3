@@ -17,6 +17,11 @@ module.exports = function (eleventyConfig) {
     new Intl.NumberFormat("de-DE", { maximumFractionDigits: 2 }).format(n)
   );
 
+  // Turns the recipes data (an object) into a list sorted A to Z by German title.
+  eleventyConfig.addFilter("recipeList", (recipes) =>
+    Object.values(recipes).sort((a, b) => a.title.de.localeCompare(b.title.de, "de"))
+  );
+
   return {
     dir: { input: "src", output: "_site" },
   };
