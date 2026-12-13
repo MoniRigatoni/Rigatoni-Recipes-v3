@@ -7,7 +7,25 @@
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-  <header class="site-header">Header kommt in Schritt 3</header>
+  {% include "icons.njk" %}
+
+  <header class="site-header">
+    <a class="brand" href="/">Rigatoni <span>Rezepte</span></a>
+  </header>
+
+  <nav class="main-nav" aria-label="Hauptnavigation">
+    <ul>
+      {% for item in nav %}
+      <li>
+        <a href="{{ item.url }}"{% if item.url == page.url %} aria-current="page"{% endif %}>
+          <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-{{ item.icon }}"/></svg>
+          {{ item.label }}
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </nav>
+
   <main class="page">
     {{ content | safe }}
   </main>
