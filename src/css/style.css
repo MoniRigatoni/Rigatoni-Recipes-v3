@@ -76,6 +76,29 @@ body {
   font-family: var(--font-body);
   font-size: var(--text-base);
   line-height: var(--line-height-body);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Content column: cream. On wide screens a photo (red pepper on the left, yellow and green on the right) shows left and right of it.
+   Two fixed side panels instead of "background-attachment: fixed" (that one often looks jerky).
+   Only used on wide screens, so phones do not download the pictures. */
+.site-body { flex: 1; width: 100%; max-width: var(--page-width); margin: 0 auto; background: var(--color-bg); }
+@media (min-width: 62rem) {
+  body::before, body::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    width: calc((100vw - var(--page-width)) / 2);
+    z-index: -1;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position-y: center;
+  }
+  body::before { left: 0;  background-image: url("bg-left.jpg");  background-position-x: right; }
+  body::after  { right: 0; background-image: url("bg-right.jpg"); background-position: left top; } /* top: keeps the yellow pepper in view */
 }
 
 h1, h2, h3 { line-height: var(--line-height-heading); margin: 0 0 var(--space-3); font-weight: 700; }
