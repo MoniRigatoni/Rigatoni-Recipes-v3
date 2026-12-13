@@ -2,5 +2,12 @@
 layout: layouts/base.njk
 title: Start
 ---
-<h1>Hallo vom neuen Rigatoni!</h1>
-<p>Die Startseite kommt in einem späteren Schritt.</p>
+<section class="hero">
+  <h1>Willkommen in unserer Küche!</h1>
+  <p class="lead">Hier sammeln Moni und Anke ihre Lieblingsrezepte. Moni kocht chaotisch, Anke kocht ordentlich. Am Ende schmeckt es bei beiden.</p>
+  <p><a class="button-link" href="/rezepte/">Zu den Rezepten</a></p>
+
+  {% if site.contactEmail %}
+  <p class="hero-note">Du hast eine Idee für ein Rezept? Schreib uns eine <a href="mailto:{{ site.contactEmail }}">Mail</a>. Wir schauen, ob es ins Kochbuch passt.</p>
+  {% endif %}
+</section>

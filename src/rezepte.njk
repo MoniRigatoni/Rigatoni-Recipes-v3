@@ -30,18 +30,21 @@ title: Rezepte
 <ul class="card-list" data-card-list>
   {% for r in recipes | recipeList %}
   <li class="card" data-id="{{ r.id }}" data-difficulty="{{ r.difficulty }}" data-time="{{ r.time }}">
-    <div class="card-main">
-      <h2 class="card-title"><a href="/rezepte/{{ r.id }}/">{{ r.title.de }}</a></h2>
-      {% if r.difficulty or r.time %}
-      <p class="card-meta">
-        {% if r.difficulty %}{% set level = r.difficulty %}{% include "difficulty-bar.njk" %}{% endif %}
-        {% if r.time %}<span>{{ r.time }} Min.</span>{% endif %}
-      </p>
-      {% endif %}
+    {% if r.image %}<img class="card-photo" src="/images/{{ r.image }}" alt="" sizes="(min-width: 60rem) 300px, (min-width: 40rem) 45vw, 100vw">{% endif %}
+    <div class="card-body">
+      <div class="card-main">
+        <h2 class="card-title"><a href="/rezepte/{{ r.id }}/">{{ r.title.de }}</a></h2>
+        {% if r.difficulty or r.time %}
+        <p class="card-meta">
+          {% if r.difficulty %}{% set level = r.difficulty %}{% include "difficulty-bar.njk" %}{% endif %}
+          {% if r.time %}<span>{{ r.time }} Min.</span>{% endif %}
+        </p>
+        {% endif %}
+      </div>
+      <button type="button" class="save-btn" data-save="{{ r.id }}" aria-pressed="false" aria-label="{{ r.title.de }} speichern" hidden>
+        <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><use href="#icon-bookmark"/></svg>
+      </button>
     </div>
-    <button type="button" class="save-btn" data-save="{{ r.id }}" aria-pressed="false" aria-label="{{ r.title.de }} speichern" hidden>
-      <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><use href="#icon-bookmark"/></svg>
-    </button>
   </li>
   {% endfor %}
 </ul>

@@ -333,14 +333,15 @@ a { color: var(--color-green-dark); }
 .card {
   position: relative;
   display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: var(--space-2);
-  padding: var(--space-3);
+  flex-direction: column;
+  overflow: hidden;                      /* photo corners follow the card's rounded corners */
   background: var(--color-surface);
   border: 2px solid transparent;
   border-radius: var(--radius);
 }
+.card-body { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-2); padding: var(--space-3); }
+picture { display: block; }
+.card-photo { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: var(--color-line); }
 .card:hover { border-color: var(--color-green); }
 .card:has(a:focus-visible) { outline: 3px solid var(--color-yellow); outline-offset: 2px; }
 .card-title { margin: 0 0 var(--space-2); font-size: var(--text-lg); }
@@ -372,3 +373,38 @@ a { color: var(--color-green-dark); }
   font-weight: 600;
 }
 .sources a:hover { text-decoration: underline; }
+
+/* ---------- Start page ---------- */
+.hero { max-width: 40rem; padding: var(--space-4) 0; }
+.hero .lead { font-size: var(--text-lg); }
+.hero-note { color: var(--color-ink-soft); }
+
+/* Big green button-style link (green = you can tap it) */
+.button-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap-size);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius);
+  background: var(--color-green-dark);
+  color: var(--color-bg);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  text-decoration: none;
+}
+.button-link:hover { background: var(--color-green); color: var(--color-ink); }
+
+/* Two boxes under the title: controls on the left, photo on the right (stacked on small screens) */
+.recipe-top { display: grid; gap: var(--space-3); margin: var(--space-3) 0; }
+.recipe-controls { background: var(--color-surface); border-radius: var(--radius); padding: var(--space-3); }
+.recipe-controls .recipe-toolbar { margin: 0 0 var(--space-3); }
+.recipe-controls .legend { margin: 0; }
+picture { display: block; }
+.recipe-photo { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; border-radius: var(--radius); background: var(--color-line); }
+@media (min-width: 48rem) {
+  /* The row is as tall as the left box (at least 11rem); the photo just fills its box. */
+  .recipe-top { grid-template-columns: 3fr 2fr; grid-template-rows: minmax(11rem, auto); }
+  .recipe-top picture { position: relative; }
+  .recipe-photo { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
+}
