@@ -1,0 +1,3 @@
+{%- if item.amount %}<span class="amount" data-amount="{{ item.amount }}" data-unit="{{ item.unit }}">{{ item.amount | formatAmount }}</span> {% endif -%}
+{%- if item.unit %}{{ units[item.unit].de }} {% endif -%}
+{{ item.name.de }}

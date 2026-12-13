@@ -11,6 +11,11 @@ module.exports = function (eleventyConfig) {
     [`${fontDir}/geologica-latin-ext-wght-normal.woff2`]: "fonts/geologica-latin-ext-wght-normal.woff2",
   });
 
+  // Shows an amount the German way: 0.5 -> "0,5", 2 -> "2".
+  eleventyConfig.addFilter("formatAmount", (n) =>
+    new Intl.NumberFormat("de-DE", { maximumFractionDigits: 2 }).format(n)
+  );
+
   return {
     dir: { input: "src", output: "_site" },
   };

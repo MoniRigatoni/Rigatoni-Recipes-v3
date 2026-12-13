@@ -1,0 +1,44 @@
+{
+  "id": "pizza",
+  "title": { "de": "Pizza" },
+  "servings": 2,
+  "difficulty": 1,
+  "time": 45,
+  "image": "pizza.jpg",
+  "steps": [
+    {
+      "text": { "de": "Noch mit Fertigteig, später dann eigener. Soße aus passierten Tomaten und Tomatenmark." },
+      "ingredients": [
+        { "name": { "de": "Pizza Teig" },        "amount": 1, "unit": null },
+        { "name": { "de": "Passierte Tomaten" }, "amount": 1, "unit": "can" },
+        { "name": { "de": "Tomatenmark" },       "amount": 2, "unit": "tbsp" }
+      ],
+      "spices": [
+        { "name": { "de": "Oregano" },         "amount": null, "unit": null },
+        { "name": { "de": "Salz & Pfeffer" },  "amount": null, "unit": null }
+      ]
+    },
+    {
+      "text": { "de": "Gemüse schnibbeln und Airfryer für ca. 5-10 Minuten vorbacken, damit die Pizza nicht so wässrig wird." },
+      "ingredients": [
+        { "name": { "de": "Paprika" },  "amount": 2, "unit": null },
+        { "name": { "de": "Zucchini" }, "amount": 1, "unit": null },
+        { "name": { "de": "Pilze" },    "amount": 6, "unit": null }
+      ],
+      "spices": [
+        { "name": { "de": "Paprika Edelsüß" }, "amount": null, "unit": null }
+      ]
+    },
+    {
+      "text": { "de": "Restliches Gemüse drauf und bisschen Käse (eventuell Feta). Pepperoni im Ganzen drauf, damit die Flüssigkeit nicht so stark rausgeht." },
+      "ingredients": [
+        { "name": { "de": "Zwiebel" },   "amount": 1,   "unit": null },
+        { "name": { "de": "Pepperoni" }, "amount": 6,   "unit": null },
+        { "name": { "de": "Feta" },      "amount": 0.5, "unit": null }
+      ],
+      "spices": [
+        { "name": { "de": "Salz & Pfeffer" }, "amount": null, "unit": null }
+      ]
+    }
+  ]
+}

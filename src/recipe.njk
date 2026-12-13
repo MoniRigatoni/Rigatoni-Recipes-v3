@@ -1,0 +1,40 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: recipes
+  size: 1
+  alias: recipe
+  resolve: values
+permalink: "/rezepte/{{ recipe.id }}/"
+eleventyComputed:
+  title: "{{ recipe.title.de }}"
+---
+<p><a href="/rezepte/">← Alle Rezepte</a></p>
+<h1>{{ recipe.title.de }}</h1>
+
+<p class="recipe-meta">
+  {{ difficulty[recipe.difficulty].de }} · {{ recipe.time }} Min. · {{ recipe.servings }} Portionen
+</p>
+
+<p class="legend">
+  <span class="chip chip--ingredient">Zutat</span>
+  <span class="chip chip--spice">Gewürz</span>
+</p>
+
+<ol class="steps">
+  {% for step in recipe.steps %}
+  <li class="step">
+    <p>{{ step.text.de }}</p>
+    {% if step.ingredients or step.spices %}
+    <ul class="chips">
+      {% for item in step.ingredients %}
+      <li class="chip chip--ingredient">{% include "chip-content.njk" %}</li>
+      {% endfor %}
+      {% for item in step.spices %}
+      <li class="chip chip--spice">{% include "chip-content.njk" %}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </li>
+  {% endfor %}
+</ol>

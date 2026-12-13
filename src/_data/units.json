@@ -1,0 +1,11 @@
+{
+  "g":     { "de": "g" },
+  "kg":    { "de": "kg" },
+  "ml":    { "de": "ml" },
+  "l":     { "de": "l" },
+  "tsp":   { "de": "TL" },
+  "tbsp":  { "de": "EL" },
+  "piece": { "de": "Stück" },
+  "pinch": { "de": "Prise" },
+  "can":   { "de": "Dose" }
+}
