@@ -1,6 +1,6 @@
 /* "Bildschirm anlassen": keeps the screen from going dark while you cook (Screen Wake Lock API).
    - Off by default and not remembered: it only lasts for this visit.
-   - The switch stays hidden in browsers that do not support the feature.
+   - The switch stays hidden in browsers that do not support the feature, and on computers with a mouse.
    - The browser drops the lock when you switch to another tab or app, so we ask again when you come back. */
 (function () {
   "use strict";
@@ -8,6 +8,8 @@
 
   const toggle = document.querySelector("[data-wakelock]");
   if (!toggle || !("wakeLock" in navigator)) return; // unsupported: switch stays hidden
+  // Only for tablets and phones (touch screen as the main way to point), not for PCs with a mouse.
+  if (!window.matchMedia || !window.matchMedia("(pointer: coarse)").matches) return;
 
   const note = document.querySelector("[data-wakelock-note]");
   let wanted = false;   // does the person want the screen to stay on?

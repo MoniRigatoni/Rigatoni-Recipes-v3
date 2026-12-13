@@ -10,33 +10,33 @@ eleventyComputed:
   title: "{{ recipe.title.de }}"
 ---
 <div data-recipe data-base-servings="{{ recipe.servings }}">
-<h1>{{ recipe.title.de }}</h1>
-
-<div class="recipe-top">
-  <div class="recipe-controls">
-    <div class="recipe-toolbar">
-      <div class="stepper" data-stepper hidden role="group" aria-label="Portionen">
-        <button type="button" data-minus aria-label="Eine Portion weniger">−</button>
-        <span class="stepper-value"><output data-servings-output aria-live="polite">{{ recipe.servings }}</output> Portionen</span>
-        <button type="button" data-plus aria-label="Eine Portion mehr">+</button>
-      </div>
-      <button type="button" class="save-btn save-btn--labeled" data-save="{{ recipe.id }}" aria-pressed="false" hidden>
+<div class="recipe-head">
+  <h1>{{ recipe.title.de }}</h1>
+  <button type="button" class="save-btn save-btn--labeled" data-save="{{ recipe.id }}" aria-pressed="false" hidden>
         <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><use href="#icon-bookmark"/></svg>
         <span class="save-label">Speichern</span>
       </button>
+</div>
+
+<div class="recipe-top">
+  <div class="recipe-controls">
+    <div class="stepper control-row" data-stepper hidden role="group" aria-label="Portionen">
+      <span class="control-label">Portionen</span>
+      <span class="stepper-control">
+        <button type="button" data-minus aria-label="Eine Portion weniger">−</button>
+        <output class="stepper-value" data-servings-output aria-live="polite">{{ recipe.servings }}</output>
+        <button type="button" data-plus aria-label="Eine Portion mehr">+</button>
+      </span>
     </div>
     {% if recipe.difficulty %}
-    <p class="recipe-meta">
-      {% set level = recipe.difficulty %}{% set decorative = true %}{% include "difficulty-bar.njk" %} {{ difficulty[level].de }}
-    </p>
+    <div class="control-row">
+      <span class="control-label">Schwierigkeit</span>
+      <span class="control-value">{% set level = recipe.difficulty %}{% set decorative = true %}{% include "difficulty-bar.njk" %} {{ difficulty[level].de }}</span>
+    </div>
     {% endif %}
-    <p class="legend">
-      <span class="chip chip--ingredient">Zutat</span>
-      <span class="chip chip--spice">Gewürz</span>
-    </p>
-    <button type="button" class="switch" role="switch" aria-checked="false" data-wakelock hidden>
-      <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+    <button type="button" class="switch control-row" role="switch" aria-checked="false" data-wakelock hidden>
       <span class="switch-label">Bildschirm anlassen</span>
+      <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
     </button>
     <p class="switch-note" data-wakelock-note role="status" hidden>Das ging gerade nicht (vielleicht ist der Energiesparmodus an).</p>
   </div>

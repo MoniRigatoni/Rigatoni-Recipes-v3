@@ -26,8 +26,11 @@
 :root {
   /* Colors: green = tap/where-you-are, red + yellow = meaning only (chips) */
   --color-bg:          #F3EDE7;  /* cream page background */
-  --color-surface:     #F3EDE7;  /* boxes: same cream as the page, set apart by a green outline */
-  --color-box-line:    var(--color-green-dark);
+  --color-page:        #E9DFC9;  /* the page behind the boxes: darker cream, slightly yellow */
+  --color-surface:     #F3EDE7;  /* boxes: light cream, no outline, soft shadow */
+  --shadow-box:        0 1px 2px rgba(31, 27, 22, 0.12), 0 2px 6px rgba(31, 27, 22, 0.06);
+  --shadow-box-hover:  0 2px 4px rgba(31, 27, 22, 0.14), 0 6px 16px rgba(31, 27, 22, 0.12);
+  --color-divider:     rgba(31, 27, 22, 0.14);
   --color-ink:         #1F1B16;  /* main text, near-black */
   --color-ink-soft:    #5B544B;  /* secondary text */
   --color-line:        #D5D6D1;  /* borders, dividers */
@@ -45,9 +48,9 @@
   /* Type scale: rem = relative to the user's own browser text size (good for accessibility) */
   --font-body: "Geologica", system-ui, -apple-system, "Segoe UI", sans-serif;
   --text-sm:   0.875rem;   /* 14px: small print only */
-  --text-base: 1.125rem;   /* 18px: body text, comfortable for older eyes */
-  --text-lg:   1.375rem;   /* 22px */
-  --text-xl:   clamp(1.625rem, 1.3rem + 1.5vw, 2.125rem);  /* grows a little on big screens */
+  --text-base: 1.0625rem;  /* 17px: body text, still comfortable for older eyes */
+  --text-lg:   1.25rem;    /* 20px */
+  --text-xl:   clamp(1.5rem, 1.25rem + 1vw, 1.875rem);  /* 24 to 30px, grows a little on big screens */
   --text-2xl:  clamp(2rem, 1.5rem + 2.5vw, 3rem);
   --line-height-body: 1.6;
   --line-height-heading: 1.2;
@@ -85,7 +88,7 @@ body {
 /* Content column: cream. On wide screens a photo (red pepper on the left, yellow and green on the right) shows left and right of it.
    Two fixed side panels instead of "background-attachment: fixed" (that one often looks jerky).
    Only used on wide screens, so phones do not download the pictures. */
-.site-body { flex: 1; width: 100%; max-width: var(--page-width); margin: 0 auto; background: var(--color-bg); }
+.site-body { flex: 1; display: flex; flex-direction: column; width: 100%; max-width: var(--page-width); margin: 0 auto; background: var(--color-page); }
 @media (min-width: 62rem) {
   body::before, body::after {
     content: "";
@@ -160,9 +163,9 @@ p  { margin: 0 0 var(--space-3); }
 }
 
 @media (min-width: 40rem) {          /* tablet and desktop: one row, icon next to label */
-  :root { --logo-row: 3rem; }
+  :root { --logo-row: 4rem; }
   .site-top { flex-wrap: nowrap; align-items: center; justify-content: space-between; top: 0; }
-  .brand { order: 1; width: auto; padding: var(--space-2) 0; }
+  .brand { order: 1; width: auto; padding: var(--space-3) 0; }
   .main-nav { order: 2; width: auto; }
   .main-nav ul { padding: 0; }
   .main-nav li { flex: 0 1 auto; }
@@ -181,20 +184,22 @@ a:focus-visible {
 }
 
 .page {
+  flex: 1;                         /* pushes the footer to the bottom on short pages */
+  width: 100%;
   max-width: var(--page-width);
   margin: 0 auto;
   padding: var(--space-4) var(--space-3);
 }
 .site-footer {
-  padding: var(--space-4) var(--space-3);
+  padding: var(--space-2) var(--space-3) var(--space-3);
   border-top: 2px solid var(--color-line);
   text-align: center;
   color: var(--color-ink-soft);
   font-size: var(--text-sm);
 }
 .site-footer p { margin: 0; }
-.footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-1) var(--space-4); list-style: none; margin: 0 0 var(--space-3); padding: 0; }
-.footer-links a { display: inline-block; padding: var(--space-2) 0; font-weight: 600; }   /* tall enough to tap */
+.footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-1) var(--space-4); list-style: none; margin: 0 0 var(--space-1); padding: 0; }
+.footer-links a { display: inline-block; padding: var(--space-1) 0; font-weight: 600; }   /* still easy to tap (about 30px tall) */
 
 @media (min-width: 56rem) {          /* tagline from v2.0, between logo and navigation */
   .tagline {
@@ -212,9 +217,6 @@ a:focus-visible {
 
 /* ---------- Recipe page ---------- */
 a { color: var(--color-green-dark); }
-.recipe-meta { display: flex; align-items: center; gap: var(--space-2); margin: 0 0 var(--space-3); color: var(--color-ink); font-size: var(--text-base); font-weight: 600; }
-.recipe-meta .star { width: 1.75rem; height: 1.75rem; }
-.legend { display: flex; gap: var(--space-2); align-items: center; font-size: var(--text-sm); }
 
 .steps { list-style: none; counter-reset: step; margin: 0; padding: 0; }
 .step {
@@ -223,7 +225,7 @@ a { color: var(--color-green-dark); }
   counter-increment: step;
   position: relative;
   background: var(--color-surface);
-  border: 2px solid var(--color-box-line);
+  box-shadow: var(--shadow-box);
   border-radius: var(--radius);
   padding: var(--space-3) var(--space-3) var(--space-3) calc(var(--step-col) + var(--space-3));
   margin-bottom: var(--space-3);
@@ -266,12 +268,7 @@ a { color: var(--color-green-dark); }
 .chip--spice      { background: var(--color-yellow-light); border-color: var(--color-yellow); border-radius: 999px; }
 
 /* Portion stepper: minus, big number, plus */
-.stepper {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  margin: var(--space-3) 0;
-}
+.stepper-control { display: flex; align-items: center; gap: var(--space-2); }
 .stepper button {
   width: var(--tap-size);   /* 44px, the minimum tap size */
   height: var(--tap-size);
@@ -287,8 +284,7 @@ a { color: var(--color-green-dark); }
 .stepper button:hover:not(:disabled) { background: var(--color-green); color: var(--color-ink); }
 .stepper button:disabled { opacity: 0.35; cursor: not-allowed; }
 .stepper button:focus-visible { outline: 3px solid var(--color-yellow); outline-offset: 2px; }
-.stepper-value { min-width: 8rem; text-align: center; }
-.stepper-value output { font-size: var(--text-xl); font-weight: 700; }
+.stepper-value { min-width: 2.5rem; text-align: center; font-size: var(--text-xl); font-weight: 700; }
 
 /* ---------- Difficulty: 1 to 3 stars (filled star = reached, empty outline = not reached) ---------- */
 .skill { display: inline-flex; gap: 2px; vertical-align: middle; }
@@ -320,19 +316,26 @@ a { color: var(--color-green-dark); }
 .save-btn[aria-pressed="true"] { background: var(--color-green-dark); border-color: var(--color-green-dark); color: var(--color-bg); }
 .save-btn[aria-pressed="true"] svg { fill: currentColor; }
 .save-btn:focus-visible { outline: 3px solid var(--color-yellow); outline-offset: 2px; }
-.save-btn--labeled { height: var(--tap-size); margin-left: auto; }   /* same height as the stepper buttons, pushed to the right */
+.save-btn--labeled { height: var(--tap-size); font-size: var(--text-base); }
 
-/* Recipe toolbar: portions on the left, save button on the right, same row */
-.recipe-toolbar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin: var(--space-3) 0; }
-.recipe-toolbar .stepper { margin: 0; }
-
-@media (max-width: 29.99rem) {         /* small phones: icon only, so both fit in one row */
-  .save-btn--labeled .save-label {
-    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
-  }
-  .save-btn--labeled { padding: 0; }
-  .stepper-value { min-width: 0; }
+/* Box with the controls: label on the left, control on the right, thin dividers between the rows */
+.control-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 3.5rem;
+  padding: var(--space-2) 0;
+  font-weight: 600;
 }
+.control-row + .control-row, .control-row + .switch-note { border-top: 1px solid var(--color-divider); }
+.control-value { display: inline-flex; align-items: center; gap: var(--space-2); }
+.control-value .star { width: 1.5rem; height: 1.5rem; }
+.recipe-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-3); }
+.recipe-head h1 { margin: 0; }
+.recipe-head .save-btn--labeled { flex: none; border-color: var(--color-green-dark); background: transparent; }
+.recipe-head .save-btn--labeled:hover { background: rgba(85, 102, 47, 0.1); }
+.recipe-head .save-btn--labeled[aria-pressed="true"] { background: var(--color-green-dark); color: var(--color-bg); }
 
 /* ---------- Recipe list: controls and cards ---------- */
 .list-controls {
@@ -404,13 +407,14 @@ a { color: var(--color-green-dark); }
   flex-direction: column;
   overflow: hidden;                      /* photo corners follow the card's rounded corners */
   background: var(--color-surface);
-  border: 2px solid var(--color-box-line);
+  box-shadow: var(--shadow-box);
   border-radius: var(--radius);
+  transition: box-shadow 0.15s;
 }
 .card-body { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-2); padding: var(--space-3); }
 picture { display: block; }
 .card-photo { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: var(--color-line); }
-.card:hover { border-color: var(--color-green); }
+.card:hover { box-shadow: var(--shadow-box-hover); }
 .card:has(a:focus-visible) { outline: 3px solid var(--color-yellow); outline-offset: 2px; }
 .card-title { margin: 0 0 var(--space-2); font-size: var(--text-lg); }
 .card-title a { color: var(--color-ink); text-decoration: none; }
@@ -421,7 +425,7 @@ picture { display: block; }
 /* ---------- Lexicon: cards, sorted A to Z ---------- */
 .lexicon-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); grid-template-columns: 1fr; }
 @media (min-width: 48rem) { .lexicon-list { grid-template-columns: repeat(2, 1fr); align-items: start; } }
-.lexicon-card { background: var(--color-surface); border: 2px solid var(--color-box-line); border-radius: var(--radius); padding: var(--space-3); }
+.lexicon-card { background: var(--color-surface); box-shadow: var(--shadow-box); border-radius: var(--radius); padding: var(--space-3); }
 .lexicon-card h2 {
   font-size: var(--text-lg);
   margin-bottom: var(--space-3);
@@ -473,11 +477,12 @@ picture { display: block; }
 
 /* Two boxes under the title: controls on the left, photo on the right (stacked on small screens) */
 .recipe-top { display: grid; gap: var(--space-3); margin: var(--space-3) 0; }
-.recipe-controls { background: var(--color-surface); border: 2px solid var(--color-box-line); border-radius: var(--radius); padding: var(--space-3); }
-.recipe-controls .recipe-toolbar { margin: 0 0 var(--space-3); }
-.recipe-controls .legend { margin: 0; }
+.recipe-controls { display: grid; grid-template-columns: 1fr auto; column-gap: var(--space-3); align-content: center; background: var(--color-surface); box-shadow: var(--shadow-box); border-radius: var(--radius); padding: var(--space-1) var(--space-3) var(--space-3); }
+.recipe-controls > .control-row { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; }
+.recipe-controls > .control-row > :last-child { justify-self: end; }
+.recipe-controls > .switch-note { grid-column: 1 / -1; }
 picture { display: block; }
-.recipe-photo { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; border: 2px solid var(--color-box-line); border-radius: var(--radius); background: var(--color-line); }
+.recipe-photo { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; box-shadow: var(--shadow-box); border-radius: var(--radius); background: var(--color-line); }
 @media (min-width: 48rem) {
   /* The row is as tall as the left box (at least 11rem); the photo just fills its box. */
   .recipe-top { grid-template-columns: 3fr 2fr; grid-template-rows: minmax(11rem, auto); }
@@ -490,9 +495,9 @@ picture { display: block; }
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  min-height: var(--tap-size);
-  margin-top: var(--space-3);
-  padding: 0;
+  width: 100%;
+  min-height: 3.5rem;
+  padding: var(--space-2) 0;
   border: 0;
   background: none;
   color: var(--color-ink);
@@ -523,3 +528,15 @@ picture { display: block; }
 .switch[aria-checked="true"] .switch-thumb { background: var(--color-bg); transform: translateX(1.5rem); }
 .switch:focus-visible { outline: 3px solid var(--color-yellow); outline-offset: 2px; }
 .switch-note { margin: var(--space-2) 0 0; font-size: var(--text-sm); color: var(--color-ink-soft); }
+
+/* ---------- Start page: how to read the recipes ---------- */
+.howto { padding: var(--space-3) 0 var(--space-4); max-width: 40rem; }
+.legend-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.legend-list li { display: flex; align-items: center; gap: var(--space-3); }
+
+/* Very narrow phones (about 320 px): put the rating name under the stars so nothing is cut off */
+@media (max-width: 22.5rem) {
+  .recipe-controls { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-2); }
+  .control-value { flex-direction: column; align-items: flex-end; gap: 0; }
+  .stepper-control { gap: var(--space-1); }
+}
