@@ -3,7 +3,7 @@
   "category": "daily",
   "title": { "de": "Pizza" },
   "servings": 3,
-  "difficulty": 1,
+  "difficulty": 2,
   "time": 45,
   "image": "pizza.jpg",
   "steps": [

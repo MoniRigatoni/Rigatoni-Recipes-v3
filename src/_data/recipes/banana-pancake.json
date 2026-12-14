@@ -4,7 +4,7 @@
   "title": {
     "de": "Banana Pancakes"
   },
-  "servings": 2,
+  "servings": 4,
   "difficulty": 1,
   "time": null,
   "image": "banana-pancake.jpg",
@@ -69,8 +69,8 @@
           "name": {
             "de": "Zimt"
           },
-          "amount": null,
-          "unit": null
+          "amount": 0.5,
+          "unit": "tsp"
         },
         {
           "name": {

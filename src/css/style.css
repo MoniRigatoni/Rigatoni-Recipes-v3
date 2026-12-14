@@ -530,9 +530,53 @@ picture { display: block; }
 .switch-note { margin: var(--space-2) 0 0; font-size: var(--text-sm); color: var(--color-ink-soft); }
 
 /* ---------- Start page: how to read the recipes ---------- */
-.howto { padding: var(--space-3) 0 var(--space-4); max-width: 40rem; }
-.legend-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
-.legend-list li { display: flex; align-items: center; gap: var(--space-3); }
+/* Layout: phones = text first, example graphic below; wider screens = graphic left, text right */
+.howto { padding: var(--space-3) 0 var(--space-4); display: grid; gap: var(--space-4); align-items: center; }
+.howto-text { max-width: 40rem; }
+.howto-text h2 { margin-top: 0; }
+.howto-figure { margin: 0; order: 2; width: 100%; max-width: 21rem; justify-self: center; }
+@media (min-width: 48rem) {
+  .howto { grid-template-columns: 21rem 1fr; gap: var(--space-5); }
+  .howto-figure { order: 0; justify-self: start; }
+  .howto-text { justify-self: end; }
+}
+
+/* The example graphic: a standard box holding a tiny recipe step; grey bars stand for text */
+.howto-figure {
+  padding: var(--space-3) var(--space-3) var(--space-6);   /* extra room at the bottom for the arrows and labels */
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-box);
+}
+.mini-step {
+  display: flex; gap: var(--space-2);
+  padding: var(--space-3);
+  background: var(--color-surface);
+  border: 1px solid var(--color-divider);   /* inner card: thin line instead of a second shadow */
+  border-radius: var(--radius);
+}
+.mini-step-num {
+  flex: none; width: 1.75rem; height: 1.75rem; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--color-green-dark); color: var(--color-bg);
+  font-size: var(--text-sm); font-weight: 700;
+}
+.mini-step-body { flex: 1; display: grid; gap: var(--space-2); min-width: 0; }
+.mini-line { display: block; height: 0.5rem; border-radius: 999px; background: var(--color-line); }
+.mini-line--short { width: 65%; }
+.mini-chips { display: flex; flex-wrap: nowrap; gap: var(--space-2); margin-top: var(--space-1); }
+.mini-chips .chip { font-size: var(--text-sm); padding: 0.125rem var(--space-2); white-space: nowrap; }
+
+/* Callouts: arrow + label hang below each chip, outside the inner card */
+.mini-chip { position: relative; }
+.callout {
+  position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center;
+  padding-top: var(--space-1);
+  font-size: var(--text-sm); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--color-ink);
+}
+.callout-arrow { width: 1.25rem; height: 2.25rem; fill: none; stroke: var(--color-ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Very narrow phones (about 320 px): put the rating name under the stars so nothing is cut off */
 @media (max-width: 22.5rem) {

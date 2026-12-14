@@ -5,7 +5,7 @@
   "l":         { "de": { "one": "l",              "other": "l" } },
   "tsp":       { "de": { "one": "TL",             "other": "TL" } },
   "tbsp":      { "de": { "one": "EL",             "other": "EL" } },
-  "piece":     { "de": { "one": "Stück",          "other": "Stück" } },
+  "piece":     { "de": { "one": "x",              "other": "x" }, "attach": true },
   "pinch":     { "de": { "one": "Prise",          "other": "Prisen" } },
   "can":       { "de": { "one": "Dose",           "other": "Dosen" } },
   "can_small": { "de": { "one": "kleine Dose",    "other": "kleine Dosen" } },

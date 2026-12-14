@@ -4,9 +4,13 @@ title: Start
 ---
 <section class="hero">
   <div class="hero-text">
-  <h1>Willkommen in unserer Küche!</h1>
-  <p class="lead">Hier sammeln Moni und Anke ihre Lieblingsrezepte. Moni kocht chaotisch, Anke kocht ordentlich. Am Ende schmeckt es bei beiden.</p>
+  <h1>Ahoi!</h1>
+  <p class="lead">Willkommen bei Rigatoni Rezepte. 
+  Hier findet ihr Ankes und Monis Lieblingsrezepte. Und vielleicht auch eure, wenn ihr sie mit uns geteilt habt!</p>
+  
   <p><a class="button-link" href="/rezepte/">Zu den Rezepten</a></p>
+  <p class="lead">Ihr habt gerade entdecke, dass euer Lieblingsrezept nicht auf der Seite auftaucht? Schickt es uns einfach zu an  
+  <i>Moni.Rigatoni@tuta.com</i>!</p>
 
   {% if site.contactEmail %}
   <p class="hero-note">Du hast eine Idee für ein Rezept? Schreib uns eine <a href="mailto:{{ site.contactEmail }}">Mail</a>. Wir schauen, ob es ins Kochbuch passt.</p>
@@ -19,10 +23,29 @@ title: Start
 </section>
 
 <section class="howto">
-  <h2>So liest du die Rezepte</h2>
-  <p>Bei jedem Schritt steht genau das, was du dafür brauchst. Du musst nicht zwischen einer Zutatenliste und der Anleitung hin und her springen.</p>
-  <ul class="legend-list">
-    <li><span class="chip chip--ingredient">Zutat</span> Zutaten sind rot und eckig.</li>
-    <li><span class="chip chip--spice">Gewürz</span> Gewürze sind gelb und rund.</li>
-  </ul>
+  <figure class="howto-figure">
+    <div class="mini-step" aria-hidden="true">
+      <span class="mini-step-num">1</span>
+      <div class="mini-step-body">
+        <span class="mini-line"></span>
+        <span class="mini-line mini-line--short"></span>
+        <span class="mini-chips">
+          <span class="mini-chip">
+            <span class="chip chip--ingredient">250 g Nudeln</span>
+            <span class="callout"><svg class="callout-arrow" viewBox="0 0 24 40" aria-hidden="true"><path d="M6 38 L17 5 M10 9 L17 5 L19.5 12.5"/></svg>Zutat</span>
+          </span>
+          <span class="mini-chip">
+            <span class="chip chip--spice">1 Prise Salz</span>
+            <span class="callout"><svg class="callout-arrow" viewBox="0 0 24 40" aria-hidden="true"><path d="M18 38 L7 5 M4.5 12.5 L7 5 L14 9"/></svg>Gewürz</span>
+          </span>
+        </span>
+      </div>
+    </div>
+    <figcaption class="visually-hidden">Beispiel für einen Rezeptschritt: Zutaten sind rot und eckig, Gewürze gelb und rund.</figcaption>
+  </figure>
+  <div class="howto-text">
+    <h2>Rezepte Navi</h2>
+    <p>Bei jedem Schritt steht genau das, was du dafür brauchst. Du musst nicht zwischen einer Zutatenliste und der Anleitung hin und her springen.
+    Um auf einen Blick zu erkennen was gebraucht wird sind Zutaten rot markiert, Gewürze gelb.</p>
+  </div>
 </section>
