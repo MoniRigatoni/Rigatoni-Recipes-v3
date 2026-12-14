@@ -28,10 +28,10 @@ eleventyComputed:
         <button type="button" data-plus aria-label="Eine Portion mehr">+</button>
       </span>
     </div>
-    {% if recipe.difficulty %}
+    {% if recipe.effort %}
     <div class="control-row">
-      <span class="control-label">Schwierigkeit</span>
-      <span class="control-value">{% set level = recipe.difficulty %}{% set decorative = true %}{% include "difficulty-bar.njk" %} {{ difficulty[level].de }}</span>
+      <span class="control-label">Aufwand</span>
+      <span class="control-value">{% set level = recipe.effort %}{% set decorative = true %}{% include "effort-bar.njk" %} {{ effort[level].de }}</span>
     </div>
     {% endif %}
     <button type="button" class="switch control-row" role="switch" aria-checked="false" data-wakelock hidden>

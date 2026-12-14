@@ -28,10 +28,11 @@
   --color-bg:          #F3EDE7;  /* cream page background */
   --color-page:        #E9DFC9;  /* the page behind the boxes: darker cream, slightly yellow */
   --color-surface:     #F3EDE7;  /* boxes: light cream, no outline, soft shadow */
-  --shadow-box:        0 1px 2px rgba(31, 27, 22, 0.12), 0 2px 6px rgba(31, 27, 22, 0.06);
-  --shadow-box-hover:  0 2px 4px rgba(31, 27, 22, 0.14), 0 6px 16px rgba(31, 27, 22, 0.12);
-  --color-divider:     rgba(31, 27, 22, 0.14);
+  --shadow-box:        0 1px 2px rgba(40, 42, 37, 0.12), 0 2px 6px rgba(40, 42, 37, 0.06);
+  --shadow-box-hover:  0 2px 4px rgba(40, 42, 37, 0.14), 0 6px 16px rgba(40, 42, 37, 0.12);
+  --color-divider:     rgba(40, 42, 37, 0.14);
   --color-ink:         #1F1B16;  /* main text, near-black */
+  --color-dark:        #282A25;  /* dark accents that are not text: hard shadows, arrows, soft shadow tint */
   --color-ink-soft:    #5B544B;  /* secondary text */
   --color-line:        #D5D6D1;  /* borders, dividers */
 
@@ -41,9 +42,9 @@
   --color-red-light:   #F6D5D1;  /* ingredient chips: background */
   --color-yellow:      #E8B323;  /* spice chips: border and marker */
   --color-yellow-light:#FBEBB5;  /* spice chips: background */
-  --color-star:        #F2B90F;  /* difficulty stars: filled */
-  --color-star-line:   #A67C00;  /* difficulty stars: outline of a filled star */
-  --color-star-off:    #B3ADA4;  /* difficulty stars: outline of an empty star */
+  --color-star:        #F2B90F;  /* effort stars: filled */
+  --color-star-line:   #A67C00;  /* effort stars: outline of a filled star */
+  --color-star-off:    #B3ADA4;  /* effort stars: outline of an empty star */
 
   /* Type scale: rem = relative to the user's own browser text size (good for accessibility) */
   --font-body: "Geologica", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -286,8 +287,8 @@ a { color: var(--color-green-dark); }
 .stepper button:focus-visible { outline: 3px solid var(--color-yellow); outline-offset: 2px; }
 .stepper-value { min-width: 2.5rem; text-align: center; font-size: var(--text-xl); font-weight: 700; }
 
-/* ---------- Difficulty: 1 to 3 stars (filled star = reached, empty outline = not reached) ---------- */
-.skill { display: inline-flex; gap: 2px; vertical-align: middle; }
+/* ---------- Effort ("Aufwand"): 1 to 3 stars (filled star = reached, empty outline = not reached) ---------- */
+.effort-bar { display: inline-flex; gap: 2px; vertical-align: middle; }
 .star { width: 1.2rem; height: 1.2rem; fill: none; stroke: var(--color-star-off); stroke-width: 1.8; stroke-linejoin: round; }
 .star--on { fill: var(--color-star); stroke: var(--color-star-line); }
 
@@ -459,6 +460,57 @@ picture { display: block; }
 .hero .lead { font-size: var(--text-lg); }
 .hero-note { color: var(--color-ink-soft); }
 
+/* ---------- Start page: game-style panels ----------
+   Each section is a light panel with a hard, offset shadow (like a game menu card)
+   and a slanted tag on its top edge. The panels cover most of the dark beige. */
+.panel {
+  position: relative;
+  margin: var(--space-5) 0 0;               /* room for the tag that sticks out on top */
+  padding: var(--space-5) var(--space-4) var(--space-4);
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: 6px 6px 0 var(--color-dark);
+}
+.panel + .panel { margin-top: var(--space-6); }
+.panel-tag {
+  position: absolute; top: 0; left: var(--space-4);
+  transform: translateY(-50%) skewX(-12deg);
+  padding: var(--space-1) var(--space-3);
+  background: var(--color-green-dark);
+  color: var(--color-bg);
+  box-shadow: 3px 3px 0 var(--color-dark);
+  font-weight: 700; font-size: var(--text-sm);
+  letter-spacing: 0.08em; text-transform: uppercase;
+}
+.panel-tag > span { display: inline-block; transform: skewX(12deg); }   /* text itself stays upright */
+.panel h1, .panel h2 { margin-top: 0; }
+
+/* The panel sets the padding (these selectors beat the older .hero / .howto rules) */
+.hero.panel, .howto.panel { padding: var(--space-5) var(--space-4) var(--space-4); }
+@media (max-width: 30rem) { .hero.panel, .howto.panel { padding: var(--space-5) var(--space-3) var(--space-3); } }
+/* Inside a panel the example graphic needs no box of its own (no box in a box) */
+.panel .howto-figure { background: none; box-shadow: none; padding: 0 0 var(--space-6); }
+
+/* Bonus note under the button: separated by a dashed line, a bit smaller */
+.hero-bonus { margin: var(--space-4) 0 0; padding-top: var(--space-3); border-top: 2px dashed var(--color-divider); color: var(--color-ink-soft); }
+.hero-bonus a { color: var(--color-green-dark); font-weight: 700; overflow-wrap: anywhere; }
+
+/* Wide screens: the characters step out over the top edge of the panel */
+@media (min-width: 48rem) {
+  .hero.panel { margin-top: var(--space-5); align-items: end; }
+  .hero.panel .hero-figure { margin-top: calc(-1 * var(--space-6) - var(--space-4)); }
+}
+
+/* "Play" button: hard shadow, presses down when tapped, with a ▶ */
+.button-link--play {
+  gap: var(--space-2);
+  box-shadow: 4px 4px 0 var(--color-dark);
+  text-transform: uppercase; letter-spacing: 0.04em;
+  transition: transform 0.08s, box-shadow 0.08s;
+}
+.button-link--play::after { content: "▶"; font-size: 0.8em; }
+.button-link--play:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--color-dark); }
+
 /* Big green button-style link (green = you can tap it) */
 .button-link {
   display: inline-flex;
@@ -576,7 +628,7 @@ picture { display: block; }
   font-size: var(--text-sm); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
   color: var(--color-ink);
 }
-.callout-arrow { width: 1.25rem; height: 2.25rem; fill: none; stroke: var(--color-ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.callout-arrow { width: 1.25rem; height: 2.25rem; fill: none; stroke: var(--color-dark); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Very narrow phones (about 320 px): put the rating name under the stars so nothing is cut off */
 @media (max-width: 22.5rem) {

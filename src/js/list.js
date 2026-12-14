@@ -1,4 +1,4 @@
-/* Recipe list: switch between all/saved recipes and filter by difficulty and time. Category sections without a visible card are hidden. */
+/* Recipe list: switch between all/saved recipes and filter by effort and time. Category sections without a visible card are hidden. */
 (function () {
   "use strict";
   const controls = document.querySelector("[data-list-controls]");
@@ -8,13 +8,13 @@
   const cards = Array.from(list.querySelectorAll(".card"));
   const sections = Array.from(list.querySelectorAll("[data-category]"));
   const viewButtons = controls.querySelectorAll("[data-view]");
-  const difficultyButtons = controls.querySelectorAll("[data-difficulty-filter]");
+  const effortButtons = controls.querySelectorAll("[data-effort-filter]");
   const timeSelect = controls.querySelector("[data-filter-time]"); // time filter is switched off for now (no <select> in the page)
   const countEl = controls.querySelector("[data-saved-count]");
   const status = document.querySelector("[data-list-status]");
 
   let view = "all";
-  let difficulty = "";
+  let effort = "";
 
   function matchesTime(cardTime, filter) {
     if (!filter) return true;
@@ -29,7 +29,7 @@
     cards.forEach((card) => {
       const show =
         (view === "all" || RigatoniSaved.has(card.dataset.id)) &&
-        (!difficulty || card.dataset.difficulty === difficulty) &&
+        (!effort || card.dataset.effort === effort) &&
         matchesTime(card.dataset.time, timeSelect ? timeSelect.value : "");
       card.hidden = !show;
       if (show) visible++;
@@ -42,7 +42,7 @@
     countEl.textContent = RigatoniSaved.count() ? "(" + RigatoniSaved.count() + ")" : "";
     if (visible > 0) {
       status.textContent = ""; // no recipe counter, only messages when nothing is shown
-    } else if (view === "saved" && !difficulty && !(timeSelect && timeSelect.value)) {
+    } else if (view === "saved" && !effort && !(timeSelect && timeSelect.value)) {
       status.textContent = "Noch nichts gespeichert. Tippe bei einem Rezept auf das Lesezeichen.";
     } else {
       status.textContent = "Kein Rezept passt zu diesen Filtern.";
@@ -56,10 +56,10 @@
       apply();
     })
   );
-  difficultyButtons.forEach((btn) =>
+  effortButtons.forEach((btn) =>
     btn.addEventListener("click", () => {
-      difficulty = btn.dataset.difficultyFilter;
-      difficultyButtons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      effort = btn.dataset.effortFilter;
+      effortButtons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
       apply();
     })
   );

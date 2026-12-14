@@ -1,2 +1,2 @@
-{# Difficulty as 1 to 3 stars (filled = reached). Needs the variable "level" (1 to 3). Set "decorative" to true when the name is shown next to it. #}
-<span class="skill"{% if decorative %} aria-hidden="true"{% else %} role="img" aria-label="Schwierigkeit: {{ difficulty[level].de }}"{% endif %}>{% for i in [1, 2, 3] %}<svg class="star{% if i <= level %} star--on{% endif %}" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-star"/></svg>{% endfor %}</span>
+{# Effort ("Aufwand", stored as "difficulty") as 1 to 3 stars (filled = reached). Needs the variable "level" (1 to 3). Set "decorative" to true when the name is shown next to it. #}
+<span class="skill"{% if decorative %} aria-hidden="true"{% else %} role="img" aria-label="Aufwand: {{ difficulty[level].de }}"{% endif %}>{% for i in [1, 2, 3] %}<svg class="star{% if i <= level %} star--on{% endif %}" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-star"/></svg>{% endfor %}</span>

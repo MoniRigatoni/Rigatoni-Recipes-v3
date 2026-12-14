@@ -9,10 +9,10 @@ title: Rezepte
     <button type="button" data-view="all" aria-pressed="true">Alle Rezepte</button>
     <button type="button" data-view="saved" aria-pressed="false">Gespeichert <span data-saved-count></span></button>
   </div>
-  <div class="filter-group" role="group" aria-label="Schwierigkeit">
-    <button type="button" data-difficulty-filter="" aria-pressed="true">Alle</button>
-    {% for key, entry in difficulty %}
-    <button type="button" data-difficulty-filter="{{ key }}" aria-pressed="false">{% set level = key | int %}{% set decorative = true %}{% include "difficulty-bar.njk" %} {{ entry.de }}</button>
+  <div class="filter-group" role="group" aria-label="Aufwand">
+    <button type="button" data-effort-filter="" aria-pressed="true">Alle</button>
+    {% for key, entry in effort %}
+    <button type="button" data-effort-filter="{{ key }}" aria-pressed="false">{% set level = key | int %}{% set decorative = true %}{% include "effort-bar.njk" %} {{ entry.de }}</button>
     {% endfor %}
   </div>
 </div>
@@ -25,13 +25,13 @@ title: Rezepte
   <h2 class="category-title"><svg class="category-icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-{{ cat.icon }}"/></svg>{{ cat.de }}</h2>
 <ul class="card-list">
   {% for r in recipes | recipeList %}{% if r.category == catKey %}
-  <li class="card" data-id="{{ r.id }}" data-difficulty="{{ r.difficulty }}" data-time="{{ r.time }}">
+  <li class="card" data-id="{{ r.id }}" data-effort="{{ r.effort }}" data-time="{{ r.time }}">
     {% if r.image %}<img class="card-photo" src="/images/{{ r.image }}" alt="" sizes="(min-width: 60rem) 300px, (min-width: 40rem) 45vw, 100vw">{% endif %}
     <div class="card-body">
       <div class="card-main">
         <h3 class="card-title"><a href="/rezepte/{{ r.id }}/">{{ r.title.de }}</a></h3>
-        {% if r.difficulty %}
-        <p class="card-meta">{% set level = r.difficulty %}{% include "difficulty-bar.njk" %}</p>
+        {% if r.effort %}
+        <p class="card-meta">{% set level = r.effort %}{% include "effort-bar.njk" %}</p>
         {% endif %}
       </div>
       <button type="button" class="save-btn" data-save="{{ r.id }}" aria-pressed="false" aria-label="{{ r.title.de }} speichern" hidden>

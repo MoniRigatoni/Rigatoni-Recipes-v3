@@ -5,7 +5,7 @@
     "de": "Banana Pancakes"
   },
   "servings": 4,
-  "difficulty": 1,
+  "effort": 1,
   "time": null,
   "image": "banana-pancake.jpg",
   "steps": [
@@ -77,7 +77,7 @@
             "de": "Backpulver"
           },
           "amount": 1,
-          "unit": null
+          "unit": "sachet"
         }
       ]
     },

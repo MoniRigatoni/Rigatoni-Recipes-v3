@@ -2,15 +2,16 @@
 layout: layouts/base.njk
 title: Start
 ---
-<section class="hero">
+<section class="hero panel">
+  <span class="panel-tag" aria-hidden="true"><span>Willkommen</span></span>
   <div class="hero-text">
   <h1>Ahoi!</h1>
   <p class="lead">Willkommen bei Rigatoni Rezepte. 
   Hier findet ihr Ankes und Monis Lieblingsrezepte. Und vielleicht auch eure, wenn ihr sie mit uns geteilt habt!</p>
   
-  <p><a class="button-link" href="/rezepte/">Zu den Rezepten</a></p>
-  <p class="lead">Ihr habt gerade entdecke, dass euer Lieblingsrezept nicht auf der Seite auftaucht? Schickt es uns einfach zu an  
-  <i>Moni.Rigatoni@tuta.com</i>!</p>
+  <p><a class="button-link button-link--play" href="/rezepte/">Zu den Rezepten</a></p>
+  <p class="hero-bonus">Ihr habt gerade entdeckt, dass euer Lieblingsrezept nicht auf der Seite auftaucht? Schickt es uns einfach zu an
+  <a href="mailto:Moni.Rigatoni@tuta.com">Moni.Rigatoni@tuta.com</a>!</p>
 
   {% if site.contactEmail %}
   <p class="hero-note">Du hast eine Idee für ein Rezept? Schreib uns eine <a href="mailto:{{ site.contactEmail }}">Mail</a>. Wir schauen, ob es ins Kochbuch passt.</p>
@@ -22,7 +23,8 @@ title: Start
   </figure>
 </section>
 
-<section class="howto">
+<section class="howto panel">
+  <span class="panel-tag" aria-hidden="true"><span>Tutorial</span></span>
   <figure class="howto-figure">
     <div class="mini-step" aria-hidden="true">
       <span class="mini-step-num">1</span>

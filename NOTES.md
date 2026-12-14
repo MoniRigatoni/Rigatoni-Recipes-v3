@@ -1,12 +1,19 @@
 # Notes for Moni (to do later)
 
-## Placeholder difficulty ratings
-All recipes except **pizza** (Einsteiger, real value) got a RANDOM difficulty (1 to 3 stars) on 2026-12-13.
+## Placeholder effort ratings ("Aufwand")
+Shown on the site as "Aufwand" since 2026-12-14 (before: "Schwierigkeit"). In the code it is called `effort` (data: `src/_data/effort.json`, stars: `src/_includes/effort-bar.njk`).
+All recipes except **pizza** (real value) got a RANDOM effort rating (1 to 3 stars) on 2026-12-13.
 They are only there so the stars and the filter can be tested. Please set the real value for each recipe:
-open `src/_data/recipes/<recipe>.json` and change `"difficulty"` to 1, 2 or 3 (or `null` = no stars).
+open `src/_data/recipes/<recipe>.json` and change `"effort"` to 1 (Fix gekocht), 2 (Braucht Zeit) or 3 (Aufwändig), or `null` = no stars.
 
 Also still placeholders: `"servings": 2` on the 26 recipes other than pizza.
 Time (`"time"`, in minutes) is hidden for now and still empty in 26 recipes.
+
+## Effort icons (replace the stars)
+Stars usually mean "how good is it", so 3 stars could be read as "best recipe" instead of "Aufwändig".
+Later: replace the stars with an icon that fits "Aufwand" (ideas: 1 to 3 small pots, or a fill bar).
+KEEP the yellow color (`--color-star`, `--color-star-line`, `--color-star-off` in `src/css/style.css`; rename them when the icon changes).
+Only `src/_includes/effort-bar.njk` and the star rules in `style.css` need to change.
 
 ## Background picture (left and right of the content)
 Placeholder: the pepper photo from v2.0, cut into `src/css/bg-left.jpg` and `src/css/bg-right.jpg`.
