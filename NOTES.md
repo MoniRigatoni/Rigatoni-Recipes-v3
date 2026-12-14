@@ -27,3 +27,12 @@ In Germany a website normally needs a real Impressum (name and address of the pe
 Claude is not a lawyer: check the rules or use a generator (for example from the e-recht24 site) and decide yourself.
 The new site has NO visitor statistics (Umami from v2.0 was dropped on 2026-12-13) and loads no fonts from Google (Geologica is hosted on the site itself), so the Datenschutz text can stay short.
 If you ever add statistics or an external service again, it must be added to the Datenschutz text first.
+
+## Feature idea for later: "Kids" recipes
+Not planned for v3.0 yet, only a reminder (added 2026-12-14, details decided the same day).
+- NO own section: kids recipes stay in their normal category (Alltag, Specials, Backen) and blend in with the others.
+- They get a "kids" marker instead (idea: a field like `"kids": true` in the recipe file).
+- Look: like finding a legendary item in a game. A colorful icon on the recipe (defined later)
+  and a different background color, both on the recipe page and on the recipe card in the list.
+- Recipe list: one more filter button that shows only the kids recipes.
+- Still open: which icon and which background color (keep red and yellow reserved for ingredient and spice chips).
