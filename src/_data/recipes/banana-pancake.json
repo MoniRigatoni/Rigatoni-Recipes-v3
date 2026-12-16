@@ -8,6 +8,7 @@
   "effort": 1,
   "time": null,
   "image": "banana-pancake.jpg",
+  "imageAlt": { "de": "Drei Bananen-Pancakes auf einem blauen Teller, bestrichen mit Frischkäse und Heidelbeeren" },
   "steps": [
     {
       "text": {

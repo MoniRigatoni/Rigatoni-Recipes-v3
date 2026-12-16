@@ -129,7 +129,7 @@ p  { margin: 0 0 var(--space-3); }
   padding-inline: max(var(--space-2), calc((100% - var(--page-width)) / 2 + var(--space-2)));
 }
 .brand { order: 1; width: 100%; display: flex; justify-content: flex-start; padding: var(--space-1) var(--space-1) 0; line-height: 0; }
-.brand img { display: block; height: var(--logo-row); width: auto; }   /* placeholder logo from v2.0 (cream on green) */
+.brand img { display: block; height: var(--logo-row); width: auto; }   /* final logo: logo-de.svg (German), logo-en.svg (English and Polish, later) */
 
 .tagline { display: none; }   /* phones: no room, dropped on purpose */
 .main-nav { order: 2; width: 100%; }

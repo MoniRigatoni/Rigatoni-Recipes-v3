@@ -8,6 +8,7 @@
   "effort": 1,
   "time": null,
   "image": "burger.jpg",
+  "imageAlt": { "de": "Burger mit Salat, Avocado und gelber Paprika im Vollkornbrötchen, daneben Süßkartoffel-Pommes auf einem dunkelblauen Teller" },
   "steps": [
     {
       "text": {

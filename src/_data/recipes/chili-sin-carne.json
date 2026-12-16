@@ -8,6 +8,7 @@
   "effort": 2,
   "time": null,
   "image": "chili-sin-carne.jpg",
+  "imageAlt": { "de": "Grüne Schüssel mit Chili sin Carne mit Mais, Paprika und Zucchini in Tomatensoße" },
   "steps": [
     {
       "text": {

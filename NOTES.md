@@ -36,3 +36,29 @@ Not planned for v3.0 yet, only a reminder (added 2026-12-14, details decided the
   and a different background color, both on the recipe page and on the recipe card in the list.
 - Recipe list: one more filter button that shows only the kids recipes.
 - Still open: which icon and which background color (keep red and yellow reserved for ingredient and spice chips).
+
+## Known Issues (list from 2026-12-14, to clean up later)
+Phase 5 (Build) is almost done. What is still open:
+
+**Recipe data**
+- [x] Gulasch: "1 Volumen Zwiebeln" stays as it is (decided 2026-12-16: the meaning is clear).
+- [x] Backpulver: now "1 Päckchen" (done in `banana-pancake.json`).
+- [ ] Lexicon: check the Naringin claim (lemon or grapefruit) and add a source.
+- [ ] Lexicon: check whether a book can be cited as a source (the source markers [1] currently only support web links). Claude found no support for the Naringin claim in lemon: Naringin is mainly in grapefruit, and lemon peel mostly has eriocitrin and hesperidin (ChemistryOpen 2021, doi 10.1002/open.202100223). The immune claim is now worded as "soll gut sein" (your change, 2026-12-16).
+- [x] Photos: alt texts written 2026-12-16 as `"imageAlt"` in each recipe file (draft by Claude from the photos). Please read them and correct any wrong dish or ingredient. The "coming soon" placeholder photo has the alt "Platzhalterbild: Das Foto folgt noch"; change it when a real photo is added.
+- [ ] Set the real effort ("Aufwand") and servings per recipe (see the first section above).
+
+**Your decisions**
+- [x] Spice chips as pills and the round step numbers: stay as they are (decided 2026-12-16). The pill shape is also the second signal that separates spices from ingredients, so keep it.
+- [x] Installable app (PWA): decided 2026-12-16 to build it LATER, once the final logo, app icon and name exist. Reason: the cached pages of a PWA make testing harder while the design still changes. Not part of the rest of Phase 5.
+
+**Tidying**
+- [ ] Delete `src/css/background.jpg` (not used any more; Claude cannot delete files on your PC).
+- [ ] Remove `src/styleguide.njk` (test page) before launch.
+- [x] Lexicon page checked after the box colour change (2026-12-16): looks fine on desktop and phone.
+- [x] Session log in the Claude project: new entry written 2026-12-16 (`claude/session-log-2026-12-16-phase-5-build-part-2.md`).
+
+**Later phases (stay placeholders until then)**
+- Final logo, characters, icons and a better background picture.
+- Real Impressum and Datenschutz texts and the contact email, before launch (Phase 8).
+- Phase 6 (QA) starts only when you say so.

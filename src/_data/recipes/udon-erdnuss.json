@@ -8,6 +8,7 @@
   "effort": 2,
   "time": null,
   "image": "udon-erdnuss.jpg",
+  "imageAlt": { "de": "Türkisfarbene Schüssel mit Udon-Nudeln in Erdnusssoße, mit Paprikawürfeln, Frühlingszwiebeln und Sesam" },
   "steps": [
     {
       "text": {

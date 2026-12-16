@@ -8,6 +8,7 @@
   "effort": 3,
   "time": null,
   "image": "lasagne.jpg",
+  "imageAlt": { "de": "Ein Stück Lasagne mit Basilikumblättern auf einem dunkelblauen Teller" },
   "steps": [
     {
       "text": {

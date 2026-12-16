@@ -8,6 +8,7 @@
   "effort": 1,
   "time": null,
   "image": "muesli.jpg",
+  "imageAlt": { "de": "Rote Schüssel mit Müsli, Apfelstücken und Heidelbeeren, von oben fotografiert" },
   "steps": [
     {
       "text": {

@@ -8,6 +8,7 @@
   "effort": 2,
   "time": null,
   "image": "feta-gemuese.jpg",
+  "imageAlt": { "de": "Weiße Auflaufform mit ofengeröstetem Gemüse aus Zucchini, Paprika und Zwiebeln mit Fetawürfeln" },
   "steps": [
     {
       "text": {

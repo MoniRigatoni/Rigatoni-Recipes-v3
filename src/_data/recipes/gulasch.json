@@ -8,15 +8,16 @@
   "effort": 2,
   "time": null,
   "image": "wip.jpg",
+  "imageAlt": { "de": "Platzhalterbild: Das Foto folgt noch" },
   "steps": [
     {
       "text": {
-        "de": "Zuerst die Zwiebeln schnibbeln. Es sollen vom Volumen genauso viele Zwiebeln da sein wie Gulasch."
+        "de": "Zuerst die Zwiebeln schnibbeln. Es sollen vom Volumen genauso viele Zwiebeln da sein wie Fleisch für das Gulasch."
       },
       "ingredients": [
         {
           "name": {
-            "de": "Gulasch"
+            "de": "Gulasch Fleisch"
           },
           "amount": 1,
           "unit": "kg"

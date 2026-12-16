@@ -8,6 +8,7 @@
   "effort": 2,
   "time": null,
   "image": "kichererbsencurry.jpg",
+  "imageAlt": { "de": "Rote Schüssel mit Kichererbsencurry mit Spinat und Erbsen, mit einem Klecks Joghurt, daneben zwei Scheiben Brot" },
   "steps": [
     {
       "text": {

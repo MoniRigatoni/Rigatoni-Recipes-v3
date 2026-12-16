@@ -8,6 +8,7 @@
   "effort": 1,
   "time": null,
   "image": "kartoffeln.jpg",
+  "imageAlt": { "de": "Gebackene Kartoffeln- und Süßkartoffelstreifen mit Kräuterquark und gemischtem Salat auf einem dunkelblauen Teller" },
   "steps": [
     {
       "text": {

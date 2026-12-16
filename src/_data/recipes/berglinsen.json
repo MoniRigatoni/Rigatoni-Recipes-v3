@@ -8,6 +8,7 @@
   "effort": 2,
   "time": null,
   "image": "berglinsen.jpg",
+  "imageAlt": { "de": "Grüne Schüssel mit Linseneintopf mit Karotten- und Paprikastücken" },
   "steps": [
     {
       "text": {

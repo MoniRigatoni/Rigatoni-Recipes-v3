@@ -8,6 +8,7 @@
   "effort": 3,
   "time": null,
   "image": "wip.jpg",
+  "imageAlt": { "de": "Platzhalterbild: Das Foto folgt noch" },
   "steps": [
     {
       "text": {

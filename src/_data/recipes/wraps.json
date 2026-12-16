@@ -8,6 +8,7 @@
   "effort": 1,
   "time": null,
   "image": "wraps.jpg",
+  "imageAlt": { "de": "Wrap mit Joghurtcreme, Feldsalat, Käse und Falaffeln auf einem dunkelblauen Teller" },
   "steps": [
     {
       "text": {

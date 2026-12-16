@@ -8,6 +8,7 @@
   "effort": 2,
   "time": null,
   "image": "zurek.jpg",
+  "imageAlt": { "de": "Helle Żurek-Suppe mit Ei, Kartoffelstampf und einem Stück Wurst in einem Teller" },
   "steps": [
     {
       "text": {

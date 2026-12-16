@@ -8,6 +8,7 @@
   "effort": 1,
   "time": null,
   "image": "nudeln-gemuese.jpg",
+  "imageAlt": { "de": "Eine grüne Schüssel voll mit Spaghetti und Tomatensoße. Darauf gebratenes Gemüse und geriebener Käse." },
   "steps": [
     {
       "text": {

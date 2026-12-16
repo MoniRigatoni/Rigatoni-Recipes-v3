@@ -8,6 +8,7 @@
   "effort": 3,
   "time": null,
   "image": "tomatensosse-rosi.jpg",
+  "imageAlt": { "de": "Pfanne mit selbstgemachter Tomatensoße und einem Rosmarinzweig" },
   "steps": [
     {
       "text": {

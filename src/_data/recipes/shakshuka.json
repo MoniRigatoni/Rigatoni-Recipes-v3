@@ -8,6 +8,7 @@
   "effort": 2,
   "time": null,
   "image": "shakshuka.jpg",
+  "imageAlt": { "de": "Pfanne mit Shakshuka: Tomatensoße mit Kichererbsen, Eiern und Fetakrümeln" },
   "steps": [
     {
       "text": {

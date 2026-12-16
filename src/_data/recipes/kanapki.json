@@ -8,6 +8,7 @@
   "effort": 1,
   "time": null,
   "image": "kanapki.jpg",
+  "imageAlt": { "de": "Belegte Brote mit Schinken, Käse, Ei, Tomaten und Gewürzgurken auf einem weißen Teller" },
   "steps": [
     {
       "text": {

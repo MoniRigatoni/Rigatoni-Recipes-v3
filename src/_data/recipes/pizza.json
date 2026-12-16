@@ -6,6 +6,7 @@
   "effort": 2,
   "time": 45,
   "image": "pizza.jpg",
+  "imageAlt": { "de": "Pizza mit Zucchini, Champignons, Feta, Paprika und eingelegten Peperoni, von oben fotografiert" },
   "steps": [
     {
       "text": { "de": "Noch mit Fertigteig, später dann eigener. Soße aus passierten Tomaten und Tomatenmark." },

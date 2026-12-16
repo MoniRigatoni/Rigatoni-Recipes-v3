@@ -8,6 +8,7 @@
   "effort": 2,
   "time": null,
   "image": "gemuesepuffer.jpg",
+  "imageAlt": { "de": "Zwei goldbraune Gemüsepuffer mit einem Klecks Kräuterquark auf einem dunkelgrünen Teller" },
   "steps": [
     {
       "text": {

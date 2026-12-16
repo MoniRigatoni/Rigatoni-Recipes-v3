@@ -8,6 +8,7 @@
   "effort": 2,
   "time": null,
   "image": "mii-nudeln.jpg",
+  "imageAlt": { "de": "Dunkelgrüne Schüssel mit hellen Mii-Nudeln und buntem Gemüse aus Brokkoli, Karotten und Erbsen" },
   "steps": [
     {
       "text": {

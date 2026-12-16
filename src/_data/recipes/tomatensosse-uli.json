@@ -8,6 +8,7 @@
   "effort": 2,
   "time": null,
   "image": "tomatensosse-uli.jpg",
+  "imageAlt": { "de": "Spaghetti mit orangeroter Tomatensoße und einem Basilikumblatt in einem hellen Teller" },
   "steps": [
     {
       "text": {
