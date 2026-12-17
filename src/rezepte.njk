@@ -37,13 +37,14 @@ title: Rezepte
       <div class="card-photo-wrap">
         {% if r.image %}<img class="card-photo" src="/images/{{ r.image }}" alt="" sizes="(min-width: 60rem) 300px, (min-width: 40rem) 45vw, 100vw">{% endif %}
       </div>
-      <p class="card-band"><button type="button" class="save-star" data-save="{{ r.id }}" aria-pressed="false" aria-label="{{ r.title.de }} speichern" hidden><svg aria-hidden="true"><use href="#icon-star"/></svg></button></p>
+      <p class="card-band card-band--thin" aria-hidden="true"></p>
       <div class="card-body">
         <h3 class="card-title"><a href="/rezepte/{{ r.id }}/">{{ r.title.de }}{% if r.vegetarian %}&nbsp;<span class="veg-icon" role="img" aria-label="Vegetarisch"><svg aria-hidden="true"><use href="#icon-veg"/></svg></span>{% endif %}</a></h3>
         {% if r.teaser and r.teaser.de %}<p class="card-teaser">{{ r.teaser.de }}</p>{% endif %}
         {% if r.effort %}
         <p class="card-meta"><span aria-hidden="true">Aufwand</span>{% set level = r.effort %}{% set decorative = false %}{% include "effort-bar.njk" %}</p>
         {% endif %}
+        <button type="button" class="save-star save-star--card" data-save="{{ r.id }}" aria-pressed="false" aria-label="{{ r.title.de }} speichern" hidden><svg aria-hidden="true"><use href="#icon-star"/></svg><span class="save-label">Speichern</span></button>
       </div>
     </div>
   </li>

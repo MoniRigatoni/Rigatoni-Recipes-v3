@@ -482,19 +482,34 @@ picture { display: block; }
 }
 
 /* White info box: title, optional teaser, then a line and the effort row */
-.card-body { flex: 1; display: flex; flex-direction: column; padding: var(--space-4) var(--space-3) var(--space-3); text-align: center; }
+.card-body { flex: 1; display: flex; flex-direction: column; padding: var(--space-2) var(--space-3) var(--space-3); text-align: center; }
 /* Title area always reserves 2 lines, so teasers and the effort row line up across a row of cards; short titles sit in the middle */
-.card-title { display: flex; align-items: center; justify-content: center; min-height: calc(2 * var(--line-height-heading) * var(--text-lg)); margin: 0 0 var(--space-3); font-size: var(--text-lg); }
+.card-title { display: flex; align-items: center; justify-content: center; min-height: calc(2 * var(--line-height-heading) * var(--text-lg)); margin: 0 0 var(--space-2); font-size: var(--text-lg); }
 .card-title a { color: var(--color-ink); text-decoration: none; }
 .card-title a:focus-visible { outline: none; }
 .card-title a::after { content: ""; position: absolute; inset: 0; }   /* the whole card is clickable */
+/* List cards: thin green accent band between photo and text (2026-12-17) */
+.card-band--thin { min-height: 0; height: 0.75rem; padding: 0; }
+
+/* Save button on the list cards: at the bottom, under the "Aufwand" row, centered (2026-12-17).
+   Not saved: grey star + "Speichern". Saved: yellow star + "Gespeichert" (text set by saved.js). Light text in dark grey. */
+.save-star--card {
+  align-self: center; gap: var(--space-1); margin: var(--space-2) 0 0; padding: var(--space-1) var(--space-2);
+  background: #EFEFED; color: var(--color-ink-soft);   /* light grey, no frame: quieter than the lines around it */
+  border: 0; border-radius: var(--radius); box-shadow: var(--shadow-box);
+  font: inherit; font-size: var(--text-sm); font-weight: 400; white-space: nowrap;
+}
+.save-star--card svg { width: 1.25rem; height: 1.25rem; fill: var(--color-tomato-off); stroke: none; }
+.save-star--card[aria-pressed="true"] svg { fill: var(--color-star); stroke: var(--color-star-line); stroke-width: 2; paint-order: stroke; }
+.save-star--card:focus-visible { outline: 3px solid var(--color-dark); outline-offset: 2px; }
+
 /* Vegetarian leaf right after the title, like on a restaurant menu (&nbsp; keeps it with the last word) */
 .veg-icon { display: inline-block; vertical-align: -0.1em; }
 .veg-icon svg { display: block; width: 1.1em; height: 1.1em; fill: var(--color-green); }
-.card-teaser { margin: 0 0 var(--space-4); font-size: var(--text-sm); color: var(--color-ink-soft); }
+.card-teaser { margin: 0 0 var(--space-3); font-size: var(--text-sm); color: var(--color-ink-soft); }
 .card-teaser::before { content: "\201E"; }   /* German opening quote „ */
 .card-teaser::after { content: "\201C"; }    /* German closing quote “ */
-.card-meta { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); margin: auto 0 0; padding-top: var(--space-3); border-top: 1px solid var(--color-dark); font-size: var(--text-sm); font-weight: 600; }
+.card-meta { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); margin: auto 0 0; padding: var(--space-2) 0; border-top: 1px solid var(--color-dark); border-bottom: 1px solid var(--color-dark); font-size: var(--text-sm); font-weight: 600; }
 /* Hover: for now only the frame gets thicker (final hover look still open) */
 .card:hover .card-inner { box-shadow: 0 0 0 1px var(--color-dark), 3px 3px 4px 1px rgba(40, 42, 37, 0.6); }
 .card:has(a:focus-visible) { outline: 3px solid var(--color-dark); outline-offset: 2px; }

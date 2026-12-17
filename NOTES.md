@@ -58,6 +58,16 @@ Phase 5 (Build) is almost done. What is still open:
 - [x] Lexicon page checked after the box colour change (2026-12-16): looks fine on desktop and phone.
 - [x] Session log in the Claude project: new entry written 2026-12-16 (`claude/session-log-2026-12-16-phase-5-build-part-2.md`).
 
+**Trading-card design round (2026-12-17), still open**
+- [ ] Misclick risk on the list cards: the "Speichern" button sits inside the clickable card, so it is easy to save a recipe by accident when you meant to open it (or the other way round). Fix later, e.g. more space around the button, or a clearer separation between the card link and the button.
+- [ ] Recipe page: give the save button the same look as on the list cards (grey button, grey/yellow star, "Speichern"/"Gespeichert").
+- [ ] Vegetarian flags are a draft by Claude: check Berglinsen, Kürbissuppe, Linsenchilli (which Brühe?), Nudeln mit Gemüse (Parmesan uses animal rennet) and Żurek.
+- [ ] Replace the English placeholder teaser ("Add here some fluff text about the recipes") in every recipe file with a real German text. The quotes „…“ are added by the CSS, do not type them.
+- [ ] Rewrite the intro text on the recipe list ("ihr" → "du", it still mentions "Lesezeichen") and the empty "Gespeichert" message (also mentions "Lesezeichen").
+- [ ] Focus outlines on filter buttons and the stepper are still yellow (conflicts with "yellow = spice").
+- [ ] Tidying: turn the button grey #EFEFED into a named colour variable; remove unused CSS (.save-btn, --color-tab-light/-dark, --color-star-off if unused); delete the unused Figma exports in `src/assets/icons/` (bookmark.svg, empty_tomato.svg, full_tomato.svg, veg.svg) or keep them as source files outside `src`.
+- [ ] Card hover is still a placeholder (thicker frame); no feedback when tapping a card on phones.
+
 **Later phases (stay placeholders until then)**
 - Final logo, characters, icons and a better background picture.
 - Real Impressum and Datenschutz texts and the contact email, before launch (Phase 8).
