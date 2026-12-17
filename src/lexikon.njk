@@ -2,7 +2,10 @@
 layout: layouts/base.njk
 title: Lexikon
 ---
+<section class="panel page-panel">
+<span class="panel-tag" aria-hidden="true"><span>Nachschlagen</span></span>
 <h1>Lexikon</h1>
+</section>
 
 <ul class="lexicon-list">
   {% for entry in collections.lexicon | sortByTitle %}

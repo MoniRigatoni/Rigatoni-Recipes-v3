@@ -9,7 +9,9 @@ permalink: "/rezepte/{{ recipe.id }}/"
 eleventyComputed:
   title: "{{ recipe.title.de }}"
 ---
-<div data-recipe data-base-servings="{{ recipe.servings }}">
+<div class="recipe-layout" data-recipe data-base-servings="{{ recipe.servings }}">
+<section class="panel recipe-panel">
+<span class="panel-tag" aria-hidden="true"><span>{{ categories[recipe.category].de if categories[recipe.category] else "Rezept" }}</span></span>
 <div class="recipe-top">
   <div class="recipe-controls">
     <div class="recipe-title-row">
@@ -45,7 +47,10 @@ eleventyComputed:
   <img class="recipe-photo" src="/images/{{ recipe.image }}" alt="{{ recipe.imageAlt.de if recipe.imageAlt else recipe.title.de }}" sizes="(min-width: 60rem) 400px, (min-width: 48rem) 40vw, 100vw" loading="eager" fetchpriority="high">
   {% endif %}
 </div>
+</section>
 
+<div class="recipe-steps">
+<h2 class="steps-banner"><span>Zubereitung</span></h2>
 <ol class="steps">
   {% for step in recipe.steps %}
   <li class="step">
@@ -63,6 +68,7 @@ eleventyComputed:
   </li>
   {% endfor %}
 </ol>
+</div>
 </div>
 <script src="/js/saved.js" defer></script>
 <script src="/js/recipe.js" defer></script>

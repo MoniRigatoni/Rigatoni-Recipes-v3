@@ -25,9 +25,10 @@
 /* ---------- 2. Design tokens (DRAFT values, tune them here) ---------- */
 :root {
   /* Colors: green = tap/where-you-are, red + yellow = meaning only (chips) */
-  --color-bg:          #F3EDE7;  /* cream page background */
-  --color-page:        #E9DFC9;  /* the page behind the boxes: darker cream, slightly yellow */
-  --color-surface:     #F3EDE7;  /* boxes: light cream, no outline, soft shadow */
+  --color-bg:          #F3EDE7;  /* the one cream (same as the logo): cream text on green, etc. */
+  --color-page:        #FFFFFF;  /* the page behind the boxes: real white (2026-12-17) */
+  --color-surface:     #F3EDE7;  /* boxes: THE one cream (same as the logo). Rule: only one cream on the site. */
+  --color-tap-bg:      #FFFFFF;  /* things you can tap (cards, filter and save buttons, switch): real white */
   --shadow-box:        0 1px 2px rgba(40, 42, 37, 0.12), 0 2px 6px rgba(40, 42, 37, 0.06);
   --shadow-box-hover:  0 2px 4px rgba(40, 42, 37, 0.14), 0 6px 16px rgba(40, 42, 37, 0.12);
   --shadow-hard:       6px 6px 0 var(--color-dark);   /* game-style hard shadow: start page panels and the recipe info box */
@@ -67,7 +68,7 @@
 
   --tap-size: 2.75rem;     /* 44px: minimum size for anything you tap */
   --radius: 0.25rem;       /* corner rounding for cards, buttons, photos (4px: only slightly rounded) */
-  --page-width: 60rem;
+  --page-width: 76rem;   /* about 1216px (2026-12-17: widened from 60rem so the recipe list fits 4 cards per row) */
 }
 
 /* ---------- 3. Base styles ---------- */
@@ -192,6 +193,8 @@ a:focus-visible {
   margin: 0 auto;
   padding: var(--space-4) var(--space-3);
 }
+/* Wider cream margin left and right on tablets and PC (phones keep the narrow margin) */
+@media (min-width: 40rem) { .page { padding-inline: var(--space-5); } }
 .site-footer {
   padding: var(--space-2) var(--space-3) var(--space-3);
   border-top: 2px solid var(--color-line);
@@ -221,12 +224,29 @@ a:focus-visible {
 a { color: var(--color-green-dark); }
 
 .steps { list-style: none; counter-reset: step; margin: 0; padding: 0; }
+.step > p { max-width: 70ch; }   /* readable line length (about 70 characters) even on the wide page */
+/* "Zubereitung" banner: same slanted green tag as on the panels, sitting on the top edge of the first step */
+.recipe-steps { position: relative; margin-top: var(--space-5); }   /* the banner sits on the top edge of the first step, like a panel tag */
+.steps-banner {
+  position: absolute; top: 0; left: var(--space-4); z-index: 1;
+  margin: 0;
+  padding: var(--space-1) var(--space-3);
+  transform: translateY(-50%) skewX(-12deg);
+  background: var(--color-green-dark);
+  color: var(--color-bg);
+  box-shadow: 3px 3px 0 var(--color-dark);
+  font-size: var(--text-sm); font-weight: 700; line-height: 1.5;
+  letter-spacing: 0.08em; text-transform: uppercase;
+}
+.steps-banner > span { display: inline-block; transform: skewX(12deg); }   /* text stays upright */
+.steps > .step:first-child { padding-top: var(--space-5); }   /* room below the banner */
 .step {
   --step-col: 4rem;                   /* width of the number column */
   --step-circle: 2.5rem;
   counter-increment: step;
   position: relative;
   background: var(--color-surface);
+  border: 2px solid var(--color-dark);   /* same dark frame as the info box and photo */
   box-shadow: var(--shadow-box);
   border-radius: var(--radius);
   padding: var(--space-3) var(--space-3) var(--space-3) calc(var(--step-col) + var(--space-3));
@@ -309,7 +329,7 @@ a { color: var(--color-green-dark); }
   padding: 0 var(--space-2);
   border: 2px solid var(--color-line);
   border-radius: var(--radius);
-  background: var(--color-surface);
+  background: var(--color-tap-bg);
   color: var(--color-green-dark);
   font: inherit;
   font-size: var(--text-sm);
@@ -359,7 +379,7 @@ a { color: var(--color-green-dark); }
   padding: 0 var(--space-2);
   border: 2px solid var(--color-line);
   border-radius: var(--radius);
-  background: var(--color-surface);
+  background: var(--color-tap-bg);
   color: var(--color-ink);
   font: inherit;
   font-size: var(--text-base);
@@ -369,7 +389,7 @@ a { color: var(--color-green-dark); }
   min-height: var(--tap-size);
   padding: 0 var(--space-3);
   border: 0;
-  background: var(--color-surface);
+  background: var(--color-tap-bg);
   color: var(--color-green-dark);
   font: inherit;
   font-size: var(--text-base);
@@ -387,7 +407,7 @@ a { color: var(--color-green-dark); }
   padding: 0 var(--space-3);
   border: 2px solid var(--color-green-dark);
   border-radius: var(--radius);
-  background: var(--color-surface);
+  background: var(--color-tap-bg);
   color: var(--color-green-dark);
   font: inherit;
   font-size: var(--text-base);
@@ -396,7 +416,7 @@ a { color: var(--color-green-dark); }
 }
 .filter-group button[aria-pressed="true"] { background: var(--color-green-dark); color: var(--color-bg); }
 .filter-group button:focus-visible { outline: 3px solid var(--color-yellow); outline-offset: 2px; }
-.list-status { color: var(--color-ink-soft); font-size: var(--text-sm); min-height: 1.5em; }
+.list-status { color: var(--color-ink-soft); font-size: var(--text-sm); margin: 0; }   /* takes no space while empty */
 
 .card-list {
   list-style: none;
@@ -408,13 +428,15 @@ a { color: var(--color-green-dark); }
 }
 @media (min-width: 40rem) { .card-list { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 60rem) { .card-list { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 72rem) { .card-list { grid-template-columns: repeat(4, 1fr); } }
 
 .card {
   position: relative;
   display: flex;
   flex-direction: column;
   overflow: hidden;                      /* photo corners follow the card's rounded corners */
-  background: var(--color-surface);
+  background: var(--color-tap-bg);
+  border: 1px solid var(--color-dark);   /* light dark frame; the light cream background (--color-tap-bg) marks it as clickable */
   box-shadow: var(--shadow-box);
   border-radius: var(--radius);
   transition: box-shadow 0.15s;
@@ -422,7 +444,8 @@ a { color: var(--color-green-dark); }
 .card-body { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-2); padding: var(--space-3); }
 picture { display: block; }
 .card-photo { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: var(--color-line); }
-.card:hover { box-shadow: var(--shadow-box-hover); }
+/* Hover: for now only the frame gets thicker (final hover look still open) */
+.card:hover { box-shadow: 0 0 0 2px var(--color-dark), var(--shadow-box); }   /* frame gets thicker (1px border + 2px ring); placeholder until the final hover design */
 .card:has(a:focus-visible) { outline: 3px solid var(--color-yellow); outline-offset: 2px; }
 .card-title { margin: 0 0 var(--space-2); font-size: var(--text-lg); }
 .card-title a { color: var(--color-ink); text-decoration: none; }
@@ -433,12 +456,12 @@ picture { display: block; }
 /* ---------- Lexicon: cards, sorted A to Z ---------- */
 .lexicon-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); grid-template-columns: 1fr; }
 @media (min-width: 48rem) { .lexicon-list { grid-template-columns: repeat(2, 1fr); align-items: start; } }
-.lexicon-card { background: var(--color-surface); box-shadow: var(--shadow-box); border-radius: var(--radius); padding: var(--space-3); }
+.lexicon-card { background: var(--color-surface); border: 2px solid var(--color-dark); box-shadow: var(--shadow-box); border-radius: var(--radius); padding: var(--space-3); }
 .lexicon-card h2 {
   font-size: var(--text-lg);
   margin-bottom: var(--space-3);
   padding-bottom: var(--space-2);
-  border-bottom: 2px solid var(--color-line);   /* same light gray line as in the recipe steps */
+  border-bottom: 1px solid var(--color-dark);   /* same thin dark line as in the recipe info box */
 }
 .lexicon-card p:last-child { margin-bottom: 0; }
 
@@ -475,6 +498,7 @@ picture { display: block; }
   margin: var(--space-5) 0 0;               /* room for the tag that sticks out on top */
   padding: var(--space-5) var(--space-4) var(--space-4);
   background: var(--color-surface);
+  border: 2px solid var(--color-dark);   /* dark frame: same on the start page and the recipe page */
   border-radius: var(--radius);
   box-shadow: var(--shadow-hard);
 }
@@ -551,6 +575,41 @@ picture { display: block; }
   .recipe-top picture { align-self: start; }
 }
 
+/* ---------- Recipe overview as a panel (same system as the start page) ----------
+   One panel with the hard shadow and a slanted category tag; everything inside is flat.
+   The steps below stay separate boxes with the soft shadow (easier to read). */
+.recipe-panel { margin-bottom: var(--space-5); }   /* the dark frame comes from .panel */
+.recipe-panel .recipe-top { margin: 0; column-gap: var(--space-5); }   /* more room between text and photo (side by side on wide screens) */
+/* Info box: game-style card with a dark frame (no shadow).
+   The lines between Portionen / Aufwand / Bildschirm match the box outline. */
+.recipe-panel .recipe-controls {
+  background: var(--color-page);   /* white (trial 2026-12-17; note: white usually means "clickable") */
+  border: 1px solid var(--color-dark);   /* thinner than the outer panel frame: reads as an inner card */
+  border-radius: var(--radius);
+  padding: var(--space-3);
+  box-shadow: none;
+}
+.recipe-panel .control-row + .control-row,
+.recipe-panel .control-row + .switch-note { border-top: 1px solid var(--color-dark); }   /* same as the box outline */
+.recipe-panel .recipe-photo { box-shadow: none; border: 2px solid var(--color-dark); }   /* same dark frame as the info box */
+
+/* ---------- Page intro panel (recipe list, lexicon) ----------
+   Same panel as on the start page: dark frame, hard shadow, slanted tag. Holds the page title (and filters). */
+.page-panel { margin-bottom: var(--space-5); }
+.page-panel h1:last-child { margin-bottom: 0; }
+.page-panel .list-controls { margin-bottom: 0; }
+
+/* ---------- Recipe page, wide screens: two columns (decided 2026-12-17) ----------
+   Left: panel with the photo on top and the info box below. Right: the steps.
+   Phones and small tablets keep everything stacked. */
+@media (min-width: 60rem) {
+  .recipe-layout { display: grid; grid-template-columns: minmax(18rem, 24rem) 1fr; column-gap: var(--space-5); align-items: start; }
+  .recipe-layout .recipe-panel { margin-bottom: 0; }
+  .recipe-layout .recipe-top { grid-template-columns: 1fr; row-gap: var(--space-4); }
+  .recipe-layout .recipe-top picture { order: -1; }   /* photo first */
+  .recipe-layout .recipe-steps { margin-top: var(--space-5); }   /* top edge lines up with the panel */
+}
+
 /* ---------- Screen-on switch ("Bildschirm anlassen") ---------- */
 .switch {
   display: flex;
@@ -573,7 +632,7 @@ picture { display: block; }
   height: 1.75rem;
   border: 2px solid var(--color-green-dark);
   border-radius: 999px;
-  background: var(--color-surface);
+  background: var(--color-tap-bg);
 }
 .switch-thumb {
   position: absolute;
@@ -647,7 +706,20 @@ picture { display: block; }
 }
 
 /* ---------- Recipe list: category sections ---------- */
-.category + .category { margin-top: var(--space-4); }
+/* Same gap between panels as on the start page (.panel + .panel = space-6) */
+.category { margin-top: var(--space-6); }
 .caps, .category-title { text-transform: uppercase; letter-spacing: 0.04em; }
-.category-title { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-lg); margin: 0 0 var(--space-3); padding-bottom: var(--space-1); border-bottom: 1px solid var(--color-divider); }
-.category-icon { width: 2rem; height: 2rem; flex: none; color: var(--color-green-dark); }
+/* Category headline as a green banner, same style as the slanted panel tags.
+   Each category is a panel; its headline sits on the panel's top edge like a tag. */
+.category-title {
+  position: absolute; top: 0; left: var(--space-4);
+  display: inline-block;
+  margin: 0;
+  padding: var(--space-1) var(--space-3);
+  transform: translateY(-50%) skewX(-12deg);
+  background: var(--color-green-dark);
+  color: var(--color-bg);
+  box-shadow: 3px 3px 0 var(--color-dark);
+  font-size: var(--text-base);
+}
+.category-title > span { display: inline-block; transform: skewX(12deg); }   /* text stays upright */

@@ -2,7 +2,10 @@
 layout: layouts/base.njk
 title: Rezepte
 ---
-<h1 class="caps">Rezepte</h1>
+<section class="panel page-panel">
+<span class="panel-tag" aria-hidden="true"><span>Kochbuch</span></span>
+<h1>Rezepte</h1>
+<p class="page-intro">Hier findet ihr alle Rezepte, sortiert nach Kategorien. Ob für den Alltag oder besondere Anlässe. Mit einem Klick auf das Lesezeichen könnt ihr eure Favoriten ganz einfach speichern.</p>
 
 <div class="list-controls" data-list-controls hidden>
   <div class="segmented" role="group" aria-label="Anzeige">
@@ -16,13 +19,14 @@ title: Rezepte
     {% endfor %}
   </div>
 </div>
+</section>
 
 <p class="list-status" data-list-status role="status"></p>
 
 <div data-card-list>
 {% for catKey, cat in categories %}
-<section class="category" data-category>
-  <h2 class="category-title"><svg class="category-icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-{{ cat.icon }}"/></svg>{{ cat.de }}</h2>
+<section class="category panel" data-category>
+  <h2 class="category-title"><span>{{ cat.de }}</span></h2>
 <ul class="card-list">
   {% for r in recipes | recipeList %}{% if r.category == catKey %}
   <li class="card" data-id="{{ r.id }}" data-effort="{{ r.effort }}" data-time="{{ r.time }}">
