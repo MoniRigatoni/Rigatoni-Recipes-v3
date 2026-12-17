@@ -47,6 +47,11 @@
   --color-star:        #F2B90F;  /* effort stars: filled */
   --color-star-line:   #A67C00;  /* effort stars: outline of a filled star */
   --color-star-off:    #B3ADA4;  /* effort stars: outline of an empty star */
+  /* Figma card design (2026-12-17) */
+  --color-band:          #5E733B;  /* category band on all cards (one green for every category since 2026-12-17) */
+  --color-tomato:        #99404B;  /* effort tomatoes: filled */
+  --color-tab-light:     #B0D377;  /* save tab gradient: top */
+  --color-tab-dark:      #5E733B;  /* save tab gradient: bottom */
 
   /* Type scale: rem = relative to the user's own browser text size (good for accessibility) */
   --font-body: "Geologica", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -313,8 +318,9 @@ a { color: var(--color-green-dark); }
 
 /* ---------- Effort ("Aufwand"): 1 to 3 stars (filled star = reached, empty outline = not reached) ---------- */
 .effort-bar { display: inline-flex; gap: 2px; vertical-align: middle; }
-.star { width: 1.2rem; height: 1.2rem; fill: none; stroke: var(--color-star-off); stroke-width: 1.8; stroke-linejoin: round; }
-.star--on { fill: var(--color-star); stroke: var(--color-star-line); }
+/* Effort tomatoes (favicon tomato): empty = faded grey, filled = red with green leaves */
+.tomato { width: 1.4rem; height: 1.2rem; --tomato-body: var(--color-star-off); --tomato-leaf: var(--color-star-off); opacity: 0.85; }
+.tomato--on { --tomato-body: var(--color-tomato); --tomato-leaf: var(--color-band); opacity: 1; }
 
 /* ---------- Save button (bookmark) ---------- */
 .save-btn {
@@ -355,15 +361,8 @@ a { color: var(--color-green-dark); }
 }
 .control-row + .control-row, .control-row + .switch-note { border-top: 1px solid var(--color-divider); }
 .control-value { display: inline-flex; align-items: center; gap: var(--space-2); }
-.control-value .star { width: 1.5rem; height: 1.5rem; }
-/* Title row inside the recipe box: title left, save button right */
-.recipe-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-3); }
+.control-value .tomato { width: 1.75rem; height: 1.5rem; }
 /* Save button: about the size of a chip; the tappable area stays 44px (invisible frame) */
-.recipe-controls .save-btn--labeled { flex: none; height: auto; min-height: 0; min-width: 0; padding: var(--space-1) var(--space-3); font-size: var(--text-sm); border-color: var(--color-green-dark); background: transparent; }
-.recipe-controls .save-btn--labeled svg { width: 1.125rem; height: 1.125rem; }
-.recipe-controls .save-btn--labeled::before { content: ""; position: absolute; left: -0.25rem; right: -0.25rem; top: 50%; height: var(--tap-size); transform: translateY(-50%); }
-.recipe-controls .save-btn--labeled:hover { background: rgba(85, 102, 47, 0.1); }
-.recipe-controls .save-btn--labeled[aria-pressed="true"] { background: var(--color-green-dark); color: var(--color-bg); }
 
 /* ---------- Recipe list: controls and cards ---------- */
 .list-controls {
@@ -384,7 +383,7 @@ a { color: var(--color-green-dark); }
   font: inherit;
   font-size: var(--text-base);
 }
-.segmented { display: inline-flex; border: 2px solid var(--color-green-dark); border-radius: var(--radius); overflow: hidden; }
+.segmented { display: inline-flex; outline: 2px solid var(--color-green-dark); outline-offset: -2px; border-radius: var(--radius); overflow: hidden; }   /* frame drawn on top (outline), so the pair is 44 px high like the other buttons */
 .segmented button {
   min-height: var(--tap-size);
   padding: 0 var(--space-3);
@@ -399,6 +398,7 @@ a { color: var(--color-green-dark); }
 .segmented button[aria-pressed="true"] { background: var(--color-green-dark); color: var(--color-bg); }
 .segmented button:focus-visible { outline: 3px solid var(--color-yellow); outline-offset: -3px; }
 .filter-group { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.filter-group--effort { flex-basis: 100%; }   /* effort filters always on their own row, below Alle/Gespeichert and Vegetarisch */
 .filter-group button {
   display: inline-flex;
   align-items: center;
@@ -416,6 +416,7 @@ a { color: var(--color-green-dark); }
 }
 .filter-group button[aria-pressed="true"] { background: var(--color-green-dark); color: var(--color-bg); }
 .filter-group button:focus-visible { outline: 3px solid var(--color-yellow); outline-offset: 2px; }
+.filter-group .veg-icon svg { fill: currentColor; }   /* leaf follows the button text color (also when pressed) */
 .list-status { color: var(--color-ink-soft); font-size: var(--text-sm); margin: 0; }   /* takes no space while empty */
 
 .card-list {
@@ -430,31 +431,63 @@ a { color: var(--color-green-dark); }
 @media (min-width: 60rem) { .card-list { grid-template-columns: repeat(3, 1fr); } }
 @media (min-width: 72rem) { .card-list { grid-template-columns: repeat(4, 1fr); } }
 
-/* Recipe cards in the "playing card" look (same as the recipe page panel):
-   cream card with a dark frame and a small hard shadow; inside, the photo and a white info box, each with a thin frame */
-.card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  padding: var(--space-2);
-  background: var(--color-surface);
-  border: 2px solid var(--color-dark);
-  box-shadow: 4px 4px 0 var(--color-dark);
+/* Recipe cards: trading card design from Figma (2026-12-17).
+   One framed stack (no outer cream box since 2026-12-17): photo (with save tab), category band, white info box; soft shadow */
+.card { position: relative; display: flex; flex-direction: column; border-radius: var(--radius); }
+.card-inner {
+  flex: 1; display: flex; flex-direction: column;
+  background: var(--color-page);
+  border: 1px solid var(--color-dark);
   border-radius: var(--radius);
+  box-shadow: 3px 3px 4px rgba(40, 42, 37, 0.6);   /* smaller, slightly blurred shadow */
+  overflow: hidden;
   transition: box-shadow 0.15s;
 }
-.card-body { flex: 1; display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-2); padding: var(--space-3); background: var(--color-page); border: 1px solid var(--color-dark); border-radius: var(--radius); }
+.card-photo-wrap { position: relative; }
 picture { display: block; }
-.card-photo { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: var(--color-line); border: 1px solid var(--color-dark); border-radius: var(--radius); }
-/* Hover: for now only the frame gets thicker (final hover look still open) */
-.card:hover { box-shadow: 0 0 0 1px var(--color-dark), 4px 4px 0 1px var(--color-dark); }
-.card:has(a:focus-visible) { outline: 3px solid var(--color-yellow); outline-offset: 2px; }
-.card-title { margin: 0 0 var(--space-2); font-size: var(--text-lg); }
+.card-photo { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: var(--color-line); }
+
+/* Save star: sits at the right end of the category band (moved off the photo, 2026-12-17).
+   Same color as the band text; filled = saved. Visible 24 px, invisible tap frame 44 x 44 px. */
+.save-star {
+  position: relative; z-index: 2;   /* above the clickable card */
+  display: inline-flex; align-items: center; justify-content: center;
+  margin-left: auto; padding: 0; border: 0; background: none;
+  color: inherit; cursor: pointer;
+}
+.save-star::before { content: ""; position: absolute; top: 50%; left: 50%; width: var(--tap-size); height: var(--tap-size); transform: translate(-50%, -50%); }   /* invisible tap frame */
+.save-star svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.save-star[aria-pressed="true"] svg { fill: currentColor; }
+.save-star:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: var(--radius); }
+
+/* Category band under the photo: same green for every category (per-category colors dropped 2026-12-17: too busy) */
+.card-band {
+  display: flex; align-items: center; gap: var(--space-2);
+  min-height: 2rem; margin: 0; padding: var(--space-1) var(--space-3);
+  background: var(--color-band); color: var(--color-bg);
+  font-size: var(--text-sm); text-transform: uppercase; letter-spacing: 0.04em;
+}
+
+/* White info box: title, optional teaser, then a line and the effort row */
+.card-body { flex: 1; display: flex; flex-direction: column; padding: var(--space-4) var(--space-3) var(--space-3); text-align: center; }
+/* Title area always reserves 2 lines, so teasers and the effort row line up across a row of cards; short titles sit in the middle */
+.card-title { display: flex; align-items: center; justify-content: center; min-height: calc(2 * var(--line-height-heading) * var(--text-lg)); margin: 0 0 var(--space-3); font-size: var(--text-lg); }
 .card-title a { color: var(--color-ink); text-decoration: none; }
 .card-title a:focus-visible { outline: none; }
 .card-title a::after { content: ""; position: absolute; inset: 0; }   /* the whole card is clickable */
-.card-meta { display: flex; align-items: center; gap: var(--space-2); margin: 0; font-size: var(--text-sm); color: var(--color-ink-soft); }
+/* Vegetarian leaf right after the title, like on a restaurant menu (&nbsp; keeps it with the last word) */
+.veg-icon { display: inline-block; vertical-align: -0.1em; }
+.veg-icon svg { display: block; width: 1.1em; height: 1.1em; fill: var(--color-green); }
+.card-teaser { margin: 0 0 var(--space-4); font-size: var(--text-sm); color: var(--color-ink-soft); }
+.card-teaser::before { content: "\201E"; }   /* German opening quote „ */
+.card-teaser::after { content: "\201C"; }    /* German closing quote “ */
+.card-meta { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); margin: auto 0 0; padding-top: var(--space-3); border-top: 1px solid var(--color-dark); font-size: var(--text-sm); font-weight: 600; }
+/* Hover: for now only the frame gets thicker (final hover look still open) */
+.card:hover .card-inner { box-shadow: 0 0 0 1px var(--color-dark), 3px 3px 4px 1px rgba(40, 42, 37, 0.6); }
+.card:has(a:focus-visible) { outline: 3px solid var(--color-dark); outline-offset: 2px; }
+
+/* Category panels: cream with the normal dark frame, but no hard shadow (2026-12-17) */
+.category.panel { background: var(--color-surface); box-shadow: none; }
 
 /* ---------- Lexicon: cards, sorted A to Z ---------- */
 .lexicon-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); grid-template-columns: 1fr; }
@@ -561,56 +594,38 @@ picture { display: block; }
 }
 .button-link:hover { background: var(--color-green); color: var(--color-ink); }
 
-/* Two boxes under the title: controls on the left, photo on the right (stacked on small screens) */
-.recipe-top { display: grid; gap: var(--space-3); margin: var(--space-3) 0; }
-/* Recipe box: title row (title + save button) on top, controls below */
-.recipe-controls { display: flex; flex-direction: column; gap: var(--space-3); background: var(--color-surface); box-shadow: var(--shadow-hard); border-radius: var(--radius); padding: var(--space-3); }
-.recipe-controls h1 { margin: 0; }
 .control-list { display: grid; grid-template-columns: 1fr auto; column-gap: var(--space-3); margin-top: auto; }   /* pushed to the bottom of the box */
 .control-list > .control-row { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; }
 .control-list > .control-row > :last-child { justify-self: end; }
 .control-list > .switch-note { grid-column: 1 / -1; }
-picture { display: block; }
-.recipe-photo { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; box-shadow: var(--shadow-box); border-radius: var(--radius); background: var(--color-line); }
-@media (min-width: 48rem) {
-  /* The photo keeps its 3:2 shape; the controls box on the left stretches to the same height. */
-  .recipe-top { grid-template-columns: 3fr 2fr; }
-  .recipe-top picture { align-self: start; }
-}
-
-/* ---------- Recipe overview as a panel (same system as the start page) ----------
-   One panel with the hard shadow and a slanted category tag; everything inside is flat.
-   The steps below stay separate boxes with the soft shadow (easier to read). */
-.recipe-panel { margin-bottom: var(--space-5); }   /* the dark frame comes from .panel */
-.recipe-panel .recipe-top { margin: 0; column-gap: var(--space-5); }   /* more room between text and photo (side by side on wide screens) */
-/* Info box: game-style card with a dark frame (no shadow).
-   The lines between Portionen / Aufwand / Bildschirm match the box outline. */
-.recipe-panel .recipe-controls {
-  background: var(--color-page);   /* white (trial 2026-12-17; note: white usually means "clickable") */
-  border: 1px solid var(--color-dark);   /* thinner than the outer panel frame: reads as an inner card */
-  border-radius: var(--radius);
-  padding: var(--space-3);
-  box-shadow: none;
-}
-.recipe-panel .control-row + .control-row,
-.recipe-panel .control-row + .switch-note { border-top: 1px solid var(--color-dark); }   /* same as the box outline */
-.recipe-panel .recipe-photo { box-shadow: none; border: 2px solid var(--color-dark); }   /* same dark frame as the info box */
-
 /* ---------- Page intro panel (recipe list, lexicon) ----------
    Same panel as on the start page: dark frame, hard shadow, slanted tag. Holds the page title (and filters). */
 .page-panel { margin-bottom: var(--space-5); }
 .page-panel h1:last-child { margin-bottom: 0; }
 .page-panel .list-controls { margin-bottom: 0; }
 
+/* ---------- Recipe page: the recipe card (same trading card as in the list, 2026-12-17) ----------
+   Photo, category band with the save star, white box with title (+ vegetarian leaf) and the controls.
+   Reuses .card-inner, .card-photo, .card-band, .save-star and the category colors from the list cards. */
+.recipe-card { max-width: 30rem; margin: var(--space-5) 0; }
+.recipe-card-body { padding: var(--space-4) var(--space-3) var(--space-2); }
+.recipe-title { margin: 0 0 var(--space-3); text-align: center; font-size: var(--text-xl); }
+.recipe-card .control-list { border-top: 1px solid var(--color-dark); }   /* line between title and controls, like above "Aufwand" on the list cards */
+.recipe-card .control-row + .control-row,
+.recipe-card .control-row + .switch-note { border-top: 1px solid var(--color-dark); }
+.recipe-card .switch-label { text-align: left; }   /* buttons center text by default */
+
+/* Recipe page only (trial 2026-12-17): colors swapped, cream page and white step boxes.
+   :has() means "the page column that contains a recipe", so no other page changes. */
+.site-body:has(.recipe-layout) { background: var(--color-surface); }
+.recipe-layout .step { background: var(--color-page); }
+
 /* ---------- Recipe page, wide screens: two columns (decided 2026-12-17) ----------
-   Left: panel with the photo on top and the info box below. Right: the steps.
-   Phones and small tablets keep everything stacked. */
+   Left: the recipe card. Right: the steps. Phones and small tablets keep everything stacked. */
 @media (min-width: 60rem) {
   .recipe-layout { display: grid; grid-template-columns: minmax(18rem, 24rem) 1fr; column-gap: var(--space-5); align-items: start; }
-  .recipe-layout .recipe-panel { margin-bottom: 0; }
-  .recipe-layout .recipe-top { grid-template-columns: 1fr; row-gap: var(--space-4); }
-  .recipe-layout .recipe-top picture { order: -1; }   /* photo first */
-  .recipe-layout .recipe-steps { margin-top: var(--space-5); }   /* top edge lines up with the panel */
+  .recipe-layout .recipe-card { max-width: none; margin-bottom: 0; }
+  .recipe-layout .recipe-steps { margin-top: var(--space-5); }   /* top edge lines up with the card */
 }
 
 /* ---------- Screen-on switch ("Bildschirm anlassen") ---------- */

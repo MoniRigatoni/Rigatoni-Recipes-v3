@@ -1,6 +1,8 @@
 {
   "id": "banana-pancake",
-  "category": "daily",
+  "category": "klassiker",
+  "vegetarian": true,
+  "teaser": { "de": "Add here some fluff text about the recipes" },
   "title": {
     "de": "Banana Pancakes"
   },

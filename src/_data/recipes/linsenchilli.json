@@ -1,6 +1,8 @@
 {
   "id": "linsenchilli",
-  "category": "daily",
+  "category": "klassiker",
+  "vegetarian": true,
+  "teaser": { "de": "Add here some fluff text about the recipes" },
   "title": {
     "de": "Linsenchilli mit Cous Cous"
   },

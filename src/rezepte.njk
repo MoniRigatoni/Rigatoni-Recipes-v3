@@ -12,7 +12,10 @@ title: Rezepte
     <button type="button" data-view="all" aria-pressed="true">Alle Rezepte</button>
     <button type="button" data-view="saved" aria-pressed="false">Gespeichert <span data-saved-count></span></button>
   </div>
-  <div class="filter-group" role="group" aria-label="Aufwand">
+  <div class="filter-group" role="group" aria-label="Ernährung">
+    <button type="button" data-veg-filter aria-pressed="false"><span class="veg-icon" aria-hidden="true"><svg><use href="#icon-veg"/></svg></span> Vegetarisch</button>
+  </div>
+  <div class="filter-group filter-group--effort" role="group" aria-label="Aufwand">
     <button type="button" data-effort-filter="" aria-pressed="true">Alle</button>
     {% for key, entry in effort %}
     <button type="button" data-effort-filter="{{ key }}" aria-pressed="false">{% set level = key | int %}{% set decorative = true %}{% include "effort-bar.njk" %} {{ entry.de }}</button>
@@ -29,18 +32,19 @@ title: Rezepte
   <h2 class="category-title"><span>{{ cat.de }}</span></h2>
 <ul class="card-list">
   {% for r in recipes | recipeList %}{% if r.category == catKey %}
-  <li class="card" data-id="{{ r.id }}" data-effort="{{ r.effort }}" data-time="{{ r.time }}">
-    {% if r.image %}<img class="card-photo" src="/images/{{ r.image }}" alt="" sizes="(min-width: 60rem) 300px, (min-width: 40rem) 45vw, 100vw">{% endif %}
-    <div class="card-body">
-      <div class="card-main">
-        <h3 class="card-title"><a href="/rezepte/{{ r.id }}/">{{ r.title.de }}</a></h3>
+  <li class="card card--{{ r.category }}" data-id="{{ r.id }}" data-effort="{{ r.effort }}" data-veg="{{ 'true' if r.vegetarian else 'false' }}" data-time="{{ r.time }}">
+    <div class="card-inner">
+      <div class="card-photo-wrap">
+        {% if r.image %}<img class="card-photo" src="/images/{{ r.image }}" alt="" sizes="(min-width: 60rem) 300px, (min-width: 40rem) 45vw, 100vw">{% endif %}
+      </div>
+      <p class="card-band"><span aria-hidden="true">{{ cat.de }}</span><button type="button" class="save-star" data-save="{{ r.id }}" aria-pressed="false" aria-label="{{ r.title.de }} speichern" hidden><svg aria-hidden="true"><use href="#icon-star"/></svg></button></p>
+      <div class="card-body">
+        <h3 class="card-title"><a href="/rezepte/{{ r.id }}/">{{ r.title.de }}{% if r.vegetarian %}&nbsp;<span class="veg-icon" role="img" aria-label="Vegetarisch"><svg aria-hidden="true"><use href="#icon-veg"/></svg></span>{% endif %}</a></h3>
+        {% if r.teaser and r.teaser.de %}<p class="card-teaser">{{ r.teaser.de }}</p>{% endif %}
         {% if r.effort %}
-        <p class="card-meta">{% set level = r.effort %}{% include "effort-bar.njk" %}</p>
+        <p class="card-meta"><span aria-hidden="true">Aufwand</span>{% set level = r.effort %}{% set decorative = false %}{% include "effort-bar.njk" %}</p>
         {% endif %}
       </div>
-      <button type="button" class="save-btn" data-save="{{ r.id }}" aria-pressed="false" aria-label="{{ r.title.de }} speichern" hidden>
-        <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><use href="#icon-bookmark"/></svg>
-      </button>
     </div>
   </li>
   {% endif %}{% endfor %}

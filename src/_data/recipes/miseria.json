@@ -1,6 +1,8 @@
 {
   "id": "miseria",
   "category": "specials",
+  "vegetarian": true,
+  "teaser": { "de": "Add here some fluff text about the recipes" },
   "title": {
     "de": "Miseria"
   },
