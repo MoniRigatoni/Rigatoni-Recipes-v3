@@ -30,6 +30,7 @@
   --color-surface:     #F3EDE7;  /* boxes: light cream, no outline, soft shadow */
   --shadow-box:        0 1px 2px rgba(40, 42, 37, 0.12), 0 2px 6px rgba(40, 42, 37, 0.06);
   --shadow-box-hover:  0 2px 4px rgba(40, 42, 37, 0.14), 0 6px 16px rgba(40, 42, 37, 0.12);
+  --shadow-hard:       6px 6px 0 var(--color-dark);   /* game-style hard shadow: start page panels and the recipe info box */
   --color-divider:     rgba(40, 42, 37, 0.14);
   --color-ink:         #1F1B16;  /* main text, near-black */
   --color-dark:        #282A25;  /* dark accents that are not text: hard shadows, arrows, soft shadow tint */
@@ -271,21 +272,24 @@ a { color: var(--color-green-dark); }
 /* Portion stepper: minus, big number, plus */
 .stepper-control { display: flex; align-items: center; gap: var(--space-2); }
 .stepper button {
-  width: var(--tap-size);   /* 44px, the minimum tap size */
-  height: var(--tap-size);
+  position: relative;
+  width: 2.25rem;           /* 36px visible button ... */
+  height: 2.25rem;
   border: 0;
   border-radius: var(--radius);
   background: var(--color-green-dark);
   color: var(--color-bg);
   font: inherit;
-  font-size: var(--text-lg);
+  font-size: var(--text-base);
   line-height: 1;
   cursor: pointer;
 }
+/* ... but the area you can tap stays 44px (invisible border around the button) */
+.stepper button::before { content: ""; position: absolute; inset: calc((2.25rem - var(--tap-size)) / 2); }
 .stepper button:hover:not(:disabled) { background: var(--color-green); color: var(--color-ink); }
 .stepper button:disabled { opacity: 0.35; cursor: not-allowed; }
 .stepper button:focus-visible { outline: 3px solid var(--color-yellow); outline-offset: 2px; }
-.stepper-value { min-width: 2.5rem; text-align: center; font-size: var(--text-xl); font-weight: 700; }
+.stepper-value { min-width: 2rem; text-align: center; font-size: var(--text-lg); font-weight: 700; }
 
 /* ---------- Effort ("Aufwand"): 1 to 3 stars (filled star = reached, empty outline = not reached) ---------- */
 .effort-bar { display: inline-flex; gap: 2px; vertical-align: middle; }
@@ -332,11 +336,14 @@ a { color: var(--color-green-dark); }
 .control-row + .control-row, .control-row + .switch-note { border-top: 1px solid var(--color-divider); }
 .control-value { display: inline-flex; align-items: center; gap: var(--space-2); }
 .control-value .star { width: 1.5rem; height: 1.5rem; }
-.recipe-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-3); }
-.recipe-head h1 { margin: 0; }
-.recipe-head .save-btn--labeled { flex: none; border-color: var(--color-green-dark); background: transparent; }
-.recipe-head .save-btn--labeled:hover { background: rgba(85, 102, 47, 0.1); }
-.recipe-head .save-btn--labeled[aria-pressed="true"] { background: var(--color-green-dark); color: var(--color-bg); }
+/* Title row inside the recipe box: title left, save button right */
+.recipe-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-3); }
+/* Save button: about the size of a chip; the tappable area stays 44px (invisible frame) */
+.recipe-controls .save-btn--labeled { flex: none; height: auto; min-height: 0; min-width: 0; padding: var(--space-1) var(--space-3); font-size: var(--text-sm); border-color: var(--color-green-dark); background: transparent; }
+.recipe-controls .save-btn--labeled svg { width: 1.125rem; height: 1.125rem; }
+.recipe-controls .save-btn--labeled::before { content: ""; position: absolute; left: -0.25rem; right: -0.25rem; top: 50%; height: var(--tap-size); transform: translateY(-50%); }
+.recipe-controls .save-btn--labeled:hover { background: rgba(85, 102, 47, 0.1); }
+.recipe-controls .save-btn--labeled[aria-pressed="true"] { background: var(--color-green-dark); color: var(--color-bg); }
 
 /* ---------- Recipe list: controls and cards ---------- */
 .list-controls {
@@ -469,7 +476,7 @@ picture { display: block; }
   padding: var(--space-5) var(--space-4) var(--space-4);
   background: var(--color-surface);
   border-radius: var(--radius);
-  box-shadow: 6px 6px 0 var(--color-dark);
+  box-shadow: var(--shadow-hard);
 }
 .panel + .panel { margin-top: var(--space-6); }
 .panel-tag {
@@ -529,17 +536,19 @@ picture { display: block; }
 
 /* Two boxes under the title: controls on the left, photo on the right (stacked on small screens) */
 .recipe-top { display: grid; gap: var(--space-3); margin: var(--space-3) 0; }
-.recipe-controls { display: grid; grid-template-columns: 1fr auto; column-gap: var(--space-3); align-content: center; background: var(--color-surface); box-shadow: var(--shadow-box); border-radius: var(--radius); padding: var(--space-1) var(--space-3) var(--space-3); }
-.recipe-controls > .control-row { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; }
-.recipe-controls > .control-row > :last-child { justify-self: end; }
-.recipe-controls > .switch-note { grid-column: 1 / -1; }
+/* Recipe box: title row (title + save button) on top, controls below */
+.recipe-controls { display: flex; flex-direction: column; gap: var(--space-3); background: var(--color-surface); box-shadow: var(--shadow-hard); border-radius: var(--radius); padding: var(--space-3); }
+.recipe-controls h1 { margin: 0; }
+.control-list { display: grid; grid-template-columns: 1fr auto; column-gap: var(--space-3); margin-top: auto; }   /* pushed to the bottom of the box */
+.control-list > .control-row { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; }
+.control-list > .control-row > :last-child { justify-self: end; }
+.control-list > .switch-note { grid-column: 1 / -1; }
 picture { display: block; }
-.recipe-photo { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; box-shadow: var(--shadow-box); border-radius: var(--radius); background: var(--color-line); }
+.recipe-photo { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; box-shadow: var(--shadow-box); border-radius: var(--radius); background: var(--color-line); }
 @media (min-width: 48rem) {
-  /* The row is as tall as the left box (at least 11rem); the photo just fills its box. */
-  .recipe-top { grid-template-columns: 3fr 2fr; grid-template-rows: minmax(11rem, auto); }
-  .recipe-top picture { position: relative; }
-  .recipe-photo { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
+  /* The photo keeps its 3:2 shape; the controls box on the left stretches to the same height. */
+  .recipe-top { grid-template-columns: 3fr 2fr; }
+  .recipe-top picture { align-self: start; }
 }
 
 /* ---------- Screen-on switch ("Bildschirm anlassen") ---------- */
@@ -632,7 +641,7 @@ picture { display: block; }
 
 /* Very narrow phones (about 320 px): put the rating name under the stars so nothing is cut off */
 @media (max-width: 22.5rem) {
-  .recipe-controls { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-2); }
+  .control-list { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-2); }
   .control-value { flex-direction: column; align-items: flex-end; gap: 0; }
   .stepper-control { gap: var(--space-1); }
 }

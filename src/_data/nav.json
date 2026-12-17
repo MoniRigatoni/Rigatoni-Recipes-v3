@@ -1,5 +1,5 @@
 [
   { "label": "Start",    "url": "/",          "icon": "home" },
-  { "label": "Rezepte",  "url": "/rezepte/",  "icon": "pot" },
+  { "label": "Rezepte",  "url": "/rezepte/",  "icon": "bowl" },
   { "label": "Lexikon",  "url": "/lexikon/",  "icon": "book" }
 ]
