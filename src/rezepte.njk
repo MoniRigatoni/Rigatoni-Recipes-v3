@@ -18,7 +18,7 @@ title: Rezepte
   <div class="filter-group filter-group--effort" role="group" aria-label="Aufwand">
     <button type="button" data-effort-filter="" aria-pressed="true">Alle</button>
     {% for key, entry in effort %}
-    <button type="button" data-effort-filter="{{ key }}" aria-pressed="false">{% set level = key | int %}{% set decorative = true %}{% include "effort-bar.njk" %} {{ entry.de }}</button>
+    <button type="button" data-effort-filter="{{ key }}" aria-pressed="false">{% set level = key | int %}{% set decorative = true %}{% include "effort-bar.njk" %} <span class="filter-label">{{ entry.de }}</span></button>
     {% endfor %}
   </div>
 </div>
@@ -37,7 +37,7 @@ title: Rezepte
       <div class="card-photo-wrap">
         {% if r.image %}<img class="card-photo" src="/images/{{ r.image }}" alt="" sizes="(min-width: 60rem) 300px, (min-width: 40rem) 45vw, 100vw">{% endif %}
       </div>
-      <p class="card-band"><span aria-hidden="true">{{ cat.de }}</span><button type="button" class="save-star" data-save="{{ r.id }}" aria-pressed="false" aria-label="{{ r.title.de }} speichern" hidden><svg aria-hidden="true"><use href="#icon-star"/></svg></button></p>
+      <p class="card-band"><button type="button" class="save-star" data-save="{{ r.id }}" aria-pressed="false" aria-label="{{ r.title.de }} speichern" hidden><svg aria-hidden="true"><use href="#icon-star"/></svg></button></p>
       <div class="card-body">
         <h3 class="card-title"><a href="/rezepte/{{ r.id }}/">{{ r.title.de }}{% if r.vegetarian %}&nbsp;<span class="veg-icon" role="img" aria-label="Vegetarisch"><svg aria-hidden="true"><use href="#icon-veg"/></svg></span>{% endif %}</a></h3>
         {% if r.teaser and r.teaser.de %}<p class="card-teaser">{{ r.teaser.de }}</p>{% endif %}

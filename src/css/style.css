@@ -50,6 +50,7 @@
   /* Figma card design (2026-12-17) */
   --color-band:          #5E733B;  /* category band on all cards (one green for every category since 2026-12-17) */
   --color-tomato:        #99404B;  /* effort tomatoes: filled */
+  --color-tomato-off:    #8C867E;  /* effort tomatoes: empty (3.6:1 on white, 3.1:1 on cream) */
   --color-tab-light:     #B0D377;  /* save tab gradient: top */
   --color-tab-dark:      #5E733B;  /* save tab gradient: bottom */
 
@@ -319,8 +320,8 @@ a { color: var(--color-green-dark); }
 /* ---------- Effort ("Aufwand"): 1 to 3 stars (filled star = reached, empty outline = not reached) ---------- */
 .effort-bar { display: inline-flex; gap: 2px; vertical-align: middle; }
 /* Effort tomatoes (favicon tomato): empty = faded grey, filled = red with green leaves */
-.tomato { width: 1.4rem; height: 1.2rem; --tomato-body: var(--color-star-off); --tomato-leaf: var(--color-star-off); opacity: 0.85; }
-.tomato--on { --tomato-body: var(--color-tomato); --tomato-leaf: var(--color-band); opacity: 1; }
+.tomato { width: 1.4rem; height: 1.2rem; --tomato-body: var(--color-tomato-off); --tomato-leaf: var(--color-tomato-off); }
+.tomato--on { --tomato-body: var(--color-tomato); --tomato-leaf: var(--color-band); }
 
 /* ---------- Save button (bookmark) ---------- */
 .save-btn {
@@ -398,7 +399,19 @@ a { color: var(--color-green-dark); }
 .segmented button[aria-pressed="true"] { background: var(--color-green-dark); color: var(--color-bg); }
 .segmented button:focus-visible { outline: 3px solid var(--color-yellow); outline-offset: -3px; }
 .filter-group { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-.filter-group--effort { flex-basis: 100%; }   /* effort filters always on their own row, below Alle/Gespeichert and Vegetarisch */
+.filter-group--effort { flex-basis: 100%; }
+/* Phones: effort buttons show only the tomatoes (the name stays for screen readers), so all four fit in one row */
+@media (max-width: 40rem) {
+  .filter-group--effort .filter-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .filter-group--effort { flex-wrap: nowrap; min-width: 0; }
+  .filter-group--effort button { flex: 1 1 0; min-width: 0; justify-content: center; gap: 0; padding: 0 var(--space-1); }   /* four buttons share the row evenly */
+  .filter-group--effort .tomato { width: 1.1rem; height: 0.95rem; }
+}
+/* Very small phones (about 320 px): too tight for one row, so the buttons wrap again */
+@media (max-width: 22.5rem) {
+  .filter-group--effort { flex-wrap: wrap; }
+  .filter-group--effort button { flex: 0 0 auto; padding: 0 var(--space-2); }
+}   /* effort filters always on their own row, below Alle/Gespeichert and Vegetarisch */
 .filter-group button {
   display: inline-flex;
   align-items: center;
