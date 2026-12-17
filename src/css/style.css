@@ -430,22 +430,25 @@ a { color: var(--color-green-dark); }
 @media (min-width: 60rem) { .card-list { grid-template-columns: repeat(3, 1fr); } }
 @media (min-width: 72rem) { .card-list { grid-template-columns: repeat(4, 1fr); } }
 
+/* Recipe cards in the "playing card" look (same as the recipe page panel):
+   cream card with a dark frame and a small hard shadow; inside, the photo and a white info box, each with a thin frame */
 .card {
   position: relative;
   display: flex;
   flex-direction: column;
-  overflow: hidden;                      /* photo corners follow the card's rounded corners */
-  background: var(--color-tap-bg);
-  border: 1px solid var(--color-dark);   /* light dark frame; the light cream background (--color-tap-bg) marks it as clickable */
-  box-shadow: var(--shadow-box);
+  gap: var(--space-2);
+  padding: var(--space-2);
+  background: var(--color-surface);
+  border: 2px solid var(--color-dark);
+  box-shadow: 4px 4px 0 var(--color-dark);
   border-radius: var(--radius);
   transition: box-shadow 0.15s;
 }
-.card-body { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-2); padding: var(--space-3); }
+.card-body { flex: 1; display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-2); padding: var(--space-3); background: var(--color-page); border: 1px solid var(--color-dark); border-radius: var(--radius); }
 picture { display: block; }
-.card-photo { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: var(--color-line); }
+.card-photo { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: var(--color-line); border: 1px solid var(--color-dark); border-radius: var(--radius); }
 /* Hover: for now only the frame gets thicker (final hover look still open) */
-.card:hover { box-shadow: 0 0 0 2px var(--color-dark), var(--shadow-box); }   /* frame gets thicker (1px border + 2px ring); placeholder until the final hover design */
+.card:hover { box-shadow: 0 0 0 1px var(--color-dark), 4px 4px 0 1px var(--color-dark); }
 .card:has(a:focus-visible) { outline: 3px solid var(--color-yellow); outline-offset: 2px; }
 .card-title { margin: 0 0 var(--space-2); font-size: var(--text-lg); }
 .card-title a { color: var(--color-ink); text-decoration: none; }
