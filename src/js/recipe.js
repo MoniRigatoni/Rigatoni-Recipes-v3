@@ -4,7 +4,7 @@
   "use strict";
 
   const MIN_SERVINGS = 1;
-  const MAX_SERVINGS = 8;
+  const MAX_SERVINGS = 8; // used when the page gives no data-max-servings
 
   // Rounds a scaled amount the way a person would cook with it.
   // value = scaled amount, baseAmount = amount for the recipe's base servings.
@@ -27,9 +27,12 @@
         break;
       default:
         // Countable things (piece, can, or no unit like "2 Paprika"):
-        // whole numbers, at least 1. If the recipe itself uses halves (0.5 Feta), allow halves.
-        if (baseAmount % 1 !== 0) result = Math.max(0.5, Math.round(value * 2) / 2);
-        else result = Math.max(1, Math.round(value));
+        // whole numbers, at least 1. If the recipe itself uses halves (0.5 Feta) or quarters
+        // (0.25 onion), allow the same step size, so fewer portions never show a bigger amount.
+        {
+          const step = baseAmount % 1 === 0 ? 1 : baseAmount % 0.5 === 0 ? 0.5 : 0.25;
+          result = Math.max(step, Math.round(value / step) * step);
+        }
     }
     return result;
   }
@@ -44,6 +47,7 @@
   const baseServings = Number(root.dataset.baseServings);
   const output = root.querySelector("[data-servings-output]");
   const minus = root.querySelector("[data-minus]");
+  const maxServings = Number(root.dataset.maxServings) || MAX_SERVINGS; // cakes: 4, set in categories.json
   const plus = root.querySelector("[data-plus]");
   const stepper = root.querySelector("[data-stepper]");
   const amounts = root.querySelectorAll(".amount");
@@ -54,7 +58,7 @@
   function update() {
     output.textContent = servings;
     minus.disabled = servings <= MIN_SERVINGS;
-    plus.disabled = servings >= MAX_SERVINGS;
+    plus.disabled = servings >= maxServings;
 
     amounts.forEach((el) => {
       const base = Number(el.dataset.amount);
@@ -74,7 +78,7 @@
   }
 
   minus.addEventListener("click", () => { if (servings > MIN_SERVINGS) { servings--; update(); } });
-  plus.addEventListener("click",  () => { if (servings < MAX_SERVINGS) { servings++; update(); } });
+  plus.addEventListener("click",  () => { if (servings < maxServings) { servings++; update(); } });
 
   stepper.hidden = false; // the stepper only appears when JavaScript works
   update();

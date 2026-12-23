@@ -2,7 +2,7 @@
   "id": "tomatensosse-uli",
   "category": "specials",
   "vegetarian": true,
-  "teaser": { "de": "Add here some fluff text about the recipes" },
+  "teaser": { "de": "Dieses Rezept hat Uli mal in der Schule gelernt und es iss bis heute ein echter Klassiker." },
   "title": {
     "de": "Ulis Tomatensoße"
   },
@@ -70,7 +70,7 @@
     },
     {
       "text": {
-        "de": "Zum Schluss noch etwas würzen. Auch ein spritzer Zitrone zu tun wenn da ist."
+        "de": "Zum Schluss noch etwas würzen. Auch ein Spritzer Zitrone zu tun wenn da ist."
       },
       "ingredients": [
         {

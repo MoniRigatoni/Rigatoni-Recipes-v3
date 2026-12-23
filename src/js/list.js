@@ -46,7 +46,7 @@
     if (visible > 0) {
       status.textContent = ""; // no recipe counter, only messages when nothing is shown
     } else if (view === "saved" && !effort && !vegOnly && !(timeSelect && timeSelect.value)) {
-      status.textContent = "Noch nichts gespeichert. Tippe bei einem Rezept auf das Lesezeichen.";
+      status.textContent = "Noch nichts gespeichert. Tippe bei einem Rezept auf den Stern.";
     } else {
       status.textContent = "Kein Rezept passt zu diesen Filtern.";
     }

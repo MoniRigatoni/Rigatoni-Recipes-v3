@@ -9,7 +9,9 @@ permalink: "/rezepte/{{ recipe.id }}/"
 eleventyComputed:
   title: "{{ recipe.title.de }}"
 ---
-<div class="recipe-layout" data-recipe data-base-servings="{{ recipe.servings }}">
+{# What the stepper counts: portions (1 to 8), unless the category says something else in categories.json (Backen: Kuchen, 1 to 4) #}
+{% set count = categories[recipe.category].servings %}
+<div class="recipe-layout" data-recipe data-base-servings="{{ recipe.servings }}" data-max-servings="{{ count.max if count else 8 }}">
 <section class="recipe-card card--{{ recipe.category }}">
 <div class="card-inner">
   {% if recipe.image %}
@@ -19,12 +21,12 @@ eleventyComputed:
   <div class="recipe-card-body">
     <h1 class="recipe-title">{{ recipe.title.de }}{% if recipe.vegetarian %}&nbsp;<span class="veg-icon" role="img" aria-label="Vegetarisch"><svg aria-hidden="true"><use href="#icon-veg"/></svg></span>{% endif %}</h1>
     <div class="control-list">
-    <div class="stepper control-row" data-stepper hidden role="group" aria-label="Portionen">
-      <span class="control-label">Portionen</span>
+    <div class="stepper control-row" data-stepper hidden role="group" aria-label="{{ count.de.label if count else 'Portionen' }}">
+      <span class="control-label">{{ count.de.label if count else "Portionen" }}</span>
       <span class="stepper-control">
-        <button type="button" data-minus aria-label="Eine Portion weniger">−</button>
+        <button type="button" data-minus aria-label="{{ count.de.less if count else 'Eine Portion weniger' }}">−</button>
         <output class="stepper-value" data-servings-output aria-live="polite">{{ recipe.servings }}</output>
-        <button type="button" data-plus aria-label="Eine Portion mehr">+</button>
+        <button type="button" data-plus aria-label="{{ count.de.more if count else 'Eine Portion mehr' }}">+</button>
       </span>
     </div>
     {% if recipe.effort %}

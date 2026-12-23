@@ -1,8 +1,8 @@
 {
   "id": "tomatensuppe",
   "category": "specials",
-  "vegetarian": false,
-  "teaser": { "de": "Add here some fluff text about the recipes" },
+  "vegetarian": true,
+  "teaser": { "de": "Tomatensuppe von Monis Mama. Schmeckt am besten von Mama gemacht." },
   "title": {
     "de": "Tomatensuppe a la Monis Mama"
   },
@@ -14,7 +14,7 @@
   "steps": [
     {
       "text": {
-        "de": "Suppengrün recht grob schnibbeln und kochen und die Brühe behalten als Suppe. Im Original macht man es aus einer echten Hühnerbrühe, aber hier ist eine vegetarische Version. Auch wenn es nur nach Wasser mit Tomatenmark klingt iss es echt lecker!"
+        "de": "Suppengrün recht grob schnibbeln und kochen und die Brühe behalten als Suppe. Im Original macht man es aus einer echten Hühnerbrühe, aber hier ist eine vegetarische Version. Auch wenn es nur nach Wasser mit Tomatenmark klingt iss es echt lecker! Normalerweise bereitet man es mit gekochtem Hähnchen zu."
       },
       "ingredients": [
         {
@@ -28,7 +28,7 @@
       "spices": [
         {
           "name": {
-            "de": "Hühnerbrühe"
+            "de": "Gemüsebrühe"
           },
           "amount": null,
           "unit": null

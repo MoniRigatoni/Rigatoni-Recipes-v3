@@ -63,7 +63,7 @@ Phase 5 (Build) is almost done. What is still open:
 - [ ] Recipe page: give the save button the same look as on the list cards (grey button, grey/yellow star, "Speichern"/"Gespeichert").
 - [ ] Vegetarian flags are a draft by Claude: check Berglinsen, Kürbissuppe, Linsenchilli (which Brühe?), Nudeln mit Gemüse (Parmesan uses animal rennet) and Żurek.
 - [ ] Replace the English placeholder teaser ("Add here some fluff text about the recipes") in every recipe file with a real German text. The quotes „…“ are added by the CSS, do not type them.
-- [ ] Rewrite the intro text on the recipe list ("ihr" → "du", it still mentions "Lesezeichen") and the empty "Gespeichert" message (also mentions "Lesezeichen").
+- [x] (done 2026-12-23) Recipe list: the intro text and the empty "Gespeichert" message now say "Stern" instead of "Lesezeichen". ("ihr" stays: it is meant as plural, decided 2026-12-23.)
 - [ ] Focus outlines on filter buttons and the stepper are still yellow (conflicts with "yellow = spice").
 - [ ] Tidying: turn the button grey #EFEFED into a named colour variable; remove unused CSS (.save-btn, --color-tab-light/-dark, --color-star-off if unused); delete the unused Figma exports in `src/assets/icons/` (bookmark.svg, empty_tomato.svg, full_tomato.svg, veg.svg) or keep them as source files outside `src`.
 - [ ] Card hover is still a placeholder (thicker frame); no feedback when tapping a card on phones.

@@ -2,7 +2,7 @@
   "id": "feta-gemuese",
   "category": "klassiker",
   "vegetarian": true,
-  "teaser": { "de": "Add here some fluff text about the recipes" },
+  "teaser": { "de": "Für eine Portion geht das auch gut im Airfryer." },
   "title": {
     "de": "Feta mit Gemüse"
   },
@@ -47,7 +47,7 @@
         },
         {
           "name": {
-            "de": "Milde Pepperoni"
+            "de": "Milde Peperoni"
           },
           "amount": null,
           "unit": null
@@ -93,12 +93,12 @@
     },
     {
       "text": {
-        "de": "Am besten Vollkornbaquette dazu."
+        "de": "Am besten Vollkornbaguette dazu."
       },
       "ingredients": [
         {
           "name": {
-            "de": "Vollkornbaquette"
+            "de": "Vollkornbaguette"
           },
           "amount": null,
           "unit": null

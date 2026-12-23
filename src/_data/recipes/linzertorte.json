@@ -2,11 +2,11 @@
   "id": "linzertorte",
   "category": "backen",
   "vegetarian": true,
-  "teaser": { "de": "Add here some fluff text about the recipes" },
+  "teaser": { "de": "Bestes Rezept von Uli! Hält sich lange. Theoretisch." },
   "title": {
     "de": "Linzertorte"
   },
-  "servings": 2,
+  "servings": 1,
   "effort": 3,
   "time": null,
   "image": "wip.jpg",
@@ -14,49 +14,49 @@
   "steps": [
     {
       "text": {
-        "de": "Zuerst die trockenen Zutaten zusammen mischen. Für 2x heißt das:"
+        "de": "Zuerst die trockenen Zutaten zusammen mischen."
       },
       "ingredients": [
         {
           "name": {
             "de": "Mehl"
           },
-          "amount": 400,
+          "amount": 200,
           "unit": "g"
         },
         {
           "name": {
             "de": "Backpulver"
           },
-          "amount": 2,
+          "amount": 1,
           "unit": "tsp"
         },
         {
           "name": {
             "de": "Zucker"
           },
-          "amount": 250,
+          "amount": 125,
           "unit": "g"
         },
         {
           "name": {
             "de": "Vanille Zucker"
           },
-          "amount": 2,
+          "amount": 1,
           "unit": "sachet"
         },
         {
           "name": {
             "de": "Kakao"
           },
-          "amount": 2,
+          "amount": 1,
           "unit": "tbsp"
         },
         {
           "name": {
             "de": "Schnaps"
           },
-          "amount": 2,
+          "amount": 1,
           "unit": "tbsp"
         }
       ],
@@ -65,21 +65,21 @@
           "name": {
             "de": "Bittermandel"
           },
-          "amount": 4,
+          "amount": 2,
           "unit": "drop"
         },
         {
           "name": {
             "de": "Nelken"
           },
-          "amount": 2,
+          "amount": 1,
           "unit": "knife_tip"
         },
         {
           "name": {
             "de": "Zimt"
           },
-          "amount": 2,
+          "amount": 1,
           "unit": "tsp"
         }
       ]
@@ -93,28 +93,28 @@
           "name": {
             "de": "Eiweiß"
           },
-          "amount": 2,
+          "amount": 1,
           "unit": null
         },
         {
           "name": {
             "de": "Eigelb"
           },
-          "amount": 1,
+          "amount": 0.5,
           "unit": null
         },
         {
           "name": {
             "de": "Butter"
           },
-          "amount": 250,
+          "amount": 125,
           "unit": "g"
         },
         {
           "name": {
             "de": "Haselnüsse"
           },
-          "amount": 250,
+          "amount": 125,
           "unit": "g"
         }
       ]
@@ -133,7 +133,7 @@
         },
         {
           "name": {
-            "de": "Das andere Eigelb"
+            "de": "Die andere Hälfte vom Eigelb"
           },
           "amount": null,
           "unit": null

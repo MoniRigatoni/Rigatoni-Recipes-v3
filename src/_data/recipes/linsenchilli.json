@@ -2,7 +2,7 @@
   "id": "linsenchilli",
   "category": "klassiker",
   "vegetarian": true,
-  "teaser": { "de": "Add here some fluff text about the recipes" },
+  "teaser": { "de": "Unbedingt mit Avocado-Essen. Wem es zu trocken ist, Linsen-Dahl machen" },
   "title": {
     "de": "Linsenchilli mit Cous Cous"
   },
@@ -17,6 +17,20 @@
         "de": "Linsen gut waschen und dann mit Zwiebeln und etwas Öl kurz anrösten. Dann in einen Topf rüberschubbeln und eine Dose gehackte Tomaten dazu tun. Das kann schon mal auf niedriger Stufe (ca. 6) köcheln."
       },
       "ingredients": [
+        {
+          "name": {
+            "de": "Linsen"
+          },
+          "amount": 80,
+          "unit": "g"
+        },
+        {
+          "name": {
+            "de": "Gehackte Tomaten"
+          },
+          "amount": 1,
+          "unit": "can"
+        },
         {
           "name": {
             "de": "Zwiebel"
@@ -65,7 +79,7 @@
     },
     {
       "text": {
-        "de": "Danach restliches Gemüse schnibbeln was grade so das ist."
+        "de": "Danach restliches Gemüse schnibbeln was grade so da ist."
       },
       "ingredients": [
         {
@@ -109,12 +123,12 @@
     },
     {
       "text": {
-        "de": "Alle Zutaten zuammen in einen Topf und eventuell etwas passierte Tomaten dazu wenn zu trocken. Mais drauf. Insgesamt sollen die Linsen mind. 10 Minuten köcheln. Aber alles nicht zu lange köcheln, damit das Gemüse nicht zu weich wird. köcheln, damit das Gemüse nicht zu weich wird"
+        "de": "Alle Zutaten zusammen in einen Topf und eventuell etwas passierte Tomaten dazu wenn zu trocken. Mais drauf. Insgesamt sollen die Linsen mind. 10 Minuten köcheln. Aber alles nicht zu lange köcheln, damit das Gemüse nicht zu weich wird."
       },
       "ingredients": [
         {
           "name": {
-            "de": "Passiert Tomaten"
+            "de": "Passierte Tomaten"
           },
           "amount": 1,
           "unit": "can"

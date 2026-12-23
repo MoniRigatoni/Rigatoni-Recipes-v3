@@ -2,7 +2,7 @@
   "id": "banana-pancake",
   "category": "klassiker",
   "vegetarian": true,
-  "teaser": { "de": "Add here some fluff text about the recipes" },
+  "teaser": { "de": "Beste Pancakes, Rezept von Köti." },
   "title": {
     "de": "Banana Pancakes"
   },
@@ -42,7 +42,7 @@
     },
     {
       "text": {
-        "de": "Restlichen Zutaten dazu geben und alles schön mit dem Handrührgerät verrühren. Danach direkt das Rührgerät sauber machen, wenn der Teig mal trocken ist geht der echt schwer ab."
+        "de": "Restliche Zutaten dazu geben und alles schön mit dem Handrührgerät verrühren. Danach direkt das Rührgerät sauber machen, wenn der Teig mal trocken ist geht der echt schwer ab."
       },
       "ingredients": [
         {

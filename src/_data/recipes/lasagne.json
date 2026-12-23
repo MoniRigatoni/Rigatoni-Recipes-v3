@@ -2,7 +2,7 @@
   "id": "lasagne",
   "category": "klassiker",
   "vegetarian": true,
-  "teaser": { "de": "Add here some fluff text about the recipes" },
+  "teaser": { "de": "Hat auf dem Teller meist nix mehr mit Lasagne zu tun, schmeckt aber trotzdem." },
   "title": {
     "de": "Lasagne mit Soja Schnetzeln"
   },
@@ -14,7 +14,7 @@
   "steps": [
     {
       "text": {
-        "de": "Sojageschnetzelts mit kochendem Wasser übergiesen und 15 Minuten quellen lassen. Bisschen Brühe dazu geben."
+        "de": "Sojageschnetzeltes mit kochendem Wasser übergießen und 15 Minuten quellen lassen. Bisschen Brühe dazu geben."
       },
       "ingredients": [
         {
@@ -116,7 +116,7 @@
     },
     {
       "text": {
-        "de": "Die Fake Bechamel Soße zubereiten und den Ofen schonmal vorheizen. Dazu einfach alles Zutaten zusammen mischen. Etwas Wasser dazu tun, wenn es zu dick wird und bisschen würzen."
+        "de": "Die Fake Bechamel Soße zubereiten und den Ofen schonmal vorheizen. Dazu einfach alle Zutaten zusammen mischen. Etwas Wasser dazu tun, wenn es zu dick wird und bisschen würzen."
       },
       "ingredients": [
         {

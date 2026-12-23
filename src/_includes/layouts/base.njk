@@ -4,6 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ title }} · Rigatoni Rezepte</title>
+  {# Short description for search results and link previews (WhatsApp etc.): the teaser on recipe pages, the tagline everywhere else #}
+  {% set metaText = recipe.teaser.de if recipe and recipe.teaser and recipe.teaser.de else "Das Kochbuch für unsere Rezepte" %}
+  <meta name="description" content="{{ metaText }}">
+  <meta property="og:title" content="{{ title }} · Rigatoni Rezepte">
+  <meta property="og:description" content="{{ metaText }}">
+  <meta property="og:type" content="website">
   <link rel="stylesheet" href="/css/style.css">
   <link rel="icon" type="image/png" href="/assets/favicon.png">
 </head>
@@ -35,8 +41,7 @@
   <footer class="site-footer">
     <nav aria-label="Rechtliches und Kontakt">
       <ul class="footer-links">
-        <li><a href="/impressum/">Impressum</a></li>
-        <li><a href="/datenschutz/">Datenschutz</a></li>
+        <li><a href="/impressum/">Impressum &amp; Datenschutz</a></li>
         {% if site.contactEmail %}<li><a href="mailto:{{ site.contactEmail }}">Kontakt</a></li>{% endif %}
       </ul>
     </nav>

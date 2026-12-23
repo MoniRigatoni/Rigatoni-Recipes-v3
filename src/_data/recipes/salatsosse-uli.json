@@ -2,7 +2,7 @@
   "id": "salatsosse-uli",
   "category": "specials",
   "vegetarian": true,
-  "teaser": { "de": "Add here some fluff text about the recipes" },
+  "teaser": { "de": "Nur Uli kann sie so lecker machen." },
   "title": {
     "de": "Ulis Salatsoße"
   },
@@ -40,7 +40,7 @@
         },
         {
           "name": {
-            "de": "Weiße Balsamico"
+            "de": "Weißer Balsamico"
           },
           "amount": null,
           "unit": null
@@ -72,7 +72,7 @@
     },
     {
       "text": {
-        "de": "Einen spritzer Wasser und Schmand dazu geben."
+        "de": "Einen Spritzer Wasser und Schmand dazu geben."
       },
       "ingredients": [
         {

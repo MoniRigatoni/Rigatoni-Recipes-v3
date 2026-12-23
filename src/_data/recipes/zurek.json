@@ -2,7 +2,7 @@
   "id": "zurek",
   "category": "specials",
   "vegetarian": true,
-  "teaser": { "de": "Add here some fluff text about the recipes" },
+  "teaser": { "de": "Monis absolutes Lieblingsessen. Schmeckt am besten von Mama." },
   "title": {
     "de": "Zurek"
   },
@@ -116,7 +116,7 @@
     },
     {
       "text": {
-        "de": "Den Stampf und Eier auf den Teller und mit Zurek übergießen."
+        "de": "Den Stampf und Eier auf den Teller und mit Zurek übergießen. Man kann auch Würstchen zufügen."
       }
     }
   ]

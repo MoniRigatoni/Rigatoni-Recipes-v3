@@ -2,7 +2,7 @@
   "id": "berglinsen",
   "category": "klassiker",
   "vegetarian": true,
-  "teaser": { "de": "Add here some fluff text about the recipes" },
+  "teaser": { "de": "Geht auch mit anderen Linsen. Aber Anke hat halt mal Berglinsen mitgebracht." },
   "title": {
     "de": "Berglinsen Eintopf"
   },
@@ -63,7 +63,7 @@
         },
         {
           "name": {
-            "de": "Petesilienwurzel"
+            "de": "Petersilienwurzel"
           },
           "amount": 1,
           "unit": null

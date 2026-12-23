@@ -2,7 +2,7 @@
   "id": "wraps",
   "category": "klassiker",
   "vegetarian": true,
-  "teaser": { "de": "Add here some fluff text about the recipes" },
+  "teaser": { "de": "Was wäre eine Woche ohne Wraps." },
   "title": {
     "de": "Wraps"
   },
@@ -10,7 +10,7 @@
   "effort": 1,
   "time": null,
   "image": "wraps.jpg",
-  "imageAlt": { "de": "Wrap mit Joghurtcreme, Feldsalat, Käse und Falaffeln auf einem dunkelblauen Teller" },
+  "imageAlt": { "de": "Wrap mit Joghurtcreme, Feldsalat, Käse und Falafeln auf einem dunkelblauen Teller" },
   "steps": [
     {
       "text": {
@@ -82,7 +82,7 @@
         },
         {
           "name": {
-            "de": "Pepperoni"
+            "de": "Peperoni"
           },
           "amount": 2,
           "unit": "piece"

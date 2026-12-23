@@ -1,3 +1,6 @@
+# Eleventy build output: GitHub builds it itself, so it does not belong in the repo
+_site/
+
 # Logs
 logs
 *.log

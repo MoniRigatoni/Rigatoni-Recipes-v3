@@ -1,5 +1,6 @@
 {
   "klassiker": { "de": "Klassiker", "icon": "carrot" },
   "specials": { "de": "Specials", "icon": "sparkles" },
-  "backen": { "de": "Backen", "icon": "cupcake" }
+  "backen": { "de": "Backen", "icon": "cupcake",
+    "servings": { "de": { "label": "Kuchen", "less": "Ein Kuchen weniger", "more": "Ein Kuchen mehr" }, "max": 4 } }
 }

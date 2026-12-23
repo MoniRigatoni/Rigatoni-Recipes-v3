@@ -2,7 +2,7 @@
   "id": "burger",
   "category": "klassiker",
   "vegetarian": true,
-  "teaser": { "de": "Add here some fluff text about the recipes" },
+  "teaser": { "de": "Ankes Lieblingsessen!" },
   "title": {
     "de": "Grünkern Burger"
   },
@@ -77,7 +77,7 @@
     },
     {
       "text": {
-        "de": "Pattis vorbereiten wie in Anleitung. Man kann am besten 3 draus machen nicht 4."
+        "de": "Belegen und Mampfen."
       },
       "ingredients": [
         {

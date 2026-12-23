@@ -2,7 +2,7 @@
   "id": "gulasch",
   "category": "specials",
   "vegetarian": false,
-  "teaser": { "de": "Add here some fluff text about the recipes" },
+  "teaser": { "de": "Davon wurden mal sehr viele Kilos an Weihnachten produziert. Eingefroren seit 1890." },
   "title": {
     "de": "Gulasch"
   },
@@ -35,7 +35,7 @@
     },
     {
       "text": {
-        "de": "Gulasch in der Pfanne knacking anbraten auf hoher Stufe. Es ist wichtig, das er nicht kocht, sondern brät. Daher am besten Butterschmalz benutzen, weil das richtig heiß werden kann. Es reicht wenn die Ränder gold-braun sind. Drinnen soll er nicht durch werden."
+        "de": "Gulasch in der Pfanne knackig anbraten auf hoher Stufe. Es ist wichtig, dass er nicht kocht, sondern brät. Daher am besten Butterschmalz benutzen, weil das richtig heiß werden kann. Es reicht wenn die Ränder gold-braun sind. Drinnen soll er nicht durch werden."
       },
       "ingredients": [
         {

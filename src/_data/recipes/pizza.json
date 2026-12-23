@@ -2,7 +2,7 @@
   "id": "pizza",
   "category": "klassiker",
   "vegetarian": true,
-  "teaser": { "de": "Add here some fluff text about the recipes" },
+  "teaser": { "de": "Was wäre das Leben ohne Pizza. Läuft auch ohne Salami." },
   "title": { "de": "Pizza" },
   "servings": 3,
   "effort": 2,
@@ -34,10 +34,10 @@
       ]
     },
     {
-      "text": { "de": "Restliches Gemüse drauf und bisschen Käse (eventuell Feta). Pepperoni im Ganzen drauf, damit die Flüssigkeit nicht so stark rausgeht." },
+      "text": { "de": "Restliches Gemüse drauf und bisschen Käse (eventuell Feta). Peperoni im Ganzen drauf, damit die Flüssigkeit nicht so stark rausgeht." },
       "ingredients": [
         { "name": { "de": "Zwiebel" },   "amount": 1,   "unit": null },
-        { "name": { "de": "Pepperoni" }, "amount": 6,   "unit": null },
+        { "name": { "de": "Peperoni" }, "amount": 6,   "unit": null },
         { "name": { "de": "Feta" },      "amount": 0.5, "unit": null }
       ],
       "spices": [

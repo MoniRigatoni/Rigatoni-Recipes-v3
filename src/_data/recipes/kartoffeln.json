@@ -2,7 +2,7 @@
   "id": "kartoffeln",
   "category": "klassiker",
   "vegetarian": true,
-  "teaser": { "de": "Add here some fluff text about the recipes" },
+  "teaser": { "de": "Rezept von Anke. Ein Klacks Ketchup darf hier nicht fehlen." },
   "title": {
     "de": "Kartoffeln mit Quark"
   },
@@ -10,11 +10,11 @@
   "effort": 1,
   "time": null,
   "image": "kartoffeln.jpg",
-  "imageAlt": { "de": "Gebackene Kartoffeln- und Süßkartoffelstreifen mit Kräuterquark und gemischtem Salat auf einem dunkelblauen Teller" },
+  "imageAlt": { "de": "Gebackene Kartoffel- und Süßkartoffelstreifen mit Kräuterquark und gemischtem Salat auf einem dunkelblauen Teller" },
   "steps": [
     {
       "text": {
-        "de": "Zuerst den Quark machen da der mind. eine halbe Stunde (besser länger) ziehen sollte. Am wichtigesten ist, dass man die Zwiebeln wirklich seehr klein schneidet. Dann einfach alles zusammenmischen"
+        "de": "Zuerst den Quark machen da der mind. eine halbe Stunde (besser länger) ziehen sollte. Am wichtigsten ist, dass man die Zwiebeln wirklich seehr klein schneidet. Dann einfach alles zusammenmischen"
       },
       "ingredients": [
         {

@@ -2,7 +2,7 @@
   "id": "tomatensosse-rosi",
   "category": "specials",
   "vegetarian": true,
-  "teaser": { "de": "Add here some fluff text about the recipes" },
+  "teaser": { "de": "Tomatensoßen Rezept von Rosi. Für Tomaten aus eigenem Anbau, besser geht's nimmer." },
   "title": {
     "de": "Rosis Tomatensoße"
   },
@@ -14,7 +14,7 @@
   "steps": [
     {
       "text": {
-        "de": "Zu allererst die Tomaten in Stücke schneiden und in einem Topf bei 180°C mit all den anderne Zutaten anbraten. Normal kommt auch Knoblauch rein, aber da Anke den nicht verträgt müssen wir den weglassen. Alles für ca. 90 Minuten köcheln lassen und dann über Nacht abkühlen."
+        "de": "Zu allererst die Tomaten in Stücke schneiden und in einem Topf bei 180°C mit all den anderen Zutaten anbraten. Normal kommt auch Knoblauch rein, aber da Anke den nicht verträgt müssen wir den weglassen. Alles für ca. 90 Minuten köcheln lassen und dann über Nacht abkühlen."
       },
       "ingredients": [
         {

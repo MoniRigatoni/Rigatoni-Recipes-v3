@@ -2,7 +2,7 @@
   "id": "mii-nudeln",
   "category": "klassiker",
   "vegetarian": true,
-  "teaser": { "de": "Add here some fluff text about the recipes" },
+  "teaser": { "de": "Mimi mimi." },
   "title": {
     "de": "Mii Nudeln"
   },
@@ -54,7 +54,7 @@
         },
         {
           "name": {
-            "de": "Brokkkoli (Tiefkühl)"
+            "de": "Brokkoli (Tiefkühl)"
           },
           "amount": null,
           "unit": null

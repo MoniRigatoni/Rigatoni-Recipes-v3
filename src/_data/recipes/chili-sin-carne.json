@@ -2,7 +2,7 @@
   "id": "chili-sin-carne",
   "category": "klassiker",
   "vegetarian": true,
-  "teaser": { "de": "Add here some fluff text about the recipes" },
+  "teaser": { "de": "Und jedes Böhnchen gibt ein Tönchen." },
   "title": {
     "de": "Chili Sin Carne"
   },
@@ -14,7 +14,7 @@
   "steps": [
     {
       "text": {
-        "de": "Wasser kochen und Sojageschnetzelts übergiesen und 15 min quellen lassen. Bisschen Brühe dazu."
+        "de": "Wasser kochen und Sojageschnetzeltes übergießen und 15 min quellen lassen. Bisschen Brühe dazu."
       },
       "ingredients": [
         {

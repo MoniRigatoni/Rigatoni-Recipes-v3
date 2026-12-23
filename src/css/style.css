@@ -438,7 +438,7 @@ a { color: var(--color-green-dark); }
   padding: 0;
   display: grid;
   gap: var(--space-3);
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);   /* minmax(0, ...): a long word can not push the column wider than the screen */
 }
 @media (min-width: 40rem) { .card-list { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 60rem) { .card-list { grid-template-columns: repeat(3, 1fr); } }
@@ -529,6 +529,13 @@ picture { display: block; }
 }
 .lexicon-card p:last-child { margin-bottom: 0; }
 
+/* Impressum & Datenschutz: same boxes as the lexicon, one below the other.
+   Three clear heading sizes: page title (h1) > box title (h2) > topic (h3, normal text size, bold) */
+.legal { margin-bottom: var(--space-3); }
+.legal h3 { font-size: var(--text-base); margin: var(--space-4) 0 var(--space-1); }
+.legal h2 + h3 { margin-top: 0; }
+.legal p { max-width: 70ch; }
+
 /* Sources: small numbered markers [1] [2], like in a paper; links open in a new tab */
 .sources { font-size: var(--text-sm); color: var(--color-ink-soft); }
 .sources a {
@@ -542,7 +549,7 @@ picture { display: block; }
 .sources a:hover { text-decoration: underline; }
 
 /* ---------- Start page ---------- */
-.hero { display: grid; gap: var(--space-4); align-items: center; padding: var(--space-4) 0; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); align-items: center; padding: var(--space-4) 0; }
 .hero-text { max-width: 40rem; }
 .hero-figure { margin: 0; justify-self: center; text-align: center; max-width: 13rem; }
 .hero-figure img { display: block; width: 100%; height: auto; }
@@ -697,7 +704,7 @@ picture { display: block; }
 
 /* ---------- Start page: how to read the recipes ---------- */
 /* Layout: phones = text first, example graphic below; wider screens = graphic left, text right */
-.howto { padding: var(--space-3) 0 var(--space-4); display: grid; gap: var(--space-4); align-items: center; }
+.howto { padding: var(--space-3) 0 var(--space-4); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); align-items: center; }
 .howto-text { max-width: 40rem; }
 .howto-text h2 { margin-top: 0; }
 .howto-figure { margin: 0; order: 2; width: 100%; max-width: 21rem; justify-self: center; }
@@ -769,3 +776,38 @@ picture { display: block; }
   font-size: var(--text-base);
 }
 .category-title > span { display: inline-block; transform: skewX(12deg); }   /* text stays upright */
+
+/* ---------- Phones with enlarged browser text (QA round 1, bug 5) ----------
+   "em" in a media query follows the text size set in the browser: a normal phone is 20em or wider,
+   so these rules only apply when someone uses bigger text. Goal: no sideways scrolling. */
+@media (max-width: 19.9em) {
+  body { overflow-wrap: anywhere; hyphens: auto; }
+  .main-nav a { padding-inline: 0; font-size: min(var(--text-sm), 4.5vw); hyphens: none; }
+  .page { padding-inline: var(--space-2); }
+  .panel, .hero.panel, .howto.panel { padding-inline: var(--space-2); }
+  .panel-tag, .steps-banner, .category-title { left: var(--space-2); font-size: min(var(--text-sm), 5vw); white-space: nowrap; }
+  .button-link { padding-inline: var(--space-2); font-size: min(var(--text-lg), 6vw); }
+
+  /* recipe list: buttons may wrap */
+  .segmented { flex-wrap: wrap; max-width: 100%; }
+  .segmented button { flex: 1 1 auto; padding-inline: var(--space-2); }
+  .filter-group button { max-width: 100%; padding-inline: var(--space-2); }
+
+  /* recipe page: narrower number column, so the text gets the space */
+  .step { --step-col: 2.25rem; --step-circle: 1.75rem; padding-inline: calc(var(--step-col) + var(--space-2)) var(--space-2); }
+  .chip { max-width: 100%; padding-inline: var(--space-2); }
+  .control-list { grid-template-columns: minmax(0, 1fr) auto; }
+
+  /* start page example: chips below each other, label next to its chip, no arrows */
+  .panel .howto-figure { padding-bottom: 0; }
+  .mini-step { padding: var(--space-2); }
+  .mini-step-num, .callout-arrow { display: none; }
+  .mini-chips { flex-direction: column; }
+  .mini-chip { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+  .callout { position: static; transform: none; padding: 0; }
+}
+/* Very large text (about double size): label above its control, so the label is not squeezed */
+@media (max-width: 16em) {
+  .control-list { display: block; }
+  .control-list > .control-row { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+}
