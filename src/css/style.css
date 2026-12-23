@@ -32,6 +32,7 @@
   --shadow-box:        0 1px 2px rgba(40, 42, 37, 0.12), 0 2px 6px rgba(40, 42, 37, 0.06);
   --shadow-box-hover:  0 2px 4px rgba(40, 42, 37, 0.14), 0 6px 16px rgba(40, 42, 37, 0.12);
   --shadow-hard:       6px 6px 0 var(--color-dark);   /* game-style hard shadow: start page panels and the recipe info box */
+  --shadow-pop:        3px 3px 5px rgba(40, 42, 37, 0.5);   /* hover: soft shadow when buttons and recipe cards pop up */
   --color-divider:     rgba(40, 42, 37, 0.14);
   --color-ink:         #1F1B16;  /* main text, near-black */
   --color-dark:        #282A25;  /* dark accents that are not text: hard shadows, arrows, soft shadow tint */
@@ -47,6 +48,9 @@
   --color-star:        #F2B90F;  /* effort stars: filled */
   --color-star-line:   #A67C00;  /* effort stars: outline of a filled star */
   --color-star-off:    #B3ADA4;  /* effort stars: outline of an empty star */
+  /* Hover (2026-12-23): the menu gets lighter, buttons and cards pop up (see "Hover" further down) */
+  --hover-on-green:      #6D7B4A;  /* menu: slightly lighter green */
+
   /* Figma card design (2026-12-17) */
   --color-band:          #5E733B;  /* category band on all cards (one green for every category since 2026-12-17) */
   --color-tomato:        #99404B;  /* effort tomatoes: filled */
@@ -75,6 +79,15 @@
   --tap-size: 2.75rem;     /* 44px: minimum size for anything you tap */
   --radius: 0.25rem;       /* corner rounding for cards, buttons, photos (4px: only slightly rounded) */
   --page-width: 76rem;   /* about 1216px (2026-12-17: widened from 60rem so the recipe list fits 4 cards per row) */
+}
+
+/* Phones: slightly smaller text (2026-12-23). Small print (--text-sm) stays at 14px, so it does not get too tiny. */
+@media (max-width: 39.99rem) {
+  :root {
+    --text-base: 1rem;       /* 16px instead of 17px */
+    --text-lg:   1.125rem;   /* 18px instead of 20px */
+    --text-xl:   1.375rem;   /* 22px instead of 24px */
+  }
 }
 
 /* ---------- 3. Base styles ---------- */
@@ -165,7 +178,6 @@ p  { margin: 0 0 var(--space-3); }
   line-height: 1.2;
 }
 .main-nav svg { display: block; width: 1.5rem; height: 1.5rem; flex: none; }
-.main-nav a:hover { background: rgba(255, 255, 255, 0.15); }
 .main-nav a[aria-current] {   /* "you are here": inverted colors */
   background: var(--color-bg);
   color: var(--color-green-dark);
@@ -312,7 +324,6 @@ a { color: var(--color-green-dark); }
 }
 /* ... but the area you can tap stays 44px (invisible border around the button) */
 .stepper button::before { content: ""; position: absolute; inset: calc((2.25rem - var(--tap-size)) / 2); }
-.stepper button:hover:not(:disabled) { background: var(--color-green); color: var(--color-ink); }
 .stepper button:disabled { opacity: 0.35; cursor: not-allowed; }
 .stepper button:focus-visible { outline: 3px solid var(--color-yellow); outline-offset: 2px; }
 .stepper-value { min-width: 2rem; text-align: center; font-size: var(--text-lg); font-weight: 700; }
@@ -384,8 +395,12 @@ a { color: var(--color-green-dark); }
   font: inherit;
   font-size: var(--text-base);
 }
-.segmented { display: inline-flex; outline: 2px solid var(--color-green-dark); outline-offset: -2px; border-radius: var(--radius); overflow: hidden; }   /* frame drawn on top (outline), so the pair is 44 px high like the other buttons */
+.segmented { display: inline-flex; border-radius: var(--radius); }
+.segmented button:first-child { border-radius: var(--radius) 0 0 var(--radius); }   /* round only the outer corners of the pair */
+.segmented button:last-child { border-radius: 0 var(--radius) var(--radius) 0; }
 .segmented button {
+  position: relative;
+  box-shadow: inset 0 0 0 2px var(--color-green-dark);   /* the green frame, drawn inside so the buttons stay 44 px high */
   min-height: var(--tap-size);
   padding: 0 var(--space-3);
   border: 0;
@@ -428,6 +443,9 @@ a { color: var(--color-green-dark); }
   cursor: pointer;
 }
 .filter-group button[aria-pressed="true"] { background: var(--color-green-dark); color: var(--color-bg); }
+/* Tomatoes on the selected (green) button: cream with light green leaves, because red on green is hard to see. Empty ones are faded cream. */
+.filter-group button[aria-pressed="true"] .tomato { --tomato-body: rgba(243, 237, 231, 0.35); --tomato-leaf: rgba(243, 237, 231, 0.35); }
+.filter-group button[aria-pressed="true"] .tomato--on { --tomato-body: var(--color-bg); --tomato-leaf: var(--color-tab-light); }
 .filter-group button:focus-visible { outline: 3px solid var(--color-yellow); outline-offset: 2px; }
 .filter-group .veg-icon svg { fill: currentColor; }   /* leaf follows the button text color (also when pressed) */
 .list-status { color: var(--color-ink-soft); font-size: var(--text-sm); margin: 0; }   /* takes no space while empty */
@@ -452,9 +470,9 @@ a { color: var(--color-green-dark); }
   background: var(--color-page);
   border: 1px solid var(--color-dark);
   border-radius: var(--radius);
-  box-shadow: 3px 3px 4px rgba(40, 42, 37, 0.6);   /* smaller, slightly blurred shadow */
+  box-shadow: 2px 2px 3px rgba(40, 42, 37, 0.35);   /* light shadow at rest, so the stronger one on hover (--shadow-pop) stands out */
   overflow: hidden;
-  transition: box-shadow 0.15s;
+  transition: transform 0.12s, box-shadow 0.12s;
 }
 .card-photo-wrap { position: relative; }
 picture { display: block; }
@@ -510,8 +528,6 @@ picture { display: block; }
 .card-teaser::before { content: "\201E"; }   /* German opening quote „ */
 .card-teaser::after { content: "\201C"; }    /* German closing quote “ */
 .card-meta { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); margin: auto 0 0; padding: var(--space-2) 0; border-top: 1px solid var(--color-dark); border-bottom: 1px solid var(--color-dark); font-size: var(--text-sm); font-weight: 600; }
-/* Hover: for now only the frame gets thicker (final hover look still open) */
-.card:hover .card-inner { box-shadow: 0 0 0 1px var(--color-dark), 3px 3px 4px 1px rgba(40, 42, 37, 0.6); }
 .card:has(a:focus-visible) { outline: 3px solid var(--color-dark); outline-offset: 2px; }
 
 /* Category panels: cream with the normal dark frame, but no hard shadow (2026-12-17) */
@@ -627,7 +643,6 @@ picture { display: block; }
   font-weight: 700;
   text-decoration: none;
 }
-.button-link:hover { background: var(--color-green); color: var(--color-ink); }
 
 .control-list { display: grid; grid-template-columns: 1fr auto; column-gap: var(--space-3); margin-top: auto; }   /* pushed to the bottom of the box */
 .control-list > .control-row { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; }
@@ -776,6 +791,41 @@ picture { display: block; }
   font-size: var(--text-base);
 }
 .category-title > span { display: inline-block; transform: skewX(12deg); }   /* text stays upright */
+
+/* ---------- Hover: buttons and cards pop up a little ----------
+   Same idea as the "Zu den Rezepten" button: they move by only 1px (easy on people who are sensitive to movement), and a soft shadow appears behind them.
+   Only for devices with a mouse (hover: hover). On touch screens the effect would stay "stuck" after a tap. */
+.filter-group button, .segmented, .stepper button, .save-star--card { transition: transform 0.12s, box-shadow 0.12s; }
+.filter-group button { position: relative; }
+
+@media (hover: hover) {
+  /* menu: no pop-up (it is one bar), only a little lighter */
+  .main-nav a:hover:not([aria-current]) { background: var(--hover-on-green); color: #FFFFFF; }
+
+  /* buttons */
+  .filter-group button:hover,
+  .stepper button:hover:not(:disabled),
+  .save-star--card:hover { transform: translate(-1px, -1px); box-shadow: var(--shadow-pop); }
+  /* "Alle Rezepte / Gespeichert" is one joined button, so both halves pop up together */
+  .segmented:has(button:hover) { transform: translate(-1px, -1px); box-shadow: var(--shadow-pop); }
+  .button-link--play:hover:not(:active) { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--color-dark); }
+
+  /* keeps the button "under the mouse" at its lower right edge, otherwise it would flicker there */
+  .filter-group button:hover::after,
+  .save-star--card:hover::after,
+  .segmented button:hover::after { content: ""; position: absolute; inset: 0 -4px -4px 0; }
+  .segmented button:first-child:hover::after { right: 0; }
+
+  /* recipe card: pops up only when a click opens the recipe, not while the mouse is on "Speichern" */
+  .card:hover:not(:has(.save-star:hover)) .card-inner { transform: translate(-1px, -1px); box-shadow: var(--shadow-pop); }
+
+  /* save star on the green band of the recipe page */
+  .save-star:not(.save-star--card):hover { background: rgba(255, 255, 255, 0.2); box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.2); border-radius: var(--radius); }
+}
+/* People who switched off animations on their device: the pop-up stays, but it happens at once instead of gliding */
+@media (prefers-reduced-motion: reduce) {
+  .filter-group button, .segmented, .stepper button, .save-star--card, .card-inner, .button-link--play { transition: none; }
+}
 
 /* ---------- Phones with enlarged browser text (QA round 1, bug 5) ----------
    "em" in a media query follows the text size set in the browser: a normal phone is 20em or wider,
