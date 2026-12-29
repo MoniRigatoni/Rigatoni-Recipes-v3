@@ -41,22 +41,21 @@
 
   --color-green:       #779940;  /* brand green (decoration, large areas) */
   --color-green-dark:  #55662F;  /* header, buttons, active tab (cream text passes contrast) */
-  --color-red:         #C8443C;  /* ingredient chips: border and marker */
+  --color-red:         #99404B;  /* the one red: ingredient chip border, effort tomatoes (2026-12-29) */
   --color-red-light:   #F6D5D1;  /* ingredient chips: background */
-  --color-yellow:      #E8B323;  /* spice chips: border and marker */
+  --color-yellow:      #F2B90F;  /* the one yellow: spice chip border, saved star, focus outlines (2026-12-29) */
   --color-yellow-light:#FBEBB5;  /* spice chips: background */
-  --color-star:        #F2B90F;  /* effort stars: filled */
-  --color-star-line:   #A67C00;  /* effort stars: outline of a filled star */
+  --color-star:        var(--color-yellow);  /* saved star: filled */
+  --color-star-line:   var(--color-ink);  /* saved star: outline (near-black, same as the text) */
   --color-star-off:    #B3ADA4;  /* effort stars: outline of an empty star */
   /* Hover (2026-12-23): the menu gets lighter, buttons and cards pop up (see "Hover" further down) */
   --hover-on-green:      #6D7B4A;  /* menu: slightly lighter green */
 
   /* Figma card design (2026-12-17) */
-  --color-band:          #5E733B;  /* category band on all cards (one green for every category since 2026-12-17) */
-  --color-tomato:        #99404B;  /* effort tomatoes: filled */
+  --color-band:          var(--color-green-dark);  /* category band on all cards, tomato leaves: same green as the header */
+  --color-tomato:        var(--color-red);  /* effort tomatoes: filled */
   --color-tomato-off:    #8C867E;  /* effort tomatoes: empty (3.6:1 on white, 3.1:1 on cream) */
   --color-tab-light:     #B0D377;  /* save tab gradient: top */
-  --color-tab-dark:      #5E733B;  /* save tab gradient: bottom */
 
   /* Type scale: rem = relative to the user's own browser text size (good for accessibility) */
   --font-body: "Geologica", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -567,8 +566,13 @@ picture { display: block; }
 /* ---------- Start page ---------- */
 .hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); align-items: center; padding: var(--space-4) 0; }
 .hero-text { max-width: 40rem; }
-.hero-figure { margin: 0; justify-self: center; text-align: center; max-width: 13rem; }
-.hero-figure img { display: block; width: 100%; height: auto; }
+.hero-figure { width: 100%; margin: 0; justify-self: center; text-align: center; max-width: 13rem; }
+/* Two separate drawings side by side, standing on the same ground line.
+   The flex numbers are the SVG widths, so both are drawn at the same scale. */
+.hero-characters { display: flex; align-items: flex-end; gap: var(--space-2); }
+.hero-characters img { display: block; min-width: 0; height: auto; }
+.hero-characters img:first-child { flex: 403 1 0; }
+.hero-characters img:last-child { flex: 435 1 0; }
 .hero-figure figcaption { margin-top: var(--space-2); font-size: var(--text-sm); color: var(--color-ink-soft); }
 @media (min-width: 48rem) {
   .hero { grid-template-columns: 1fr 16rem; }
