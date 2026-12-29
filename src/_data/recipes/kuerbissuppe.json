@@ -14,7 +14,7 @@
   "steps": [
     {
       "text": {
-        "de": "Den Kürbis halbieren und das weiche Innere mitsamt den Kernen entfernen. Fruchtfleisch in Stücke schneiden"
+        "de": "Den Kürbis halbieren und das weiche Innere mitsamt den Kernen entfernen. Fruchtfleisch in Stücke schneiden."
       },
       "ingredients": [
         {
@@ -86,13 +86,22 @@
       "text": {
         "de": "Alles für ca. 20 Minuten köcheln lassen und dann etwas abkühlen. Am Schluss Schmand dazu geben und alles pürieren."
       },
+      "ingredients": [
+        {
+          "name": {
+            "de": "Schmand"
+          },
+          "amount": null,
+          "unit": null
+        }
+      ],
       "spices": [
         {
           "name": {
             "de": "Muskatnuss"
           },
           "amount": 1,
-          "unit": null
+          "unit": "pinch"
         }
       ]
     }

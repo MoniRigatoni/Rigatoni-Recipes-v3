@@ -6,7 +6,7 @@
   "title": {
     "de": "Gulasch"
   },
-  "servings": 2,
+  "servings": 4,
   "effort": 2,
   "time": null,
   "image": "wip.jpg",
@@ -79,7 +79,7 @@
     },
     {
       "text": {
-        "de": "Den Topf mit Brühe auffüllen, aber nur soviel, dass das Fleisch grade so bedeckt ist. Dann die Zwiebeln gold-braun anbraten in der Pfanne und in den Topf tun."
+        "de": "Den Topf mit Brühe auffüllen, aber nur so viel, dass das Fleisch grade so bedeckt ist. Dann die Zwiebeln gold-braun anbraten in der Pfanne und in den Topf tun."
       },
       "ingredients": [
         {
